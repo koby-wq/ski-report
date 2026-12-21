@@ -108,7 +108,7 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 <div class="card">
 <div class="sum" id="sum">Loading forecast…</div>
 <table class="wx"><thead><tr><th>Area</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
-<div class="cap"><span>Open-Meteo model forecast</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
+<div class="cap"><span>Open-Meteo forecast, snow from NOAA NBM</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
 </div>
 </section>
 
@@ -117,7 +117,7 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 <div class="card">
 <div class="legend"><span><i style="background:#808080"></i>Past 7 days</span><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
 <div id="snowcharts"><div class="snowrow">Loading…</div></div>
-<div class="cap"><span>Modeled daily snowfall in inches, same scale for every area</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
+<div class="cap"><span>NOAA National Blend of Models, daily snowfall in inches, same scale for every area</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
 </div>
 </section>
 
@@ -226,8 +226,10 @@ const sum=document.getElementById("sum"),rows=document.getElementById("wxrows"),
 const url="https://api.open-meteo.com/v1/forecast?latitude="+AREAS.map(a=>a[1]).join(",")+"&longitude="+AREAS.map(a=>a[2]).join(",")+
 "&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,cloud_cover_mean,precipitation_probability_max"+
 "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&past_days="+PAST+"&forecast_days="+(NEXT+1);
-fetch(url).then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}).then(res=>{
- const list=Array.isArray(res)?res:[res];
+const snowUrl="https://api.open-meteo.com/v1/forecast?latitude="+AREAS.map(a=>a[1]).join(",")+"&longitude="+AREAS.map(a=>a[2]).join(",")+"&daily=snowfall_sum&precipitation_unit=inch&timezone=America%2FDenver&models=ncep_nbm_conus&past_days="+PAST+"&forecast_days="+(NEXT+1);
+const get=u=>fetch(u).then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}).then(j=>Array.isArray(j)?j:[j]);
+Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
+ if(snow)list.forEach((d,i)=>{const s=snow[i]&&snow[i].daily;if(s&&s.snowfall_sum)d.daily.snowfall_sum=d.daily.time.map((t,j)=>{const k=s.time.indexOf(t);return k<0?d.daily.snowfall_sum[j]:(s.snowfall_sum[k]??d.daily.snowfall_sum[j])})});
  const data=list.map((d,i)=>{const D=d.daily,t=PAST;return{name:AREAS[i][0],D,t,
   hi:D.temperature_2m_max[t],lo:D.temperature_2m_min[t],wind:D.wind_speed_10m_max[t],gust:D.wind_gusts_10m_max[t],
   dir:compass(D.wind_direction_10m_dominant[t]),cloud:D.cloud_cover_mean?D.cloud_cover_mean[t]:null,pop:D.precipitation_probability_max[t],
