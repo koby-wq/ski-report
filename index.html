@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bozeman ski conditions</title>
 <meta name="apple-mobile-web-app-title" content="Ski report">
-<meta name="theme-color" content="#1d4e89">
+<meta name="theme-color" content="#000080">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6f9,#0f1720);--card:light-dark(#fff,#18232f);--ink:light-dark(#0f1720,#eef3f7);--mute:light-dark(#566270,#9fb0c0);--line:light-dark(#dbe3ea,#26323f);--sky:light-dark(#1d4e89,#7fb2ec)}
 *{box-sizing:border-box;min-width:0}
@@ -35,16 +35,91 @@ h2{font-size:22px;margin:0 0 10px}
 .links small{color:var(--mute);font-size:13px}
 .note{color:var(--mute);font-size:13.5px;margin:4px 2px 0}
 </style>
+<style>
+/* retro jank */
+:root{color-scheme:light;--bg:#008080;--card:#c0c0c0;--ink:#000;--mute:#333;--line:#808080;--sky:#0000ee}
+body{background:#008080 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='4' height='4' fill='%23007373'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23007373'/%3E%3C/svg%3E");font:15px/1.4 Verdana,Tahoma,"MS Sans Serif",Geneva,sans-serif;color:#000}
+a{color:#0000ee}a:visited{color:#551a8b}
+header{background:#000080;background:linear-gradient(90deg,#000080,#1084d0);border-bottom:3px ridge #c0c0c0;padding:10px 12px}
+header h1{font-family:"Comic Sans MS","Comic Neue",cursive;font-size:30px;color:#ffff00;text-shadow:3px 3px 0 #ff00ff,5px 5px 0 #000}
+header p{color:#fff;font-family:"Courier New",monospace;opacity:1}
+.mq{overflow:hidden;white-space:nowrap;background:#000;color:#39ff14;font:bold 14px "Courier New",monospace;border-top:2px inset #808080;border-bottom:2px inset #808080;padding:4px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+nav{background:#c0c0c0;border-bottom:2px outset #fff;padding:6px 8px;gap:4px}
+nav a,.chips button{border-radius:0;background:#c0c0c0;color:#000;border:2px outset #fff;font:bold 13px Tahoma,Verdana,sans-serif;padding:5px 9px;box-shadow:1px 1px 0 #000}
+nav a:active,.chips button[aria-pressed=true]{border-style:inset;background:#a8a8a8;color:#000;box-shadow:none}
+main{padding:0 8px 40px}
+h2{display:inline-block;margin:0;padding:3px 10px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 15px Tahoma,Verdana,sans-serif;border:2px outset #fff;border-bottom:0}
+h2::before{content:"\25A0  ";color:#c0c0c0}
+.card,.links a{border-radius:0;background:#c0c0c0;border:3px outset #fff;box-shadow:2px 2px 0 #000;margin-bottom:10px}
+.card iframe{border:2px inset #fff;background:#fff}
+.cap{border-top:2px groove #fff;font-size:13px}.cap span{color:#222}
+.links a{color:#0000ee;text-decoration:underline}.links small{color:#333}
+.note{color:#fff;text-shadow:1px 1px 0 #000;font-size:13px}
+.sum{background:#ffffe1;border:2px inset #fff;margin:8px;font-family:"Courier New",monospace;font-size:15px}
+.hi{color:#ff0000;background:#ffff00}
+.wx{background:#fff;border-collapse:separate;border-spacing:0;border:2px inset #fff}
+.wx th{background:#c0c0c0;color:#000;border:1px outset #fff;font-size:12px}
+.wx td{border:1px solid #c0c0c0;font-size:14px}
+.wx small,.snowhead span{color:#444}
+.snowrow{background:#fff;border:2px inset #fff;margin:8px}
+.snowhead b{font-family:"Comic Sans MS","Comic Neue",cursive}
+.legend{color:#000}
+section{margin-top:18px}
+footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20px 10px 40px;text-shadow:1px 1px 0 #000}
+.uc{height:12px;background:repeating-linear-gradient(45deg,#ffd800 0 12px,#000 12px 24px);margin:14px 0}
+</style>
 </head>
 <body>
 <header>
 <h1>Bozeman ski conditions</h1>
 <p id="now">Live from each source</p>
 </header>
+<div class="mq"><span>*** WELCOME TO THE BOZEMAN SKI CONDITIONS HOMEPAGE *** CHECK THE RED CHAIR *** THINK SNOW *** RESPECT THE GROOMERS *** KNOW BEFORE YOU GO ***</span></div>
 <nav>
-<a href="#cams">Cams</a><a href="#weather">Weather</a><a href="#snow">Snow</a><a href="#stations">Stations</a><a href="#avy">Avalanche</a><a href="#nordic">Nordic</a>
+<a href="#today">Today</a><a href="#snowfall">Snowfall</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#snow">OpenSnow</a><a href="#stations">Stations</a><a href="#avy">Avalanche</a><a href="#nordic">Nordic</a>
 </nav>
 <main>
+
+<style>
+.sum{padding:14px;font-size:16px}
+.sum p{margin:0 0 8px}.sum p:last-child{margin:0}
+.wx{width:100%;border-collapse:collapse;font-size:14.5px}
+.wx th,.wx td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.wx th{font-size:12.5px;color:var(--mute);font-weight:600}
+.wx td b{display:block}
+.wx small{color:var(--mute);font-size:12.5px}
+.hi{font-weight:700}
+.snowrow{padding:12px 14px;border-top:1px solid var(--line)}
+.snowrow:first-child{border-top:0}
+.snowhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:4px}
+.snowhead b{font-size:15.5px}
+.snowhead span{font-size:13px;color:var(--mute)}
+.snowhead em{font-style:normal;font-weight:700;color:var(--ink)}
+.snowrow svg{display:block;width:100%;height:118px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);padding:10px 14px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(max-width:520px){.wx .opt{display:none}}
+</style>
+
+<section id="today">
+<h2>Today's weather</h2>
+<div class="card">
+<div class="sum" id="sum">Loading forecast…</div>
+<table class="wx"><thead><tr><th>Area</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
+<div class="cap"><span>Open-Meteo model forecast</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
+</div>
+</section>
+
+<section id="snowfall">
+<h2>Snowfall, past week and next week</h2>
+<div class="card">
+<div class="legend"><span><i style="background:#808080"></i>Past 7 days</span><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
+<div id="snowcharts"><div class="snowrow">Loading…</div></div>
+<div class="cap"><span>Modeled daily snowfall in inches, same scale for every area</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
+</div>
+</section>
 
 <section id="cams">
 <h2>Cams</h2>
@@ -112,7 +187,9 @@ h2{font-size:22px;margin:0 0 10px}
 <div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch?embed=true&header=false&footer=false&tempUnits=F" title="Lone Mountain Ranch grooming" style="height:720px" loading="lazy"></iframe>
 <div class="cap"><span>Lone Mountain Ranch</span><a href="https://lonemountainranch.com/grooming-report/">LMR ↗</a></div></div>
 </section>
+<div class="uc"></div>
 </main>
+<footer>Best viewed on a phone, in a parking lot, at 6:45am.<br>Data: Open-Meteo, Windy, Nordic Pulse, SWMT, GNFAC, OpenSnow.</footer>
 
 <script>
 {
@@ -133,6 +210,58 @@ box.innerHTML=spots.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</but
 box.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
 show(cur);
 document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" · pull to refresh";
+}
+</script>
+<script>
+{
+const AREAS=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.47,-110.97],["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
+const PAST=7,NEXT=7;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dirs=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const compass=d=>d==null?"":dirs[Math.round(d/22.5)%16];
+const sky=c=>c==null?"":c<20?"Clear":c<45?"Mostly sunny":c<70?"Partly cloudy":c<90?"Mostly cloudy":"Overcast";
+const r=n=>n==null?"–":Math.round(n);
+const inch=n=>n==null?"–":(n<0.05?"0":n<1?n.toFixed(1):n.toFixed(1).replace(/\.0$/,""))+'"';
+const sum=document.getElementById("sum"),rows=document.getElementById("wxrows"),charts=document.getElementById("snowcharts");
+const url="https://api.open-meteo.com/v1/forecast?latitude="+AREAS.map(a=>a[1]).join(",")+"&longitude="+AREAS.map(a=>a[2]).join(",")+
+"&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,cloud_cover_mean,precipitation_probability_max"+
+"&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&past_days="+PAST+"&forecast_days="+(NEXT+1);
+fetch(url).then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}).then(res=>{
+ const list=Array.isArray(res)?res:[res];
+ const data=list.map((d,i)=>{const D=d.daily,t=PAST;return{name:AREAS[i][0],D,t,
+  hi:D.temperature_2m_max[t],lo:D.temperature_2m_min[t],wind:D.wind_speed_10m_max[t],gust:D.wind_gusts_10m_max[t],
+  dir:compass(D.wind_direction_10m_dominant[t]),cloud:D.cloud_cover_mean?D.cloud_cover_mean[t]:null,pop:D.precipitation_probability_max[t],
+  snow:D.snowfall_sum[t],past:D.snowfall_sum.slice(0,t).reduce((a,b)=>a+(b||0),0),next:D.snowfall_sum.slice(t+1,t+1+NEXT).reduce((a,b)=>a+(b||0),0),
+  next3:D.snowfall_sum.slice(t,t+3).reduce((a,b)=>a+(b||0),0)}});
+ const by=(k,f)=>data.reduce((a,b)=>f(b[k],a[k])?b:a);
+ const windy=by("gust",(x,y)=>x>y),cold=by("lo",(x,y)=>x<y),warm=by("hi",(x,y)=>x>y),snowy=by("next3",(x,y)=>x>y),deep=by("past",(x,y)=>x>y);
+ const avgCloud=data.reduce((a,b)=>a+(b.cloud||0),0)/data.length;
+ const lines=[
+  `<p>${esc(sky(avgCloud))} across the area on average. Highs run from ${r(Math.min(...data.map(d=>d.hi)))}° to ${r(warm.hi)}° (warmest in ${esc(warm.name)}), and lows drop to ${r(cold.lo)}° in ${esc(cold.name)}.</p>`,
+  `<p>The strongest wind is at ${esc(windy.name)}, ${esc(windy.dir)} ${r(windy.wind)} mph gusting to <span class="hi">${r(windy.gust)} mph</span>.</p>`,
+  snowy.next3>=0.5?`<p>Most snow in the next 3 days: <span class="hi">${esc(snowy.name)}, ${inch(snowy.next3)}</span>. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`
+   :`<p>Little new snow is expected over the next 3 days. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`];
+ sum.innerHTML=lines.join("");
+ rows.innerHTML=data.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td><b>${r(d.hi)}° / ${r(d.lo)}°</b></td><td><b>${esc(d.dir)} ${r(d.wind)}</b><small>gusts ${r(d.gust)}</small></td><td><b>${esc(sky(d.cloud))}</b><small>${d.cloud==null?"":r(d.cloud)+"% cloud"}</small></td><td class="opt"><b>${inch(d.snow)}</b><small>${r(d.pop)}% chance</small></td></tr>`).join("");
+ const max=Math.max(2,...data.flatMap(d=>d.D.snowfall_sum.slice(0,PAST+1+NEXT).map(v=>v||0)));
+ charts.innerHTML=data.map((d,i)=>`<div class="snowrow"><div class="snowhead"><b>${esc(d.name)}</b><span>past 7 <em>${inch(d.past)}</em> · next 7 <em>${inch(d.next)}</em></span></div><svg id="sc${i}" role="img" aria-label="${esc(d.name)} daily snowfall"></svg></div>`).join("");
+ const draw=()=>data.forEach((d,i)=>{
+  const svg=document.getElementById("sc"+i);if(!svg)return;
+  const W=svg.clientWidth||320,H=118,top=16,bot=20,n=PAST+1+NEXT,gap=3,bw=(W-gap*(n-1))/n;
+  const vals=d.D.snowfall_sum.slice(0,n),days=d.D.time.slice(0,n);
+  let s="";
+  vals.forEach((v,j)=>{v=v||0;const h=Math.max(v>0?2:0,(H-top-bot)*v/max),x=j*(bw+gap),y=H-bot-h;
+   const col=j<PAST?"#808080":j===PAST?"#ff0000":"#0000ff";
+   s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}"/>`;
+   if(v>=0.5)s+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">${Math.round(v)}</text>`;
+   const dt=new Date(days[j]+"T12:00:00");
+   s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="10" fill="currentColor" opacity="${j===PAST?1:.6}" font-weight="${j===PAST?700:400}">${"SMTWTFS"[dt.getDay()]}</text>`;
+  });
+  s+=`<line x1="0" x2="${W}" y1="${H-bot}" y2="${H-bot}" stroke="currentColor" opacity=".2"/>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+ });
+ draw();const ro=new ResizeObserver(draw);ro.observe(charts);
+}).catch(e=>{sum.textContent="Couldn't load the forecast right now. Pull to refresh to try again.";charts.innerHTML='<div class="snowrow">Snowfall data unavailable.</div>';});
 }
 </script>
 </body>
