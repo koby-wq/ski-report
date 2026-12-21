@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bozeman ski conditions</title>
+<meta name="apple-mobile-web-app-title" content="Ski report">
+<meta name="theme-color" content="#1d4e89">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f9,#0f1720);--card:light-dark(#fff,#18232f);--ink:light-dark(#0f1720,#eef3f7);--mute:light-dark(#566270,#9fb0c0);--line:light-dark(#dbe3ea,#26323f);--sky:light-dark(#1d4e89,#7fb2ec)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+a{color:var(--sky)}
+header{background:#1d4e89;color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:28px;line-height:1.1}
+header p{margin:6px 0 0;opacity:.85;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 12px}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+main{max-width:760px;margin:0 auto;padding:0 12px 48px}
+section{margin-top:22px;scroll-margin-top:60px}
+h2{font-size:22px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.card iframe{display:block;width:100%;border:0;background:var(--card)}
+.cap{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:10px 14px;font-size:14px;border-top:1px solid var(--line)}
+.cap span{color:var(--mute)}
+.cap a{font-weight:600;flex:none}
+.video{position:relative;aspect-ratio:16/9}
+.video iframe{position:absolute;inset:0;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 0}
+.chips button{font:600 14px/1 inherit;padding:9px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:#1d4e89;color:#fff;border-color:#1d4e89}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.links a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.links b{display:block;font-size:15px}
+.links small{color:var(--mute);font-size:13px}
+.note{color:var(--mute);font-size:13.5px;margin:4px 2px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Bozeman ski conditions</h1>
+<p id="now">Live from each source</p>
+</header>
+<nav>
+<a href="#cams">Cams</a><a href="#weather">Weather</a><a href="#snow">Snow</a><a href="#stations">Stations</a><a href="#avy">Avalanche</a><a href="#nordic">Nordic</a>
+</nav>
+<main>
+
+<section id="cams">
+<h2>Cams</h2>
+<div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/AHARPwavQ_0?autoplay=1&mute=1&playsinline=1" title="Red Chair live cam" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="cap"><span>Red Chair, top of the Bridger Lift</span><a href="https://www.youtube.com/watch?v=AHARPwavQ_0">YouTube ↗</a></div></div>
+<div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/u44mZvwngcY?mute=1&playsinline=1" title="Sunnyside live cam" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="cap"><span>Sunnyside, Bridger Bowl</span><a href="https://bridgerbowl.com/weather/webcams">All Bridger cams ↗</a></div></div>
+</section>
+
+<section id="weather">
+<h2>Weather</h2>
+<div class="card">
+<div class="chips" id="spots"></div>
+<iframe id="windy" title="Windy forecast" style="height:640px" loading="lazy"></iframe>
+<div class="cap"><span id="spotcap">Temps, wind, clouds and snow by hour</span><a id="nws" href="#">NWS forecast ↗</a></div>
+</div>
+<p class="note">Tap a spot to switch the forecast. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
+</section>
+
+<section id="snow">
+<h2>Snow forecast</h2>
+<div class="links">
+<a href="https://opensnow.com/location/bridgerbowl/snow-summary"><b>Bridger Bowl</b><small>OpenSnow</small></a>
+<a href="https://opensnow.com/location/bigsky/snow-summary"><b>Big Sky</b><small>OpenSnow</small></a>
+<a href="https://opensnow.com/location/cooke-city-mt-us/snow-summary"><b>Cooke City</b><small>OpenSnow</small></a>
+<a href="https://opensnow.com/user/favorites/locations/snow-summary"><b>My favorites</b><small>OpenSnow, signed in</small></a>
+<a href="https://opensnow.com/dailysnow/montana"><b>Montana Daily Snow</b><small>OpenSnow forecaster</small></a>
+<a href="https://bridgerbowl.com/weather"><b>Bridger snow report</b><small>Lifts and grooming</small></a>
+</div>
+<p class="note">OpenSnow doesn't allow embedding, so these open the app or site.</p>
+</section>
+
+<section id="stations">
+<h2>Recent weather (SWMT)</h2>
+<div class="card"><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml?widget=true&headers=false" title="SW Montana weather data" style="height:560px" loading="lazy"></iframe>
+<div class="cap"><span>24 hour station summary</span><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a></div></div>
+<div class="links">
+<a href="https://www.mtavalanche.com/weather/wx-avalanche-log"><b>GNFAC weather log</b><small>24 hr snow and wind by range</small></a>
+<a href="https://www.mtavalanche.com/weather/bridger/ridge"><b>Bridger Ridge</b><small>Wind station</small></a>
+<a href="https://www.mtavalanche.com/weather/stations/hyalite-weather-station"><b>Flanders Mtn</b><small>Hyalite station</small></a>
+<a href="https://www.mtavalanche.com/weather/stations/lone-peak-summit"><b>Lone Peak</b><small>Big Sky summit</small></a>
+<a href="https://www.mtavalanche.com/weather/stations/cooke-city"><b>Lulu Pass</b><small>Cooke City station</small></a>
+</div>
+</section>
+
+<section id="avy">
+<h2>Avalanche</h2>
+<div class="links">
+<a href="https://www.mtavalanche.com/forecast/bridgers"><b>Bridger Range</b><small>GNFAC</small></a>
+<a href="https://www.mtavalanche.com/forecast/northern-gallatin"><b>Northern Gallatin</b><small>Hyalite</small></a>
+<a href="https://www.mtavalanche.com/forecast/northern-madison"><b>Northern Madison</b><small>Big Sky</small></a>
+<a href="https://www.mtavalanche.com/forecast/cooke-city"><b>Cooke City</b><small>GNFAC</small></a>
+<a href="https://www.mtavalanche.com/avalanche-forecast"><b>Full forecast</b><small>All zones</small></a>
+</div>
+</section>
+
+<section id="nordic">
+<h2>Nordic grooming</h2>
+<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation?embed=true&header=false&footer=false&tempUnits=F" title="BSF grooming" style="height:620px" loading="lazy"></iframe>
+<div class="cap"><span>BSF: Sourdough, Hyalite, Bridger Creek, Highland Glen</span><a href="https://www.bridgerskifoundation.org/trails/grooming-report">BSF ↗</a></div></div>
+<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski?embed=true&header=false&footer=false&tempUnits=F" title="Crosscut grooming" style="height:720px" loading="lazy"></iframe>
+<div class="cap"><span>Crosscut ski trails</span><a href="https://www.crosscutmt.org/grooming-report">Crosscut ↗</a></div></div>
+<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Snowshoe-Fatbike?embed=true&header=false&footer=false&tempUnits=F" title="Crosscut Narrow Gauge grooming" style="height:560px" loading="lazy"></iframe>
+<div class="cap"><span>Crosscut Narrow Gauge</span><a href="https://www.crosscutmt.org/grooming-report">Crosscut ↗</a></div></div>
+<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch?embed=true&header=false&footer=false&tempUnits=F" title="Lone Mountain Ranch grooming" style="height:720px" loading="lazy"></iframe>
+<div class="cap"><span>Lone Mountain Ranch</span><a href="https://lonemountainranch.com/grooming-report/">LMR ↗</a></div></div>
+</section>
+</main>
+
+<script>
+{
+const spots=[
+ ["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.47,-110.97],
+ ["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
+const box=document.getElementById("spots"),fr=document.getElementById("windy"),nws=document.getElementById("nws"),cap=document.getElementById("spotcap");
+let cur=1;try{cur=+localStorage.getItem("spot")||1}catch(e){}
+function show(i){
+ cur=i;const[n,la,lo]=spots[i];
+ fr.src=`https://embed.windy.com/embed2.html?lat=${la}&lon=${lo}&detailLat=${la}&detailLon=${lo}&zoom=9&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1`;
+ nws.href=`https://forecast.weather.gov/MapClick.php?lat=${la}&lon=${lo}`;
+ cap.textContent=`${n}: temps, wind, clouds and snow by hour`;
+ box.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ try{localStorage.setItem("spot",i)}catch(e){}
+}
+box.innerHTML=spots.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join("");
+box.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+show(cur);
+document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" · pull to refresh";
+}
+</script>
+</body>
+</html>
