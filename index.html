@@ -173,7 +173,7 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 <script>
 {
 const spots=[
- ["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.47,-110.97],
+ ["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.475,-111.010],
  ["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
 const box=document.getElementById("spots"),fr=document.getElementById("windy"),nws=document.getElementById("nws"),cap=document.getElementById("spotcap");
 let cur=1;try{cur=+localStorage.getItem("spot")||1}catch(e){}
@@ -193,7 +193,7 @@ document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([
 </script>
 <script>
 {
-const AREAS=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.47,-110.97],["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
+const AREAS=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
 const PAST=7,NEXT=7;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dirs=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
