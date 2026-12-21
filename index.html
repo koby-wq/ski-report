@@ -69,6 +69,15 @@ h2::before{content:"\25A0  ";color:#c0c0c0}
 section{margin-top:18px}
 footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20px 10px 40px;text-shadow:1px 1px 0 #000}
 .uc{height:12px;background:repeating-linear-gradient(45deg,#ffd800 0 12px,#000 12px 24px);margin:14px 0}
+.pad2{padding:0 8px 8px}
+.rg{background:#fff;border:2px inset #fff;margin:0 0 8px;padding:8px 10px;font-size:14.5px}
+.rg b.t{font-family:"Comic Sans MS","Comic Neue",cursive;font-size:15.5px}
+.rg p{margin:4px 0 0}
+.rg q{display:block;margin-top:6px;font-style:italic;color:#333;quotes:none}
+.pill{display:inline-block;font:bold 11.5px Tahoma,Verdana,sans-serif;padding:1px 6px;border:1px solid #000;margin-left:6px;vertical-align:1px}
+.p0{background:#00ff00}.p1{background:#ffff00}.p2{background:#ff9900}.p3{background:#ff4040;color:#fff}
+details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verdana,sans-serif}
+details.more iframe{height:560px}
 </style>
 </head>
 <body>
@@ -142,13 +151,17 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 
 <section id="stations">
 <h2>Recent weather (SWMT)</h2>
-<div class="card"><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml?widget=true&headers=false" title="SW Montana weather data" style="height:560px" loading="lazy"></iframe>
-<div class="cap"><span>24 hour station summary</span><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a></div></div>
+<div class="card"><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
+<div class="cap"><span id="wxasof">Last 24 hours, raw station data</span><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a></div></div>
+<details class="card more"><summary>Full station table</summary><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml?widget=true&headers=false" title="SW Montana weather data" style="height:560px" loading="lazy"></iframe>
+</details>
 </section>
 
 
 <section id="nordic">
 <h2>Nordic grooming</h2>
+<div class="card"><div class="sum" id="grsum"><p><b>Freshest:</b> Crosscut, groomed wall to wall for classic and skate this morning.</p><p><b>Rolled after the storm, not yet set:</b> Sourdough and Lindley (Sunday). <b>Older:</b> Lone Mountain Ranch (Saturday), Hyalite (Sunday report). Highland Glen hasn't been groomed this season.</p></div><div class="pad2" id="grareas"><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley Park (Sunset Hills)</a></b><span class="pill p1">Sun 10:52am</span><p>Last groomed Sun 10:52am: 3 of 5 trails (5.8 of 6.7 km), including Upper Sunset Loops and Main Loop.</p><q>"Yesterday's rainfall didn't decimate our trails, but things are a little wet underneath 2-3" new dense snow, roller compacted throughout. Please watch for thin/wet areas." (Sun 11:25am)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Highland Glen</a></b><span class="pill p3">not this season</span><p>No grooming logged on Nordic Pulse yet this season (last pass Dec 28, 2025).</p></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a></b><span class="pill p1">Sun 4:30pm</span><p>Last groomed Sun 4:30pm: all 5 trails (24.7 km) rolled wide after the storm. No track set yet.</p><q>"Sourdough picked up 4-7" of heavy, wet snow overnight Sunday. Everything rolled wide, and should set up well as temperatures drop. We'll be back soon to smooth things out with the groomer!" (Sun 5:51pm)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a></b><span class="pill p0">this morning</span><p>Groomed this morning, last pass 8:00am: 48 of 57 trails (35.9 of 39.2 km) in the last 24 hours. Groomers may still be out.</p><q>"Currently lightly snowing with light to moderate gusts. We'll be groomed out wall to wall for classic and skate today. Conditions should be slightly quicker and more compact than yesterday." (Mon 6:33am)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite Reservoir</a></b><span class="pill p2">per Sun report</span><p>The USFS groomer's GPS last logged Thu Dec 17, but Sunday's report says the crew hit almost everything, with classic set in the Blackmore loops, part of West Shore and Lick-Wildhorse-Hood.</p><q>"Expect generally soft, wintery conditions, especially going south and over Sleeping Giant. Please be heads up for moose on the west shore trail, especially those recreating with dogs!" (Sun 7:54am)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></b><span class="pill p2">Sat 3:44am</span><p>Last groomed Sat 3:44am. Nothing groomed in the last 24 hours across its 30 trails (75 km).</p><q>"Wildlife caution, North Fork to Walking Jim's: an aggressive moose is in the area. Avoid the stretch if possible or give wide clearance." (Thu 5:32pm)</q></div></div>
+<div class="cap"><span id="grasof">Summary from Nordic Pulse as of Mon Dec 21, 8:05am. Live maps below.</span><a href="https://nordic-pulse.com/ski-areas/US/MT">Nordic Pulse ↗</a></div></div>
 <div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation?embed=true&header=false&footer=false&tempUnits=F" title="BSF grooming" style="height:620px" loading="lazy"></iframe>
 <div class="cap"><span>BSF: Sourdough, Hyalite, Bridger Creek, Highland Glen</span><a href="https://www.bridgerskifoundation.org/trails/grooming-report">BSF ↗</a></div></div>
 <div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski?embed=true&header=false&footer=false&tempUnits=F" title="Crosscut grooming" style="height:720px" loading="lazy"></iframe>
@@ -243,6 +256,50 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
  });
  draw();const ro=new ResizeObserver(draw);ro.observe(charts);
 }).catch(e=>{sum.textContent="Couldn't load the forecast right now. Pull to refresh to try again.";charts.innerHTML='<div class="snowrow">Snowfall data unavailable.</div>';});
+}
+</script>
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&/^-?[\d.]+$/.test(String(v).trim())?n:null};
+/* ---------- SWMT station summary ---------- */
+const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pub?gid=459180709&single=true&output=csv";
+fetch(CSV).then(r=>r.text()).then(t=>{
+ const rows=t.trim().split(/\r?\n/).map(l=>l.split(","));
+ const asof=rows[0][0];let range="";const st=[];
+ for(const r of rows.slice(2)){
+  const name=(r[0]||"").trim();if(!name)continue;
+  if(r.slice(1).every(x=>!String(x).trim())){range=name;continue}
+  const hi=num(r[3]),lo=num(r[4]),dead=(hi===0&&lo===0);
+  const s={name,range,elev:num(r[1]),cur:dead?null:num(r[2]),hi:dead?null:hi,lo:dead?null:lo,
+   wind:num(r[6]),avg:num(r[8]),gust:num(r[14]),snow:num(r[15]),swe:num(r[16]),depth:num(r[18])};
+  if(s.gust!=null&&(s.gust<=0||s.gust>150))s.gust=null;
+  if(s.snow!=null&&(s.snow<0||s.snow>60))s.snow=null;
+  if(s.depth!=null&&s.depth<=0)s.depth=null;
+  st.push(s);
+ }
+ const top=(k,n,f=(a,b)=>b[k]-a[k])=>st.filter(s=>s[k]!=null).sort(f).slice(0,n);
+ const snowy=top("snow",3).filter(s=>s.snow>0),gusty=top("gust",3),cold=top("cur",1,(a,b)=>a.cur-b.cur)[0],deep=top("depth",2);
+ const L=s=>`${esc(s.name)} (${esc(s.range)}, ${s.elev?Math.round(s.elev).toLocaleString()+"'":""})`;
+ const lines=[];
+ lines.push(snowy.length?`<p><b>New snow, 24 hr:</b> ${snowy.map(s=>`${L(s)} <span class="hi">${s.snow}"</span>`).join(", ")}.</p>`:`<p><b>New snow, 24 hr:</b> none reported at stations with snow sensors.</p>`);
+ if(gusty.length)lines.push(`<p><b>Strongest gusts:</b> ${gusty.map(s=>`${L(s)} <span class="hi">${Math.round(s.gust)} mph</span>`).join(", ")}.</p>`);
+ if(cold)lines.push(`<p><b>Coldest right now:</b> ${L(cold)} at ${Math.round(cold.cur)}°F.</p>`);
+ if(deep.length)lines.push(`<p><b>Deepest snowpack:</b> ${deep.map(s=>`${L(s)} ${Math.round(s.depth)}"`).join(", ")}.</p>`);
+ document.getElementById("wxsum").innerHTML=lines.join("");
+ const ranges=[...new Set(st.map(s=>s.range))];
+ document.getElementById("wxranges").innerHTML=ranges.map(R=>{
+  const g=st.filter(s=>s.range===R),t=g.filter(s=>s.cur!=null),gu=g.filter(s=>s.gust!=null).sort((a,b)=>b.gust-a.gust)[0],
+   sn=g.filter(s=>s.snow!=null).sort((a,b)=>b.snow-a.snow)[0],dp=g.filter(s=>s.depth!=null).sort((a,b)=>b.depth-a.depth)[0];
+  const bits=[];
+  if(t.length){const lo=Math.min(...t.map(s=>s.cur)),hi=Math.max(...t.map(s=>s.cur));bits.push(`Temps now ${Math.round(lo)}° to ${Math.round(hi)}°F.`)}
+  if(gu)bits.push(`Top gust ${Math.round(gu.gust)} mph at ${esc(gu.name)}.`);
+  if(sn)bits.push(sn.snow>0?`${sn.snow}" new at ${esc(sn.name)}.`:"No new snow measured.");
+  if(dp)bits.push(`${Math.round(dp.depth)}" on the ground at ${esc(dp.name)}.`);
+  return bits.length?`<div class="rg"><b class="t">${esc(R)}</b><p>${bits.join(" ")}</p></div>`:"";
+ }).join("");
+ document.getElementById("wxasof").textContent=`Raw station data as of ${asof}. Unchecked readings, some sensors offline.`;
+}).catch(()=>{document.getElementById("wxsum").textContent="Couldn't load station data. Open the full table below."});
 }
 </script>
 </body>
