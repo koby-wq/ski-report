@@ -87,7 +87,8 @@ details.more iframe{height:560px}
 <h1>Bozeman ski conditions</h1>
 <p id="now">Live from each source</p>
 </header>
-<div class="mq"><span>*** WELCOME TO THE BOZEMAN SKI CONDITIONS HOMEPAGE *** CHECK THE RED CHAIR *** THINK SNOW *** RESPECT THE GROOMERS *** KNOW BEFORE YOU GO ***</span></div>
+<div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
+<script>window.TK={grm:"FRESHEST CORDUROY: CROSSCUT (MON AM)"};window.tick=function(){const o=["now","wind","snow24","next3","grm"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=Math.max(22,sp.textContent.length/5)+"s"};tick();</script>
 <nav>
 <a href="#today">Today</a><a href="#snowfall">Snowfall</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#stations">Stations</a><a href="#nordic">Nordic</a><a href="#links">Links</a>
 </nav>
@@ -239,6 +240,10 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
   snowy.next3>=0.5?`<p>Most snow in the next 3 days: <span class="hi">${esc(snowy.name)}, ${inch(snowy.next3)}</span>. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`
    :`<p>Little new snow is expected over the next 3 days. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`];
  sum.innerHTML=lines.join("");
+ TK.now="NOW: "+data.map(d=>d.name.toUpperCase()+" "+r(d.now)+"°").join(" / ");
+ TK.wind="WINDIEST: "+windy.name.toUpperCase()+" GUSTS "+r(windy.gust)+" MPH";
+ TK.next3=snowy.next3>=0.5?"NEXT 3 DAYS: "+data.filter(d=>d.next3>=0.5).sort((a,b)=>b.next3-a.next3).slice(0,3).map(d=>d.name.toUpperCase()+" "+inch(d.next3)).join(" / "):"NO REAL SNOW IN NEXT 3 DAYS";
+ tick();
  rows.innerHTML=data.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td><b>${r(d.now)}°</b><small>feels ${r(d.feel)}°</small></td><td><b>${r(d.hi)}° / ${r(d.lo)}°</b></td><td><b>${esc(d.dir)} ${r(d.wind)}</b><small>gusts ${r(d.gust)}</small></td><td><b>${esc(sky(d.cloud))}</b><small>${d.cloud==null?"":r(d.cloud)+"% cloud"}</small></td><td class="opt"><b>${inch(d.snow)}</b><small>${r(d.pop)}% chance</small></td></tr>`).join("");
  const max=Math.max(2,...data.flatMap(d=>d.D.snowfall_sum.slice(0,PAST+1+NEXT).map(v=>v||0)));
  charts.innerHTML=data.map((d,i)=>`<div class="snowrow"><div class="snowhead"><b>${esc(d.name)}</b><span>past 7 <em>${inch(d.past)}</em> · next 7 <em>${inch(d.next)}</em></span></div><svg id="sc${i}" role="img" aria-label="${esc(d.name)} daily snowfall"></svg></div>`).join("");
@@ -290,6 +295,7 @@ fetch(CSV).then(r=>r.text()).then(t=>{
  if(cold)lines.push(`<p><b>Coldest right now:</b> ${L(cold)} at ${Math.round(cold.cur)}°F.</p>`);
  if(deep.length)lines.push(`<p><b>Deepest snowpack:</b> ${deep.map(s=>`${L(s)} ${Math.round(s.depth)}"`).join(", ")}.</p>`);
  document.getElementById("wxsum").innerHTML=lines.join("");
+ if(snowy.length){TK.snow24="24HR NEW SNOW: "+snowy.map(x=>x.name.toUpperCase()+" "+x.snow+'"').join(" / ");tick();}
  const ranges=[...new Set(st.map(s=>s.range))];
  document.getElementById("wxranges").innerHTML=ranges.map(R=>{
   const g=st.filter(s=>s.range===R),t=g.filter(s=>s.cur!=null),gu=g.filter(s=>s.gust!=null).sort((a,b)=>b.gust-a.gust)[0],
