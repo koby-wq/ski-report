@@ -116,7 +116,7 @@ details.more iframe{height:560px}
 <h2>Today's weather</h2>
 <div class="card">
 <div class="sum" id="sum">Loading forecast…</div>
-<table class="wx"><thead><tr><th>Area</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
+<table class="wx"><thead><tr><th>Area</th><th>Now</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
 <div class="cap"><span>Open-Meteo forecast, snow from NOAA NBM</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
 </div>
 </section>
@@ -216,27 +216,28 @@ const r=n=>n==null?"–":Math.round(n);
 const inch=n=>n==null?"–":(n<0.05?"0":n<1?n.toFixed(1):n.toFixed(1).replace(/\.0$/,""))+'"';
 const sum=document.getElementById("sum"),rows=document.getElementById("wxrows"),charts=document.getElementById("snowcharts");
 const url="https://api.open-meteo.com/v1/forecast?latitude="+AREAS.map(a=>a[1]).join(",")+"&longitude="+AREAS.map(a=>a[2]).join(",")+
-"&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,cloud_cover_mean,precipitation_probability_max"+
+"&current=temperature_2m,apparent_temperature&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,cloud_cover_mean,precipitation_probability_max"+
 "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&past_days="+PAST+"&forecast_days="+(NEXT+1);
 const snowUrl="https://api.open-meteo.com/v1/forecast?latitude="+AREAS.map(a=>a[1]).join(",")+"&longitude="+AREAS.map(a=>a[2]).join(",")+"&daily=snowfall_sum&precipitation_unit=inch&timezone=America%2FDenver&models=ncep_nbm_conus&past_days="+PAST+"&forecast_days="+(NEXT+1);
 const get=u=>fetch(u).then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}).then(j=>Array.isArray(j)?j:[j]);
 Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
  if(snow)list.forEach((d,i)=>{const s=snow[i]&&snow[i].daily;if(s&&s.snowfall_sum)d.daily.snowfall_sum=d.daily.time.map((t,j)=>{const k=s.time.indexOf(t);return k<0?d.daily.snowfall_sum[j]:(s.snowfall_sum[k]??d.daily.snowfall_sum[j])})});
  const data=list.map((d,i)=>{const D=d.daily,t=PAST;return{name:AREAS[i][0],D,t,
-  hi:D.temperature_2m_max[t],lo:D.temperature_2m_min[t],wind:D.wind_speed_10m_max[t],gust:D.wind_gusts_10m_max[t],
+  now:d.current?d.current.temperature_2m:null,feel:d.current?d.current.apparent_temperature:null,hi:D.temperature_2m_max[t],lo:D.temperature_2m_min[t],wind:D.wind_speed_10m_max[t],gust:D.wind_gusts_10m_max[t],
   dir:compass(D.wind_direction_10m_dominant[t]),cloud:D.cloud_cover_mean?D.cloud_cover_mean[t]:null,pop:D.precipitation_probability_max[t],
   snow:D.snowfall_sum[t],past:D.snowfall_sum.slice(0,t).reduce((a,b)=>a+(b||0),0),next:D.snowfall_sum.slice(t+1,t+1+NEXT).reduce((a,b)=>a+(b||0),0),
   next3:D.snowfall_sum.slice(t,t+3).reduce((a,b)=>a+(b||0),0)}});
  const by=(k,f)=>data.reduce((a,b)=>f(b[k],a[k])?b:a);
  const windy=by("gust",(x,y)=>x>y),cold=by("lo",(x,y)=>x<y),warm=by("hi",(x,y)=>x>y),snowy=by("next3",(x,y)=>x>y),deep=by("past",(x,y)=>x>y);
  const avgCloud=data.reduce((a,b)=>a+(b.cloud||0),0)/data.length;
- const lines=[
+ const nowLine=`<p><b>Right now:</b> ${data.map(d=>`${esc(d.name)} ${r(d.now)}°`).join(", ")}.</p>`;
+ const lines=[nowLine,
   `<p>${esc(sky(avgCloud))} across the area on average. Highs run from ${r(Math.min(...data.map(d=>d.hi)))}° to ${r(warm.hi)}° (warmest in ${esc(warm.name)}), and lows drop to ${r(cold.lo)}° in ${esc(cold.name)}.</p>`,
   `<p>The strongest wind is at ${esc(windy.name)}, ${esc(windy.dir)} ${r(windy.wind)} mph gusting to <span class="hi">${r(windy.gust)} mph</span>.</p>`,
   snowy.next3>=0.5?`<p>Most snow in the next 3 days: <span class="hi">${esc(snowy.name)}, ${inch(snowy.next3)}</span>. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`
    :`<p>Little new snow is expected over the next 3 days. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`];
  sum.innerHTML=lines.join("");
- rows.innerHTML=data.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td><b>${r(d.hi)}° / ${r(d.lo)}°</b></td><td><b>${esc(d.dir)} ${r(d.wind)}</b><small>gusts ${r(d.gust)}</small></td><td><b>${esc(sky(d.cloud))}</b><small>${d.cloud==null?"":r(d.cloud)+"% cloud"}</small></td><td class="opt"><b>${inch(d.snow)}</b><small>${r(d.pop)}% chance</small></td></tr>`).join("");
+ rows.innerHTML=data.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td><b>${r(d.now)}°</b><small>feels ${r(d.feel)}°</small></td><td><b>${r(d.hi)}° / ${r(d.lo)}°</b></td><td><b>${esc(d.dir)} ${r(d.wind)}</b><small>gusts ${r(d.gust)}</small></td><td><b>${esc(sky(d.cloud))}</b><small>${d.cloud==null?"":r(d.cloud)+"% cloud"}</small></td><td class="opt"><b>${inch(d.snow)}</b><small>${r(d.pop)}% chance</small></td></tr>`).join("");
  const max=Math.max(2,...data.flatMap(d=>d.D.snowfall_sum.slice(0,PAST+1+NEXT).map(v=>v||0)));
  charts.innerHTML=data.map((d,i)=>`<div class="snowrow"><div class="snowhead"><b>${esc(d.name)}</b><span>past 7 <em>${inch(d.past)}</em> · next 7 <em>${inch(d.next)}</em></span></div><svg id="sc${i}" role="img" aria-label="${esc(d.name)} daily snowfall"></svg></div>`).join("");
  const draw=()=>data.forEach((d,i)=>{
