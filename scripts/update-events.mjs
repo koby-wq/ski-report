@@ -20,7 +20,7 @@ const iso = (s, year) => {
   return i < 0 || !y ? "" : `${y}-${String(i + 1).padStart(2, "0")}-${m[2].padStart(2, "0")}`;
 };
 const clock = s => text(s).replace(/:00/g, "").replace(/\s*([AP])M/gi, (_, a) => a.toLowerCase() + "m").replace(/\s*[–-]\s*/g, " to ");
-const link = (href, base) => { try { const u = new URL(href, base); return u.protocol === "https:" ? u.href : base; } catch { return base; } };
+const link = (href, base) => { try { const u = new URL(href, base); return u.protocol === "https:" && !u.pathname.endsWith("/undefined") ? u.href : base; } catch { return base; } };
 
 export function crosscut(html) {
   const events = html.split(/<div[^>]*class="[^"]*\bsummary-item[\s"]/).slice(1).map(b => {
