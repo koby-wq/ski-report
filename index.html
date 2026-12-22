@@ -79,7 +79,15 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 .pill{display:inline-block;font:bold 11.5px Tahoma,Verdana,sans-serif;padding:1px 6px;border:1px solid #000;margin-left:6px;vertical-align:1px}
 .p0{background:#00ff00}.p1{background:#ffff00}.p2{background:#ff9900}.p3{background:#ff4040;color:#fff}
 details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verdana,sans-serif}
-details.more iframe{height:560px}
+.stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
+.stmsg{margin:0;padding:10px 12px;font-size:13.5px}
+.st{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:13px/1.25 Tahoma,Verdana,sans-serif}
+.st th,.st td{padding:6px 9px;border-right:1px solid #c0c0c0;border-bottom:1px solid #c0c0c0;text-align:right;white-space:nowrap;background:#fff}
+.st thead th{position:sticky;top:0;z-index:2;background:#c0c0c0;font-size:12px;vertical-align:bottom;white-space:pre-line}
+.st .nm{position:sticky;left:0;z-index:1;width:124px;min-width:124px;max-width:124px;text-align:left;white-space:normal;border-right:2px solid #808080}
+.st thead .nm{z-index:3}
+.st .nm small{display:block;font-weight:400;color:#444;font-size:11.5px}
+.st .gp td,.st .gp th{background:#000080;color:#fff;border-right-color:#000080}
 </style>
 </head>
 <body>
@@ -156,7 +164,8 @@ details.more iframe{height:560px}
 <h2>Recent weather (SWMT)</h2>
 <div class="card"><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
 <div class="cap"><span id="wxasof">Last 24 hours, raw station data</span><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a></div></div>
-<details class="card more"><summary>Full station table</summary><iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml?widget=true&headers=false" title="SW Montana weather data" style="height:560px" loading="lazy"></iframe>
+<details class="card more"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="SWMT station table"><p class="stmsg">Loading station table…</p></div>
+<div class="cap"><span>Swipe sideways, station names stay put</span><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></div>
 </details>
 </section>
 
@@ -286,6 +295,14 @@ fetch(CSV).then(r=>r.text()).then(t=>{
   if(s.depth!=null&&s.depth<=0)s.depth=null;
   st.push(s);
  }
+ const COLS=[[2,"Now\n°F"],[3,"High\n24hr"],[4,"Low\n24hr"],[6,"Wind\nmph"],[7,"Wind\ndir"],[14,"Max\ngust"],[8,"Avg\nwind"],[9,"Avg dir\ndeg"],[10,"Wind run\nmiles"],[15,"New snow\n24hr in"],[16,"New SWE\nin"],[17,"Snow\ndensity"],[18,"Depth\nin"],[19,"RH\n%"],[5,"Hrs below\n32°F"]];
+ const cell=v=>{v=String(v??"").replace(/"/g,"").trim();return !v||/^(#|NO |NAN)|^-(6999|9999)/i.test(v)?"–":esc(v)};
+ let live=0;
+ const body=rows.slice(2).filter(r=>(r[0]||"").trim()).map(r=>{
+  if(r.slice(1).every(x=>!String(x).trim()))return `<tr class="gp"><th class="nm" scope="rowgroup">${esc(r[0].trim())}</th><td colspan="${COLS.length}"></td></tr>`;
+  const off=num(r[3])===0&&num(r[4])===0;if(!off)live++;
+  return `<tr><th class="nm" scope="row">${esc(r[0].trim())}<small>${num(r[1])?Math.round(num(r[1])).toLocaleString()+"'":""}</small></th>${COLS.map(c=>`<td>${off?"–":cell(r[c[0]])}</td>`).join("")}</tr>`}).join("");
+ document.getElementById("sttable").innerHTML=(live?"":`<p class="stmsg">The SWMT sheet is refreshing and has no readings yet. Reload in a minute.</p>`)+`<table class="st"><thead><tr><th class="nm" scope="col">Station</th>${COLS.map(c=>`<th scope="col">${c[1]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
  const top=(k,n,f=(a,b)=>b[k]-a[k])=>st.filter(s=>s[k]!=null).sort(f).slice(0,n);
  const snowy=top("snow",3).filter(s=>s.snow>0),gusty=top("gust",3),cold=top("cur",1,(a,b)=>a.cur-b.cur)[0],deep=top("depth",2);
  const L=s=>`${esc(s.name)} (${esc(s.range)}, ${s.elev?Math.round(s.elev).toLocaleString()+"'":""})`;
@@ -308,7 +325,7 @@ fetch(CSV).then(r=>r.text()).then(t=>{
   return bits.length?`<div class="rg"><b class="t">${esc(R)}</b><p>${bits.join(" ")}</p></div>`:"";
  }).join("");
  document.getElementById("wxasof").textContent=`Raw station data as of ${asof}. Unchecked readings, some sensors offline.`;
-}).catch(()=>{document.getElementById("wxsum").textContent="Couldn't load station data. Open the full table below."});
+}).catch(()=>{document.getElementById("wxsum").textContent="Couldn't load station data. Open the original sheet below.";document.getElementById("sttable").innerHTML='<p class="stmsg">Station table unavailable right now.</p>'});
 }
 </script>
 </body>
