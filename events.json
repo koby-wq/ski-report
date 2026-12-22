@@ -1,0 +1,223 @@
+{
+ "crosscut": {
+  "checked": "2026-12-22T17:02:56.398Z",
+  "events": [
+   {
+    "start": "2026-12-25",
+    "end": "",
+    "title": "Christmas at Crosscut",
+    "time": "10am to 4pm",
+    "url": "https://www.crosscutmt.org/events/2026-christmas"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "",
+    "title": "Cosmic Night Ski – New Years Eve Edition!",
+    "time": "4pm to 8pm",
+    "url": "https://www.crosscutmt.org/events/cosmic-night-ski-2026-12-31"
+   },
+   {
+    "start": "2027-01-30",
+    "end": "",
+    "title": "The Traverse Weekend",
+    "time": "12pm to 4pm",
+    "url": "https://www.crosscutmt.org/events/traverse-2027"
+   },
+   {
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "title": "Bangtail Biathlon",
+    "time": "7am",
+    "url": "https://www.crosscutmt.org/events/bangtail-biathlon-2027"
+   },
+   {
+    "start": "2027-02-13",
+    "end": "2027-02-14",
+    "title": "Skyloppet Community Race Event",
+    "time": "8am",
+    "url": "https://www.crosscutmt.org/events/2027skyloppet"
+   },
+   {
+    "start": "2027-02-27",
+    "end": "2027-02-28",
+    "title": "IMD Youth Championships",
+    "time": "8am",
+    "url": "https://www.crosscutmt.org/events/imd-youth-championships-2027"
+   },
+   {
+    "start": "2027-03-12",
+    "end": "2027-03-22",
+    "title": "Spring Season Pass Sale",
+    "time": "",
+    "url": "https://www.crosscutmt.org/events/spring-season-pass-sale-2027"
+   },
+   {
+    "start": "2027-03-12",
+    "end": "2027-03-13",
+    "title": "Fleet & Merch Sale for Season Pass Holders",
+    "time": "9am",
+    "url": "https://www.crosscutmt.org/events/sph-fleet-merch-sale-2027"
+   },
+   {
+    "start": "2027-03-14",
+    "end": "2027-03-31",
+    "title": "Fleet & Merch Sale for the Public",
+    "time": "9am",
+    "url": "https://www.crosscutmt.org/events/fleet-merch-sale-2027"
+   },
+   {
+    "start": "2027-07-24",
+    "end": "",
+    "title": "The Hoot at Crosscut",
+    "time": "8am to 2pm",
+    "url": "https://www.crosscutmt.org/events/the-hoot-at-crosscut-2027"
+   }
+  ],
+  "notice": ""
+ },
+ "bsf": {
+  "checked": "2026-12-22T17:02:56.712Z",
+  "events": [
+   {
+    "start": "2026-12-22",
+    "end": "",
+    "title": "Nordic Nights: Solstice Ski, Sunset Hills",
+    "time": "5pm",
+    "url": "https://www.bridgerskifoundation.org/events/nordic-nights"
+   },
+   {
+    "start": "2027-01-01",
+    "end": "",
+    "title": "Hyalite Tour, Hyalite Reservoir",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/hyalite-tour"
+   },
+   {
+    "start": "2027-01-09",
+    "end": "",
+    "title": "Nordic Nights: Bozeman Creek Hill Climb, Bozeman Creek/Sourdough Trail",
+    "time": "9am",
+    "url": "https://www.bridgerskifoundation.org/events/nordic-nights"
+   },
+   {
+    "start": "2027-01-15",
+    "end": "2027-01-16",
+    "title": "Avalanche Fundamentals Course, BSF Office (Fri) & Bridger Bowl (Sat)",
+    "time": "6pm",
+    "url": "https://www.bridgerskifoundation.org/events/undefined"
+   },
+   {
+    "start": "2027-01-15",
+    "end": "2027-01-16",
+    "title": "Banff Centre Mountain Film Festival, Willson Auditorium",
+    "time": "7pm",
+    "url": "https://www.bridgerskifoundation.org/events/banff-mountain-film-festival"
+   },
+   {
+    "start": "2027-01-16",
+    "end": "2027-01-18",
+    "title": "Alpine Races: Bridger YSL, Bridger Bowl",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/ysl"
+   },
+   {
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "title": "IFSA Bridger Bowl Jr 2*",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/IFSA"
+   },
+   {
+    "start": "2027-01-24",
+    "end": "",
+    "title": "Trail Ambassador Day, Bridger Creek Golf Course",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/undefined"
+   },
+   {
+    "start": "2027-02-03",
+    "end": "",
+    "title": "Bearskin Skimo Race, Bear Canyon Ski Hill, Bozeman",
+    "time": "6pm",
+    "url": "https://www.bearskinskimo.com/"
+   },
+   {
+    "start": "2027-02-06",
+    "end": "",
+    "title": "USASA Terrain Park Event, Bridger Bowl",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/undefined"
+   },
+   {
+    "start": "2027-02-10",
+    "end": "",
+    "title": "Nordic Nights: Valentine's Relay, Sunset Hills Trails, Bozeman",
+    "time": "5pm",
+    "url": "https://www.bridgerskifoundation.org/events/nordic-nights"
+   },
+   {
+    "start": "2027-02-10",
+    "end": "",
+    "title": "Bearskin Skimo Race, Bear Canyon Ski Hill",
+    "time": "6pm",
+    "url": "https://www.bearskinskimo.com/"
+   },
+   {
+    "start": "2027-02-12",
+    "end": "2027-02-14",
+    "title": "Northern Division Freestyle Competition, Bridger Bowl",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/freestyle-comp"
+   },
+   {
+    "start": "2027-02-17",
+    "end": "",
+    "title": "Bearskin Skimo Race, Bear Canyon Ski Hill, Bozeman",
+    "time": "6pm",
+    "url": "https://www.bearskinskimo.com/"
+   },
+   {
+    "start": "2027-02-20",
+    "end": "",
+    "title": "Nordic Nights: Full Moon Ski, Hyalite (exact location TBD)",
+    "time": "6pm",
+    "url": "https://www.bridgerskifoundation.org/events/nordic-nights"
+   },
+   {
+    "start": "2027-02-24",
+    "end": "",
+    "title": "Bearskin Skimo Race, Bear Canyon Ski Hill, Bozeman",
+    "time": "6pm",
+    "url": "https://www.bearskinskimo.com/"
+   },
+   {
+    "start": "2027-02-27",
+    "end": "",
+    "title": "Nordic Intermountain Youth Championships, Sunset Hills, Bozeman, MT",
+    "time": "9am",
+    "url": "https://www.bridgerskifoundation.org/events/undefined"
+   },
+   {
+    "start": "2027-03-03",
+    "end": "",
+    "title": "3 Hours of Lindley Ski-A-Thon, Sunset Hills (aka Lindley)",
+    "time": "5pm",
+    "url": "https://www.bridgerskifoundation.org/events/nordic-nights"
+   },
+   {
+    "start": "2027-03-05",
+    "end": "2027-03-06",
+    "title": "Freestyle Northern Division Championships, Bridger Bowl",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/undefined"
+   },
+   {
+    "start": "2027-03-26",
+    "end": "2027-03-28",
+    "title": "OHG Championships, Bridger Bowl",
+    "time": "10am",
+    "url": "https://www.bridgerskifoundation.org/events/ohg"
+   }
+  ]
+ }
+}
