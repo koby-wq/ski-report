@@ -69,6 +69,13 @@ h2::before{content:"\25A0  ";color:#c0c0c0}
 .snowhead b{font-family:Verdana,Tahoma,sans-serif}
 .legend{color:#000}
 .n2{flex:none;font:bold 14px Tahoma,Verdana,sans-serif;padding:3px 8px;border:2px outset #fff;background:#c0c0c0;color:#000}.n2.on{background:#ffff00;color:#f00}
+.pd{background:#ff00ff;color:#fff}.p5{background:#000;color:#fff}
+.hu{background:#fff;border:2px inset #fff;margin:8px;padding:8px 10px;font-size:14.5px}
+.hu h3{margin:0 0 4px;font:bold 13px Tahoma,Verdana,sans-serif;color:#000080}
+.hu p{margin:4px 0}.hu .pill{margin:0 6px 0 0}.hu.hot{background:#ffff00;border:3px solid #f00}
+.hubtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hubtn a{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:8px 10px;text-decoration:none}
+.hubtn a:active{border-style:inset}
 section{margin-top:18px}
 footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20px 10px 40px;text-shadow:1px 1px 0 #000}
 .uc{height:12px;background:repeating-linear-gradient(45deg,#ffd800 0 12px,#000 12px 24px);margin:14px 0}
@@ -97,9 +104,9 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <p id="now">Live from each source</p>
 </header>
 <div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
-<script>window.TK={grm:"FRESHEST CORDUROY: CROSSCUT (MON AM)"};window.tick=function(){const o=["now","wind","snow24","next3","grm"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
+<script>window.TK={grm:"FRESHEST CORDUROY: CROSSCUT (MON AM)"};window.tick=function(){const o=["alert","avy","event","now","wind","snow24","next3","grm"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <nav>
-<a href="#today">Today</a><a href="#snowfall">Snowfall</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#stations">Stations</a><a href="#nordic">Nordic</a><a href="#links">Links</a>
+<a href="#alerts">Alerts</a><a href="#today">Today</a><a href="#snowfall">Snowfall</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#stations">Stations</a><a href="#nordic">Nordic</a><a href="#links">Links</a>
 </nav>
 <main>
 
@@ -123,6 +130,17 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 @media(max-width:520px){.wx .opt{display:none}}
 </style>
+
+<section id="alerts">
+<h2>Heads up</h2>
+<div class="card">
+<div class="hu" id="hunws"><h3>Weather alerts</h3><p>Checking the National Weather Service…</p></div>
+<div class="hu" id="huavy"><h3>Avalanche danger</h3><p>Checking the avalanche center…</p></div>
+<div class="hu"><h3>Bridger Bowl closures and delays</h3><p>Bridger posts these on its own snow report each morning.</p><div class="hubtn"><a href="https://bridgerbowl.com/weather">Today's message + lift status ↗</a><a href="tel:+14065862389">Snow phone</a></div></div>
+<div class="hu" id="huev"><h3>Coming up</h3></div>
+<div class="cap"><span>Alerts are live. Event dates checked Dec 22.</span><span><a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></span></div>
+</div>
+</section>
 
 <section id="today">
 <h2>Today's weather</h2>
@@ -194,7 +212,87 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 </section>
 <div class="uc"></div>
 </main>
-<footer>Data: Open-Meteo, NOAA NBM, Windy, Nordic Pulse, SWMT.</footer>
+<footer>Data: Open-Meteo, NOAA NBM, NWS, GNFAC via avalanche.org, Windy, Nordic Pulse, SWMT.</footer>
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i),TZ="America/Denver";
+const getj=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+/* ---------- NWS alerts ---------- */
+const SP=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
+Promise.allSettled(SP.map(s=>getj(`https://api.weather.gov/alerts/active?point=${s[1]},${s[2]}`))).then(R=>{
+ const m=new Map(),miss=[];
+ R.forEach((r,i)=>{if(r.status!=="fulfilled"){miss.push(SP[i][0]);return}
+  for(const f of r.value.features||[]){const a=f.properties,end=a.ends||a.expires,k=a.event+end;
+   if(!m.has(k))m.set(k,{ev:a.event,end,at:SP[i],areas:[]});if(!m.get(k).areas.includes(SP[i][0]))m.get(k).areas.push(SP[i][0])}});
+ const L=[...m.values()],when=d=>new Date(d).toLocaleString("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"2-digit"});
+ let h="<h3>Weather alerts</h3>"+L.map(a=>`<p><b><a href="https://forecast.weather.gov/MapClick.php?lat=${a.at[1]}&lon=${a.at[2]}">${esc(a.ev)}</a></b> until ${esc(when(a.end))}: ${esc(a.areas.join(", "))}</p>`).join("");
+ if(miss.length)h+=`<p>Couldn't check ${miss.length===SP.length?"the National Weather Service":esc(miss.join(", "))}. <a href="https://www.weather.gov/tfx/">Look here ↗</a></p>`;
+ else if(!L.length)h+="<p>No active National Weather Service alerts for these areas.</p>";
+ $("hunws").innerHTML=h;$("hunws").classList.toggle("hot",L.length>0);
+ if(L.length){TK.alert="ALERT: "+L.map(a=>a.ev.toUpperCase()+" ("+a.areas.join(", ").toUpperCase()+")").join(" / ");tick()}
+});
+/* ---------- avalanche danger ---------- */
+const Z=[["Bridger Range","Bridgers"],["Northern Gallatin Range","Hyalite"],["Northern Madison Range","Big Sky"],["Cooke City","Cooke City"]];
+const AV="https://www.mtavalanche.com/avalanche-forecast";
+getj("https://api.avalanche.org/v2/public/products/map-layer/GNFAC").then(j=>{
+ const by=Object.fromEntries((j.features||[]).map(f=>[f.properties.name,f.properties]));let warn=[],old=false;
+ const h=Z.map(([k,n])=>{const a=by[k],l=a?+a.danger_level:0,end=a&&a.end_date?new Date(a.end_date+(/Z$/.test(a.end_date)?"":"Z")):null;
+  const exp=!!end&&end<new Date();if(exp)old=true;const ok=l>=1&&l<=5&&!exp;
+  if(ok&&l>=4)warn.push(n.toUpperCase()+" "+String(a.danger).toUpperCase());
+  return `<p><span class="pill ${ok?["p0","p1","p2","p3","p5"][l-1]:""}">${ok?l+" "+esc(String(a.danger).toUpperCase()):"NO RATING"}</span>${esc(n)}</p>`}).join("");
+ $("huavy").innerHTML=`<h3>Avalanche danger today</h3>${h}${old?"<p>Today's forecast isn't posted yet.</p>":""}<p><a href="${AV}">Read the full GNFAC forecast ↗</a></p>`;
+ if(warn.length){TK.avy="AVALANCHE DANGER: "+warn.join(" / ");tick()}
+}).catch(()=>{$("huavy").innerHTML=`<h3>Avalanche danger</h3><p>Couldn't load the ratings. <a href="${AV}">Check GNFAC ↗</a></p>`});
+/* ---------- events: [start,end,who,what,time,link] ---------- */
+const CC="https://www.crosscutmt.org/events-calendar",BS="https://www.bridgerskifoundation.org/events/main",BB="https://bridgerbowl.com/events";
+const EV=[
+["2026-12-22","","BSF","Nordic Nights Solstice Ski, Lindley","5 to 6:30pm",BS],
+["2026-12-25","","Crosscut","Open Christmas Day, short hours","10am to 4pm",CC],
+["2026-12-30","","Bridger Bowl","Torchlight parade and fireworks","",BB],
+["2026-12-31","","Crosscut","Cosmic Night Ski, New Year's Eve","4 to 8pm",CC],
+["2027-01-01","","BSF","Hyalite Tour, Hyalite Reservoir","10am",BS],
+["2027-01-09","","BSF","Bozeman Creek Hill Climb, Sourdough","9am",BS],
+["2027-01-10","","Crosscut","$10 day passes","",CC],
+["2027-01-15","2027-01-16","BSF","Banff Mountain Film Festival, Willson","7pm",BS],
+["2027-01-15","2027-01-16","BSF","Avalanche Fundamentals course","6pm Fri",BS],
+["2027-01-16","","Crosscut","Cosmic Night Ski","",CC],
+["2027-01-16","2027-01-18","BSF","YSL alpine races at Bridger Bowl","10am",BS],
+["2027-01-23","2027-01-24","BSF","IFSA junior freeride comp at Bridger Bowl","10am",BS],
+["2027-01-24","","BSF","Trail Ambassador Day, Bridger Creek","10am",BS],
+["2027-01-25","","Crosscut","Cosmic Night Ski","",CC],
+["2027-01-30","","Crosscut","The Traverse Weekend","12 to 4pm",CC],
+["2027-02-03","","BSF","Bearskin Skimo Race, Bear Canyon","6pm",BS],
+["2027-02-04","","Crosscut","Cosmic Night Ski","",CC],
+["2027-02-06","","BSF","USASA terrain park event at Bridger Bowl","10am",BS],
+["2027-02-06","2027-02-07","Crosscut","Bangtail Biathlon","7am",CC],
+["2027-02-10","","BSF","Valentine's Relay, Sunset Hills","5pm",BS],
+["2027-02-10","","BSF","Bearskin Skimo Race, Bear Canyon","6pm",BS],
+["2027-02-10","","Crosscut","$10 day passes","",CC],
+["2027-02-12","2027-02-14","BSF","Freestyle competition at Bridger Bowl","10am",BS],
+["2027-02-13","2027-02-14","Crosscut","Skyloppet race weekend","8am",CC],
+["2027-02-17","","BSF","Bearskin Skimo Race, Bear Canyon","6pm",BS],
+["2027-02-20","","BSF","Full Moon Ski, Hyalite","6pm",BS],
+["2027-02-20","","Crosscut","Cosmic Night Ski","",CC],
+["2027-02-24","","BSF","Bearskin Skimo Race, Bear Canyon","6pm",BS],
+["2027-02-27","2027-02-28","Crosscut","IMD Youth Championships","8am",CC],
+["2027-03-03","","BSF","3 Hours of Lindley Ski-A-Thon","5 to 8pm",BS],
+["2027-03-05","2027-03-06","BSF","Freestyle championships at Bridger Bowl","10am",BS],
+["2027-03-10","","Crosscut","$10 day passes","",CC],
+["2027-03-26","2027-03-28","BSF","OHG Championships at Bridger Bowl","10am",BS]];
+const iso=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const at=s=>new Date(s+"T12:00:00Z"),gap=s=>Math.round((at(s)-at(iso))/864e5),dow=at(iso).getUTCDay();
+const evs=EV.filter(e=>(e[1]||e[0])>=iso);
+/* Crosscut night ski: Mon, Thu, Sat through the end of February */
+if([1,4,6].includes(dow)&&iso<="2027-02-28"&&!evs.some(e=>e[2]==="Crosscut"&&e[0]<=iso))evs.unshift([iso,"","Crosscut","Night ski","",CC]);
+let near=evs.filter(e=>gap(e[0])<=14).slice(0,7);if(!near.length)near=evs.slice(0,1);
+const md=s=>at(s).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"});
+$("huev").innerHTML="<h3>Coming up</h3>"+(near.length?near.map(e=>{const g=gap(e[0]),lab=g<=0?"TODAY":g===1?"TOMORROW":md(e[0]);
+ return `<p><span class="pill ${g<=0?"pd":g===1?"p1":""}">${lab}</span><b>${esc(e[2])}:</b> <a href="${e[5]}">${esc(e[3])}</a>${e[4]?", "+esc(e[4]):""}${e[1]&&e[1]>iso?" (through "+md(e[1])+")":""}</p>`}).join(""):"<p>Nothing left on this season's list.</p>");
+const td=evs.filter(e=>e[0]<=iso);
+if(td.length){TK.event="TODAY: "+td.map(e=>(e[2]+" "+e[3]+(e[4]?" "+e[4]:"")).toUpperCase()).join(" / ");tick()}
+}
+</script>
 
 <script>
 {
