@@ -104,7 +104,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <p id="now">Live from each source</p>
 </header>
 <div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
-<script>window.TK={grm:"FRESHEST CORDUROY: CROSSCUT (MON AM)"};window.tick=function(){const o=["alert","avy","event","now","wind","snow24","next3","grm"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
+<script>window.TK={};window.tick=function(){const o=["alert","avy","cc","event","now","wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <nav>
 <a href="#alerts">Alerts</a><a href="#today">Today</a><a href="#snowfall">Snowfall</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#stations">Stations</a><a href="#nordic">Nordic</a><a href="#links">Links</a>
 </nav>
@@ -136,9 +136,10 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <div class="card">
 <div class="hu" id="hunws"><h3>Weather alerts</h3><p>Checking the National Weather Service…</p></div>
 <div class="hu" id="huavy"><h3>Avalanche danger</h3><p>Checking the avalanche center…</p></div>
+<div class="hu hot" id="hucc" hidden></div>
 <div class="hu"><h3>Bridger Bowl closures and delays</h3><p>Bridger posts these on its own snow report each morning.</p><div class="hubtn"><a href="https://bridgerbowl.com/weather">Today's message + lift status ↗</a><a href="tel:+14065862389">Snow phone</a></div></div>
 <div class="hu" id="huev"><h3>Coming up</h3></div>
-<div class="cap"><span>Alerts are live. Event dates checked Dec 22.</span><span><a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></span></div>
+<div class="cap"><span id="evchk">Alerts are live. Event dates checked Dec 22.</span><span><a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></span></div>
 </div>
 </section>
 
@@ -191,10 +192,11 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 
 <section id="nordic">
 <h2>Nordic grooming</h2>
-<div class="card"><div class="sum" id="grsum"><p><b>Freshest:</b> Crosscut, groomed wall to wall for classic and skate this morning.</p><p><b>Rolled after the storm, not yet set:</b> Sourdough and Lindley (Sunday). <b>Older:</b> Lone Mountain Ranch (Saturday), Hyalite (Sunday report). Highland Glen hasn't been groomed this season.</p></div><div class="pad2" id="grareas"><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley Park (Sunset Hills)</a></b><span class="pill p1">Sun 10:52am</span><p>Last groomed Sun 10:52am: 3 of 5 trails (5.8 of 6.7 km), including Upper Sunset Loops and Main Loop.</p><q>"Yesterday's rainfall didn't decimate our trails, but things are a little wet underneath 2-3" new dense snow, roller compacted throughout. Please watch for thin/wet areas." (Sun 11:25am)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Highland Glen</a></b><span class="pill p3">not this season</span><p>No grooming logged on Nordic Pulse yet this season (last pass Dec 28, 2025).</p></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a></b><span class="pill p1">Sun 4:30pm</span><p>Last groomed Sun 4:30pm: all 5 trails (24.7 km) rolled wide after the storm. No track set yet.</p><q>"Sourdough picked up 4-7" of heavy, wet snow overnight Sunday. Everything rolled wide, and should set up well as temperatures drop. We'll be back soon to smooth things out with the groomer!" (Sun 5:51pm)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a></b><span class="pill p0">this morning</span><p>Groomed this morning, last pass 8:00am: 48 of 57 trails (35.9 of 39.2 km) in the last 24 hours. Groomers may still be out.</p><q>"Currently lightly snowing with light to moderate gusts. We'll be groomed out wall to wall for classic and skate today. Conditions should be slightly quicker and more compact than yesterday." (Mon 6:33am)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite Reservoir</a></b><span class="pill p2">per Sun report</span><p>The USFS groomer's GPS last logged Thu Dec 17, but Sunday's report says the crew hit almost everything, with classic set in the Blackmore loops, part of West Shore and Lick-Wildhorse-Hood.</p><q>"Expect generally soft, wintery conditions, especially going south and over Sleeping Giant. Please be heads up for moose on the west shore trail, especially those recreating with dogs!" (Sun 7:54am)</q></div><div class="rg"><b class="t"><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></b><span class="pill p2">Sat 3:44am</span><p>Last groomed Sat 3:44am. Nothing groomed in the last 24 hours across its 30 trails (75 km).</p><q>"Wildlife caution, North Fork to Walking Jim's: an aggressive moose is in the area. Avoid the stretch if possible or give wide clearance." (Thu 5:32pm)</q></div></div>
-<div class="cap"><span id="grasof">Summary from Nordic Pulse as of Mon Dec 21, 8:05am. Live maps below.</span><a href="https://nordic-pulse.com/ski-areas/US/MT">Nordic Pulse ↗</a></div></div>
+<div class="card"><div class="hu"><h3>Latest groomer reports</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></div></div></div>
 <div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation?embed=true&header=false&footer=false&tempUnits=F" title="BSF grooming" style="height:620px" loading="lazy"></iframe>
 <div class="cap"><span>BSF: Sourdough, Hyalite, Bridger Creek, Highland Glen</span><a href="https://www.bridgerskifoundation.org/trails/grooming-report">BSF ↗</a></div></div>
+<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough?embed=true&header=false&footer=false&tempUnits=F" title="Sourdough grooming" style="height:720px" loading="lazy"></iframe>
+<div class="cap"><span>Sourdough</span><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Nordic Pulse ↗</a></div></div>
 <div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski?embed=true&header=false&footer=false&tempUnits=F" title="Crosscut grooming" style="height:720px" loading="lazy"></iframe>
 <div class="cap"><span>Crosscut ski trails</span><a href="https://www.crosscutmt.org/grooming-report">Crosscut ↗</a></div></div>
 <div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Snowshoe-Fatbike?embed=true&header=false&footer=false&tempUnits=F" title="Crosscut Narrow Gauge grooming" style="height:560px" loading="lazy"></iframe>
@@ -282,7 +284,8 @@ const EV=[
 ["2027-03-26","2027-03-28","BSF","OHG Championships at Bridger Bowl","10am",BS]];
 const iso=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const at=s=>new Date(s+"T12:00:00Z"),gap=s=>Math.round((at(s)-at(iso))/864e5),dow=at(iso).getUTCDay();
-const evs=EV.filter(e=>(e[1]||e[0])>=iso);
+function drawEvents(EV){
+const evs=EV.filter(e=>(e[1]||e[0])>=iso).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
 /* Crosscut night ski: Mon, Thu, Sat through the end of February */
 if([1,4,6].includes(dow)&&iso<="2027-02-28"&&!evs.some(e=>e[2]==="Crosscut"&&e[0]<=iso))evs.unshift([iso,"","Crosscut","Night ski","",CC]);
 let near=evs.filter(e=>gap(e[0])<=14).slice(0,7);if(!near.length)near=evs.slice(0,1);
@@ -290,7 +293,25 @@ const md=s=>at(s).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",mon
 $("huev").innerHTML="<h3>Coming up</h3>"+(near.length?near.map(e=>{const g=gap(e[0]),lab=g<=0?"TODAY":g===1?"TOMORROW":md(e[0]);
  return `<p><span class="pill ${g<=0?"pd":g===1?"p1":""}">${lab}</span><b>${esc(e[2])}:</b> <a href="${e[5]}">${esc(e[3])}</a>${e[4]?", "+esc(e[4]):""}${e[1]&&e[1]>iso?" (through "+md(e[1])+")":""}</p>`}).join(""):"<p>Nothing left on this season's list.</p>");
 const td=evs.filter(e=>e[0]<=iso);
-if(td.length){TK.event="TODAY: "+td.map(e=>(e[2]+" "+e[3]+(e[4]?" "+e[4]:"")).toUpperCase()).join(" / ");tick()}
+if(td.length)TK.event="TODAY: "+td.map(e=>(e[2]+" "+e[3]+(e[4]?" "+e[4]:"")).toUpperCase()).join(" / ");else delete TK.event;tick();
+}
+drawEvents(EV);
+/* daily copy of the Crosscut and BSF calendars, saved by the GitHub job */
+const ok=u=>/^https:\/\//.test(u)?u.replace(/"/g,"%22"):"#";
+getj("https://raw.githubusercontent.com/koby-wq/ski-report/main/events.json").catch(()=>getj("events.json")).then(j=>{
+ const rows=(s,who)=>s.events.map(e=>[e.start,e.end||"",who,e.title,e.time||"",ok(e.url)]);
+ let list=EV.filter(e=>e[2]==="Bridger Bowl");
+ const c=j.crosscut,b=j.bsf;
+ if(c){const r=rows(c,"Crosscut");
+  /* cosmic nights and $10 days are page text on Crosscut's site, not calendar entries */
+  list=list.concat(r,EV.filter(e=>e[2]==="Crosscut"&&/^(Cosmic|\$10)/.test(e[3])&&!r.some(x=>x[0]===e[0]&&/cosmic|\$10/i.test(x[3]))))}
+ else list=list.concat(EV.filter(e=>e[2]==="Crosscut"));
+ list=list.concat(b?rows(b,"BSF"):EV.filter(e=>e[2]==="BSF"));
+ drawEvents(list);
+ const f=s=>s?new Date(s.checked).toLocaleString("en-US",{timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"Dec 22";
+ $("evchk").textContent=`Alerts are live. Calendars checked: Crosscut ${f(c)}, BSF ${f(b)}.`;
+ if(c&&c.notice&&Date.now()-new Date(c.checked)<36*36e5){$("hucc").innerHTML=`<h3>Crosscut notice</h3><p>${esc(c.notice)} <a href="https://www.crosscutmt.org/">Crosscut ↗</a></p>`;$("hucc").hidden=false;TK.cc="CROSSCUT: "+c.notice.toUpperCase();tick()}
+}).catch(()=>{});
 }
 </script>
 
