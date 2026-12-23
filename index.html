@@ -946,7 +946,18 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&/^-?[\d.]+$/.test(String(v).trim())?n:null};
 /* ---------- SWMT station summary ---------- */
 const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pub?gid=459180709&single=true&output=csv";
-fetch(CSV).then(r=>r.text()).then(t=>{
+/* the sheet goes blank for a bit each time it refreshes, and a blank sheet reads as all zeros. Never show that as "no new snow": use the last good copy saved on this device, and keep checking. */
+const KEEP="swmt",MSG=h=>`<p class="stmsg"><b>${h}</b></p>`;let tries=0;
+const good=t=>{const S=t.trim().split(/\r?\n/).slice(2).map(l=>l.split(",")).filter(r=>(r[0]||"").trim()&&r.slice(1).some(x=>x.trim())),up=S.filter(r=>{const h=num(r[3]),l=num(r[4]);return h!=null&&l!=null&&!(h===0&&l===0)});return S.length>5&&up.length>=S.length/4};
+const load=()=>fetch(CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>"").then(t=>{
+ if(good(t)){try{localStorage.setItem(KEEP,JSON.stringify({t,at:Date.now()}))}catch(e){}return paint(t,"")}
+ let s=null;try{s=JSON.parse(localStorage.getItem(KEEP))}catch(e){}
+ const why=t?"The SWMT sheet is refreshing.":"Couldn't reach the SWMT sheet.",more=++tries<20;
+ if(s&&Date.now()-s.at<12*36e5&&good(s.t))paint(s.t,why);
+ else{const m=why+(more?" Checking again every 30 seconds.":" Reload to try again.");document.getElementById("wxsum").textContent=m;document.getElementById("wxranges").innerHTML="";document.getElementById("wxasof").textContent="No readings to show right now.";document.getElementById("sttable").innerHTML=MSG(m)}
+ if(more)setTimeout(load,3e4);
+});
+const paint=(t,stale)=>{
  const rows=t.trim().split(/\r?\n/).map(l=>l.split(","));
  const asof=rows[0][0];let range="";const st=[];
  for(const r of rows.slice(2)){
@@ -956,23 +967,22 @@ fetch(CSV).then(r=>r.text()).then(t=>{
   const s={name,range,elev:num(r[1]),cur:dead?null:num(r[2]),hi:dead?null:hi,lo:dead?null:lo,
    wind:num(r[6]),avg:num(r[8]),gust:num(r[14]),snow:num(r[15]),swe:num(r[16]),depth:num(r[18])};
   if(s.gust!=null&&(s.gust<=0||s.gust>150))s.gust=null;
-  if(s.snow!=null&&(s.snow<0||s.snow>60))s.snow=null;
+  if(s.snow!=null&&(s.snow<0||s.snow>60||(dead&&!s.snow)))s.snow=null;
   if(s.depth!=null&&s.depth<=0)s.depth=null;
   st.push(s);
  }
  const COLS=[[2,"Now\n°F"],[3,"High\n24hr"],[4,"Low\n24hr"],[6,"Wind\nmph"],[7,"Wind\ndir"],[14,"Max\ngust"],[8,"Avg\nwind"],[9,"Avg dir\ndeg"],[10,"Wind run\nmiles"],[15,"New snow\n24hr in"],[16,"New SWE\nin"],[17,"Snow\ndensity"],[18,"Depth\nin"],[19,"RH\n%"],[5,"Hrs below\n32°F"]];
  const cell=v=>{v=String(v??"").replace(/"/g,"").trim();return !v||/^(#|NO |NAN)|^-(6999|9999)/i.test(v)?"–":esc(v)};
- let live=0;
  const body=rows.slice(2).filter(r=>(r[0]||"").trim()).map(r=>{
   if(r.slice(1).every(x=>!String(x).trim()))return `<tr class="gp"><th class="nm" scope="rowgroup">${esc(r[0].trim())}</th><td colspan="${COLS.length}"></td></tr>`;
-  const off=num(r[3])===0&&num(r[4])===0;if(!off)live++;
+  const off=num(r[3])===0&&num(r[4])===0;
   return `<tr><th class="nm" scope="row">${esc(r[0].trim())}<small>${num(r[1])?Math.round(num(r[1])).toLocaleString()+"'":""}</small></th>${COLS.map(c=>`<td>${off?"–":cell(r[c[0]])}</td>`).join("")}</tr>`}).join("");
- document.getElementById("sttable").innerHTML=(live?"":`<p class="stmsg">The SWMT sheet is refreshing and has no readings yet. Reload in a minute.</p>`)+`<table class="st"><thead><tr><th class="nm" scope="col">Station</th>${COLS.map(c=>`<th scope="col">${c[1]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+ document.getElementById("sttable").innerHTML=(stale?MSG(`${stale} Last good reading: ${esc(asof)}.`):"")+`<table class="st"><thead><tr><th class="nm" scope="col">Station</th>${COLS.map(c=>`<th scope="col">${c[1]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
  const top=(k,n,f=(a,b)=>b[k]-a[k])=>st.filter(s=>s[k]!=null).sort(f).slice(0,n);
  const snowy=top("snow",3).filter(s=>s.snow>0),gusty=top("gust",3),cold=top("cur",1,(a,b)=>a.cur-b.cur)[0],deep=top("depth",2);
  const L=s=>`${esc(s.name)} (${esc(s.range)}, ${s.elev?Math.round(s.elev).toLocaleString()+"'":""})`;
- const lines=[];
- lines.push(snowy.length?`<p><b>New snow, 24 hr:</b> ${snowy.map(s=>`${L(s)} <span class="hi">${s.snow}"</span>`).join(", ")}.</p>`:`<p><b>New snow, 24 hr:</b> none reported at stations with snow sensors.</p>`);
+ const lines=stale?[`<p><b>${stale}</b> Showing the last good reading, from ${esc(asof)}.</p>`]:[];
+ lines.push(snowy.length?`<p><b>New snow, 24 hr:</b> ${snowy.map(s=>`${L(s)} <span class="hi">${s.snow}"</span>`).join(", ")}.</p>`:st.some(s=>s.snow!=null)?`<p><b>New snow, 24 hr:</b> none reported at stations with snow sensors.</p>`:`<p><b>New snow, 24 hr:</b> no snow sensors are reporting right now.</p>`);
  if(gusty.length)lines.push(`<p><b>Strongest gusts:</b> ${gusty.map(s=>`${L(s)} <span class="hi">${Math.round(s.gust)} mph</span>`).join(", ")}.</p>`);
  if(cold)lines.push(`<p><b>Coldest right now:</b> ${L(cold)} at ${Math.round(cold.cur)}°F.</p>`);
  if(deep.length)lines.push(`<p><b>Deepest snowpack:</b> ${deep.map(s=>`${L(s)} ${Math.round(s.depth)}"`).join(", ")}.</p>`);
@@ -990,7 +1000,8 @@ fetch(CSV).then(r=>r.text()).then(t=>{
   return bits.length?`<div class="rg"><b class="t">${esc(R)}</b><p>${bits.join(" ")}</p></div>`:"";
  }).join("");
  document.getElementById("wxasof").textContent=`Straight from the sensors as of ${asof}. Some may be offline or glitchy.`;
-}).catch(()=>{document.getElementById("wxsum").textContent="Couldn't load station data. Open the original sheet below.";document.getElementById("sttable").innerHTML='<p class="stmsg">Station table unavailable right now.</p>'});
+};
+load();
 }
 </script>
 </body>
