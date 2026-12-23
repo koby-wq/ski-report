@@ -164,7 +164,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 const ST=[["Bozeman","boz","in town","4,900'"],["Bridger",365,"Brackett Creek","7,370'"],["Hyalite",754,"Shower Falls","8,060'"],["Big Sky",590,"Lone Mountain","8,820'"],["Cooke City",480,"Fisher Creek","9,110'"],["Emigrant",635,"Monument Peak","8,740'"]];
 const $=i=>document.getElementById(i),cv=$("stkv"),g=cv.getContext("2d"),PX=2,H=160,BASE=6,HEAD=40;
 /* OLD is the squashed layer of snow from before this week; the stakes read zero at its top */
-const OLD=26,CO=["#ffffff","#6fe3ff","#ff8fd8","#76839a"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
+const OLD=26,CO=["#ffffff","#ccd4de","#949eac","#4b5361"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const F={" ":"000000000000000",O:"111101101101111",L:"100100100100111",D:"110101101101110",S:"111100111001111",N:"110101101101101",W:"101101111111101",0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
 let shov=false,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
@@ -222,15 +222,15 @@ function draw(){
   for(let i=0;i<=top;i++){const y=Math.round(Z-i*k),big=i%step===0;if(k<1.5&&!big&&i%6)continue;g.fillStyle=big?"#d00000":"#000";g.fillRect(sx,y,big?10:3,1);if(big&&i){num(i,sx+14,y-1,"#000");num(i,sx+13,y-2,"#fff")}}}
  for(let x=0;x<W;x++){const t=Math.round(h[x]);if(t<1)continue;const o=want[x]-D[x];
   g.fillStyle=CO[0];g.fillRect(x,G-t,1,t);
-  for(let i=0;i<3;i++){const w=Math.min(t,Math.round(K[i][x]+o));if(w>0){g.fillStyle=CO[i+1];g.fillRect(x,G-w,1,w)}}
+  for(let i=0;i<3;i++){const w=Math.min(t,Math.round(K[i][x]+o));if(w>0){g.fillStyle=CO[i+1];g.fillRect(x,G-w,1,w);if(w<t){g.fillStyle="#2c333e";g.fillRect(x,G-w,1,1)}}}
   const w=Math.min(t,Math.round(K[2][x]+o));
-  if(w>0)for(let y=1;y<w;y++){const deep=1-y/Math.max(1,K[2][x]);if((x*7+y*13+(x*y)%5)%11<deep*7){g.fillStyle="#5d6a82";g.fillRect(x,G-y,1,1)}}
-  g.fillStyle="#fff";g.fillRect(x,G-t,1,Math.min(2,t))}
+  if(w>0)for(let y=1;y<w;y++){const deep=1-y/Math.max(1,K[2][x]);if((x*7+y*13+(x*y)%5)%11<deep*7){g.fillStyle="#3b424e";g.fillRect(x,G-y,1,1)}}
+ }
  if(shov&&!egg&&!sweep&&loaded){const s=spr("shovel"),x=Math.round(W/ST.length*.62),y=G-Math.max(0,h[Math.min(W-1,x+2)])-s.height+9-Math.round(Math.abs(Math.sin(tk*.09))*4);put("shovel",x,y,.12);const lv=h[Math.min(W-1,x+2)]+7;for(let i=x-1;i<x+16;i++){const q=Math.round(h[i]||0);if(q>2&&q<lv){g.fillStyle="#fff";g.fillRect(i,G-q,1,Math.min(q,9))}}}
  if(egg)drawEgg();
  g.fillStyle="#4a3a28";g.fillRect(0,G,W,BASE);
  g.globalAlpha=.22;g.fillStyle="#806000";for(const sx of SX)for(let x=sx;x<sx+10;x++)g.fillRect(x,G-h[x],1,h[x]);g.globalAlpha=1;
- {const x=Math.round(W/2-16);if(loaded&&Math.min(...h.slice(x,x+32))>OLD-5){num("OLD SNOW",x+1,G-OLD/2-1,"#2c3648");num("OLD SNOW",x,G-OLD/2-2,"#fff")}}
+ {const x=Math.round(W/2-16);if(loaded&&Math.min(...h.slice(x,x+32))>OLD-5){num("OLD SNOW",x+1,G-OLD/2-1,"#1c212a");num("OLD SNOW",x,G-OLD/2-2,"#fff")}}
  if(sweep)drawCrew();
  for(const b of bits){g.fillStyle=b.c||"#fff";g.fillRect(b.x|0,b.y|0,b.s||2,b.s||2)}
 }
@@ -522,7 +522,7 @@ const today=EGG[(forced!=null&&forced!==""?Math.abs(+forced)|0:dayNo)%EGG.length
 const art={};
 function spr(n){if(art[n])return art[n];const R=SPR[n].split("\n"),c=document.createElement("canvas");c.width=Math.max(...R.map(r=>r.length))*2;c.height=R.length*2;const q=c.getContext("2d");R.forEach((r,y)=>[...r].forEach((ch,x)=>{if(PAL[ch]){q.fillStyle=PAL[ch];q.fillRect(x*2,y*2,2,2)}}));return art[n]=c}
 let egg=null,armed=true;
-function hatch(){armed=false;egg={t:0};h=h.map(()=>0);idle=0;fill=0;$("stke").textContent=today[2];$("stke").hidden=false;$("stkm").textContent=said="You found today's surprise. New one tomorrow.";if(still)draw()}
+function hatch(){armed=false;egg={t:0};h=h.map(()=>0);idle=0;fill=0;$("stke").textContent=today[2];$("stke").hidden=false;$("stkm").textContent=said="";if(still)draw()}
 function unhatch(){egg=null;$("stke").hidden=true}
 function put(n,x,y,rot){const s=spr(n);g.save();g.translate(Math.round(x+s.width/2),Math.round(y+s.height/2));if(rot)g.rotate(rot);g.drawImage(s,-s.width/2,-s.height/2);g.restore()}
 /* "Sweep it off": one of five crews, never the same one twice in a row */
