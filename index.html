@@ -152,7 +152,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <section id="stake">
 <h2>Snow stakes</h2>
 <div class="card">
-<div class="stk"><div class="shv" id="shv">Shovel check: looking at town…</div><div class="stkr" id="stkr"></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stke" id="stke" role="status" hidden></div></div></div>
+<div class="stk"><div class="shv" id="shv" hidden></div><div class="stkr" id="stkr"></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stke" id="stke" role="status" hidden></div></div></div>
 <div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><span id="stkm">Swipe the snow to clear it.</span></div>
 <div class="cap"><span id="stkn">New snow, SNOTEL</span><a id="stkl" href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a></div>
 </div>
@@ -165,7 +165,7 @@ const $=i=>document.getElementById(i),cv=$("stkv"),g=cv.getContext("2d"),PX=2,H=
 const CO=["#ffffff","#bff4ff","#ffc4ec","#a3bfe8"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const F={0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
-let shov=false,tk=0,feel=null,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
+let shov=false,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
 const ppi=()=>(H-BASE-HEAD)/top;
 function num(s,x,y,c){g.fillStyle=c;for(const ch of String(s)){for(let i=0;i<15;i++)if(F[ch][i]==="1")g.fillRect(x+i%3,y+(i/3|0),1,1);x+=4}}
 function sizeUp(){
@@ -201,15 +201,15 @@ function aim(){const k=ppi();D=[];K=[[],[],[]];want=[];
 function settle(){for(let p=0;p<2;p++)for(let x=1;x<W;x++){const d=h[x]-h[x-1];if(Math.abs(d)>5){const m=(Math.abs(d)-5)*.22*Math.sign(d);h[x]-=m;h[x-1]+=m}}}
 /* this week's snow comes off in one pass; below that it's packed, and takes more passes the deeper you go */
 function carve(x0,x1,y,vx,force){
- const R=11,lo=Math.min(x0,x1),hi=Math.max(x0,x1),a=Math.max(0,Math.floor(lo-R)),z=Math.min(W-1,Math.ceil(hi+R)),pass=(hi-lo)/(hi-lo+2*R);let any=false,fs=0,fn=0;
+ const R=11,lo=Math.min(x0,x1),hi=Math.max(x0,x1),a=Math.max(0,Math.floor(lo-R)),z=Math.min(W-1,Math.ceil(hi+R)),pass=(hi-lo)/(hi-lo+2*R);let any=false;
  for(let x=a;x<=z;x++){
   const dx=x<lo?lo-x:x>hi?x-hi:0,cut=Math.max(0,H-BASE-y-Math.sqrt(Math.max(0,R*R-dx*dx)));
   if(h[x]>cut){const base=K[2][x]+want[x]-D[x];let n=h[x]-cut,f=1.2;
    if(!force&&h[x]-n<base){const loose=Math.max(0,h[x]-base),top=Math.min(h[x],base);f=top/Math.max(1,base);n=Math.min(n,loose+(2.5+13*f*f)*pass);if(loose>2)f=1.2}
-   fs+=f;fn++;swept+=n;any=true;const firm=f<1;
+   swept+=n;any=true;const firm=f<1;
    if(!still)for(let k=0;k<Math.min(4,n/5+Math.random()*(firm?.5:1));k++)if(bits.length<700)bits.push({x,y:H-BASE-h[x]+Math.random()*n,vx:vx*(.2+Math.random()*.4)*(firm?.6:1)+(Math.random()-.5)*1.5,vy:-Math.random()*(firm?1.4:2.6)-.3,c:firm?"#c4d6ee":"#fff",s:firm?3:2});
    h[x]-=n}}
- if(any){idle=0;fill=0;feel=fs/fn}
+ if(any){idle=0;fill=0}
 }
 function draw(){
  g.drawImage(bg,0,0);
@@ -248,7 +248,7 @@ let said="";
 function say(){
  if(!loaded||egg||sweep)return;const left=h.reduce((a,b)=>a+b,0)/Math.max(1,want.reduce((a,b)=>a+b,0));
  if(left>.6)armed=true;if(armed&&!fill&&swept&&left<.07){hatch();return}
- const m=!swept||idle>200||feel==null?"Swipe the snow. There's something under there.":feel>=1?"Fresh stuff. Easy.":feel>.75?"Getting firmer down here.":feel>.4?"Packed. Keep scrubbing.":"October concrete. Almost there.";
+ const m=swept&&idle<=200?"":"Swipe the snow. There's something under there.";
  if(m!==said)$("stkm").textContent=said=m;
 }
 function show(){
@@ -596,9 +596,9 @@ const town=()=>Promise.all([
  data.boz={now:Math.round(Math.max(now,w[0][0])),n:w.map(x=>x[0]),tr:w.map(x=>x[1]),next:Math.round(mod(hr,end)*10)/10};
 }).catch(()=>{});
 function shovel(){
- const b=data.boz,e=$("shv");if(!b){e.textContent="Shovel check: couldn't get a reading for town.";return}
- const n=b.n[0],more=b.next>=.5?` About ${fmt(b.next)}" more expected in the next 24 hours.`:"";shov=n>=1;e.classList.toggle("yes",shov);
- e.textContent=(n>=4?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town. Lift with your legs.`:shov?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town.`:n>=.1?`Fresh snow in town: ${fmt(n)}". A broom will do it.`:b.tr[0]?"No shovel needed. Just a trace in town.":"No shovel needed. Nothing new in town.")+more;
+ const b=data.boz,e=$("shv");if(!b)return;
+ const n=b.n[0],more=b.next>=.5?` About ${fmt(b.next)}"${n>=.1?" more":""} expected in town in the next 24 hours.`:"";shov=n>=1;e.classList.toggle("yes",shov);
+ e.textContent=(n>=4?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town. Lift with your legs.`:shov?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town.`:n>=.1?`Fresh snow in town: ${fmt(n)}". A broom will do it.`:"")+more;e.hidden=!e.textContent;
  if(shov){TK.shovel="YOU NEED A SHOVEL: "+fmt(n)+'" FRESH IN TOWN';tick()}
 }
 Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)}`),pull(`&duration=DAILY&beginDate=${yr}-10-01&endDate=${day(0)}`).catch(()=>[])]).then(([,hr,dy])=>{
