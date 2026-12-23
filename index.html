@@ -150,7 +150,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .shv{background:#ffffe1;color:#000;border-bottom:2px solid #808080;padding:8px 10px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center}.shv.yes{background:#ff0;color:#d00000;font-size:16px}
 .stkr em{font-style:normal;font-size:14px}
 .stkr .d1{font-size:30px;line-height:1.1}.stkr .d1.on{color:#ff0;text-shadow:2px 2px 0 #f0f}
-.src{border-top:2px groove #fff;padding:5px 10px;font-size:12px;color:#222}.src summary{cursor:pointer;width:max-content;padding:3px 0;color:#444}.src p{margin:4px 0}.src a{font-weight:600}
+.src{border-top:2px groove #fff;padding:4px 10px;font-size:13px;line-height:1.4;color:#222}.src summary{cursor:pointer;width:max-content;padding:7px 14px 7px 0;color:#333;font-weight:bold}.src p{margin:0 0 7px}.src p:empty{display:none}.src .sl{display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:5px}.src a{font-weight:600}
 .stkw{position:relative}.stke{position:absolute;left:8px;right:8px;top:8px;margin:auto;width:fit-content;max-width:430px;background:#ffffe1;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;padding:7px 11px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center;pointer-events:none}.stke[hidden]{display:none}
 @media(max-width:480px){.stkr{font-size:16px}.stkr i{font-size:10.5px;letter-spacing:-.4px}.stkr em{font-size:12px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stkr .d1{font-size:24px}.stke{font-size:12.5px}}
 .stkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 8px 8px;font-size:13px}
@@ -162,7 +162,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <div class="card">
 <div class="stk"><div class="shv" id="shv" hidden></div><div class="stkr" id="stkr"></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stke" id="stke" role="status" hidden></div></div></div>
 <div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><button type="button" id="stkp" hidden>Pause motion</button><span id="stkm">Swipe the snow to clear it.</span></div>
-<details class="src"><summary>Sources</summary><p id="stkn">New snow, SNOTEL</p><a id="stkl" href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a></details>
+<details class="src"><summary>Sources</summary><p id="stkn">New snow, SNOTEL</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.cocorahs.org/">CoCoRaHS town gauge ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></p></details>
 </div>
 </section>
 <script>
@@ -645,7 +645,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <div class="hu hot" id="hucc" hidden></div>
 <div class="hu"><h3>Bridger Bowl closures and delays</h3><p>Bridger posts these on its own snow report each morning.</p><div class="hubtn"><a href="https://bridgerbowl.com/weather">Today's message + lift status ↗</a><a href="tel:+14065862389">Snow phone</a></div></div>
 <div class="hu" id="huev"><h3>Coming up</h3></div>
-<div class="cap"><span id="evchk">Alerts are live. Event dates checked Dec 22.</span><span><a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></span></div>
+<details class="src"><summary>Sources</summary><p><b>Weather alerts:</b> National Weather Service, live, checked at each forecast point.</p><p><b>Avalanche danger:</b> Gallatin National Forest Avalanche Center (GNFAC), read through avalanche.org. Rechecked every 10 minutes while the page is open.</p><p><b>Events:</b> Crosscut, BSF and Bridger Bowl calendars.</p><p id="evchk">Event dates checked Dec 22.</p><p class="sl"><a href="https://www.weather.gov/tfx/">NWS Great Falls ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></p></details>
 </div>
 </section>
 
@@ -655,7 +655,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <div class="clk" id="clk"></div>
 <div class="sum" id="sum">Loading forecast…</div>
 <table class="wx"><thead><tr><th>Area</th><th>Now</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
-<div class="cap"><span>Open-Meteo forecast, snow from NOAA NBM</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
+<details class="src"><summary>Sources</summary><p><b>Temps, wind and sky:</b> Open-Meteo, which picks the best weather models for each spot. This is a forecast, including the Now column, not a thermometer reading.</p><p><b>Snow:</b> NOAA National Blend of Models.</p><p><b>Elevations:</b> USGS ground elevation at each forecast point.</p><p class="sl"><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a> <a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA NBM ↗</a></p></details>
 </div>
 </section>
 
@@ -664,16 +664,16 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <div class="card">
 <div class="legend"><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
 <div id="snowcharts"><div class="snowrow">Loading…</div></div>
-<div class="cap"><span>NOAA National Blend of Models, forecast snowfall in inches by day, same scale for every area</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
+<details class="src"><summary>Sources</summary><p>NOAA National Blend of Models, delivered by Open-Meteo. Bars are forecast snowfall in inches by day, on the same scale for every area. These are the same points as the weather table.</p><p class="sl"><a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA NBM ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></p></details>
 </div>
 </section>
 
 <section id="cams">
 <h2>Cams</h2>
 <div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/AHARPwavQ_0?autoplay=1&mute=1&playsinline=1" title="Red Chair live cam" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-<div class="cap"><span>Red Chair, top of the Bridger Lift</span><a href="https://www.youtube.com/watch?v=AHARPwavQ_0">YouTube ↗</a></div></div>
+<div class="cap"><span>Red Chair, top of the Bridger Lift</span></div></div>
 <div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/u44mZvwngcY?mute=1&playsinline=1" title="Sunnyside live cam" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-<div class="cap"><span>Sunnyside, Bridger Bowl</span><a href="https://bridgerbowl.com/weather/webcams">All Bridger cams ↗</a></div></div>
+<div class="cap"><span>Sunnyside, Bridger Bowl</span></div><details class="src"><summary>Sources</summary><p>Both are live YouTube streams of Bridger Bowl.</p><p class="sl"><a href="https://www.youtube.com/watch?v=AHARPwavQ_0">Red Chair ↗</a> <a href="https://www.youtube.com/watch?v=u44mZvwngcY">Sunnyside ↗</a> <a href="https://bridgerbowl.com/weather/webcams">All Bridger cams ↗</a></p></details></div>
 </section>
 
 <section id="weather">
@@ -681,18 +681,18 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <div class="card">
 <div class="chips" id="spots"></div>
 <iframe id="windy" title="Windy forecast" style="height:640px" loading="lazy"></iframe>
-<div class="cap"><span id="spotcap">Temps, wind, clouds and snow by hour</span><a id="nws" href="#">NWS forecast ↗</a></div>
+<details class="src"><summary>Sources</summary><p id="spotcap"></p><p><b>Map and hourly forecast:</b> Windy, using the European ECMWF model. The model smooths out steep terrain, so expect high peaks to run colder and windier than shown.</p><p><b>Elevations:</b> USGS ground elevation at each pin.</p><p class="sl"><a id="nws" href="#">NWS forecast for this spot ↗</a> <a href="https://www.windy.com/">Windy ↗</a></p></details>
 </div>
-<p class="note">Tap a spot to switch the forecast. Elevations are the ground at each pin. The weather model smooths out steep terrain, so expect high peaks to run colder and windier than shown. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
+<p class="note">Tap a spot to switch the forecast. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
 </section>
 
 
 <section id="stations">
 <h2>Recent weather (SWMT)</h2>
 <div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
-<div class="cap"><span id="wxasof">Last 24 hours, station readings</span><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a></div></div>
+<details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet and posted by SWMT. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
 <details class="card more"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="SWMT station table"><p class="stmsg">Loading station table…</p></div>
-<div class="cap"><span>Swipe sideways, station names stay put</span><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></div>
+<div class="cap"><span>Swipe sideways, station names stay put</span></div>
 </details>
 </section>
 
@@ -702,7 +702,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <div class="card">
 <div class="chips" id="ngc"></div>
 <div id="ngv" style="margin-top:10px"></div>
-<div class="cap"><span id="ngt"></span><a id="ngl" href="#">Source ↗</a></div>
+<details class="src"><summary>Sources</summary><p id="ngt"></p><p>Grooming maps, times and trail status come from Nordic Pulse, where the groomers post their own reports. Dates are when each trail was last groomed.</p><p class="sl"><a id="ngl" href="#">Official report ↗</a> <a href="https://nordic-pulse.com/">Nordic Pulse ↗</a></p></details>
 <div class="hu"><h3>Groomer reports: BSF town trails</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Painted Hills / Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Bridger-Creek">Golf Course</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a></div><h3 style="margin-top:12px">Groomer reports: farther out</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></div></div>
 </div>
 <script>
@@ -747,7 +747,7 @@ let s=0;try{s=+localStorage.getItem("nordic3")||0}catch(e){}show(NG[s]?s:0);
 </section>
 <div class="uc"></div>
 </main>
-<footer>Data: Open-Meteo, NOAA NBM, NWS, GNFAC via avalanche.org, Windy, Nordic Pulse, SWMT.</footer>
+<footer>Tap Sources in any section to see where the numbers come from.</footer>
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -875,7 +875,7 @@ function show(i){
  cur=i;const[n,la,lo,el]=spots[i];
  fr.src=`https://embed.windy.com/embed2.html?lat=${la}&lon=${lo}&detailLat=${la}&detailLon=${lo}&zoom=9&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1`;
  nws.href=`https://forecast.weather.gov/MapClick.php?lat=${la}&lon=${lo}`;
- cap.textContent=`${n}, forecast point at ${el}: temps, wind, clouds and snow by hour`;
+ cap.textContent=`Showing ${n}, forecast point at ${el}.`;
  box.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
  try{localStorage.setItem("spot",i)}catch(e){}
 }
