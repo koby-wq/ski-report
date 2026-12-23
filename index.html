@@ -72,6 +72,7 @@ h2::before{content:"\25A0  ";color:#c0c0c0}
 .pd{background:#ff00ff;color:#fff}.p5{background:#000;color:#fff}
 .hu{background:#fff;border:2px inset #fff;margin:8px;padding:8px 10px;font-size:14.5px}
 .hu h3{margin:0 0 4px;font:bold 13px Tahoma,Verdana,sans-serif;color:#000080}
+.avb{border:2px solid #000;padding:7px 9px;margin:4px 0 8px;font-size:14px;line-height:1.35}.avb b{display:block;font-size:16px}.avb.ok{background:#c8f5c8}.avb.bad{background:#d00000;color:#fff}.pill.pold{background:#d0d0d0;color:#555}.hu p.avc{font-size:12px;color:#555}
 .hu p{margin:4px 0}.hu .pill{margin:0 6px 0 0}.hu.hot{background:#ffff00;border:3px solid #f00}
 .hubtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .hubtn a{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:8px 10px;text-decoration:none}
@@ -88,9 +89,6 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 .p0{background:#00ff00}.p1{background:#ffff00}.p2{background:#ff9900}.p3{background:#ff4040;color:#fff}
 details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verdana,sans-serif}
 .stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
-#spots small{display:block;font:bold 12px "Courier New",monospace;margin-top:3px}
-.ver{background:#000;color:#fff;border:2px inset #fff;margin:8px 8px 0;padding:7px 10px;font-size:13.5px}.ver b{color:#39ff14;font-family:"Courier New",monospace}
-.zone{background:#fff;border:2px inset #fff;margin:10px 8px 0;padding:8px 10px}.zone[hidden]{display:none}.zone h3{margin:0;font:bold 13px Tahoma,Verdana,sans-serif;color:#000080}.zone .chips{padding:6px 0 0}.zone p{margin:8px 0 0;font-size:13.5px}
 .stmsg{margin:0;padding:10px 12px;font-size:13.5px}
 .st{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:13px/1.25 Tahoma,Verdana,sans-serif}
 .st th,.st td{padding:6px 9px;border-right:1px solid #c0c0c0;border-bottom:1px solid #c0c0c0;text-align:right;white-space:nowrap;background:#fff}
@@ -142,11 +140,12 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .stkr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#000;border-bottom:2px solid #808080;text-align:center;padding-bottom:6px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif}
 .stkr i{font:bold 12.5px/1.2 Tahoma,Verdana,sans-serif;color:#000;background:#c0c0c0;padding:6px 1px;border-right:1px solid #808080}
 .stkr p{grid-column:1/-1;margin:7px 0 2px;font:bold 12px/1.2 "Courier New",monospace;color:#39ff14;display:flex;align-items:center;justify-content:center;gap:7px}
-.stkr p u{width:30px;height:15px;border:2px solid #fff}
+.stkr p u{width:13px;height:13px;border:1px solid #fff}
 .stkr b{color:#9a9a9a}.stkr b.on{color:#fff}
 .shv{background:#ffffe1;color:#000;border-bottom:2px solid #808080;padding:8px 10px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center}.shv.yes{background:#ff0;color:#d00000;font-size:16px}
 .stkr em{font-style:normal;font-size:14px}
 .stkr .d1{font-size:30px;line-height:1.1}.stkr .d1.on{color:#ff0;text-shadow:2px 2px 0 #f0f}
+.src{border-top:2px groove #fff;padding:5px 10px;font-size:12px;color:#222}.src summary{cursor:pointer;width:max-content;padding:3px 0;color:#444}.src p{margin:4px 0}.src a{font-weight:600}
 .stkw{position:relative}.stke{position:absolute;left:8px;right:8px;top:8px;margin:auto;width:fit-content;max-width:430px;background:#ffffe1;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;padding:7px 11px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center;pointer-events:none}.stke[hidden]{display:none}
 @media(max-width:480px){.stkr{font-size:16px}.stkr i{font-size:10.5px;letter-spacing:-.4px}.stkr em{font-size:12px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stkr .d1{font-size:24px}.stke{font-size:12.5px}}
 .stkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 8px 8px;font-size:13px}
@@ -158,7 +157,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <div class="card">
 <div class="stk"><div class="shv" id="shv" hidden></div><div class="stkr" id="stkr"></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stke" id="stke" role="status" hidden></div></div></div>
 <div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><span id="stkm">Swipe the snow to clear it.</span></div>
-<div class="cap"><span id="stkn">New snow, SNOTEL</span><a id="stkl" href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a></div>
+<details class="src"><summary>Sources</summary><p id="stkn">New snow, SNOTEL</p><a id="stkl" href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a></details>
 </div>
 </section>
 <script>
@@ -167,7 +166,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 const ST=[["Bozeman","boz","in town","4,900'"],["Bridger",365,"Brackett Creek","7,370'"],["Hyalite",754,"Shower Falls","8,060'"],["Big Sky",590,"Lone Mountain","8,820'"],["Cooke City",480,"Fisher Creek","9,110'"],["Emigrant",635,"Monument Peak","8,740'"]];
 const $=i=>document.getElementById(i),cv=$("stkv"),g=cv.getContext("2d"),PX=2,H=160,BASE=6,HEAD=40;
 /* OLD is the squashed layer of snow from before this week; the stakes read zero at its top */
-const OLD=26,CO=["#ffffff","#7fe3ff","#2f86f0","#454b55"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
+const OLD=26,CO=["#ffffff","#ccd5e3","#929fb8","#13246b"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const F={" ":"000000000000000",O:"111101101101111",L:"100100100100111",D:"110101101101110",S:"111100111001111",N:"110101101101101",W:"101101111111101",0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
 let shov=false,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
@@ -189,15 +188,14 @@ function sizeUp(){
  const f1=x=>54+9*Math.sin(x*.021+.6)+4*Math.sin(x*.05),f2=x=>69+8*Math.sin(x*.027+3)+2*Math.sin(x*.08),f3=x=>87+6*Math.sin(x*.023+5);
  hill(f1,"#42609c","#6484bc");for(let x=2;x<W;x+=3+(x*7)%5)pine(x,f1(x)+3,5+(x*3)%4,"#2a4480","#6f8fc4");
  hill(f2,"#4c69a4","#7896ca");for(let x=5;x<W;x+=6+(x*5)%9)pine(x,f2(x)+3,11+(x*3)%6,"#1f4a50","#dfe9f7");
- b.fillStyle="rgba(5,9,34,.58)";b.fillRect(0,40,W,H);
  const cx=Math.round(W*.5),cy=Math.round(f3(cx))-1;
- hill(f3,"#172450","#33477c");
+ hill(f3,"#5673ae","#8facd8");
  b.fillStyle="#5a3a20";b.fillRect(cx-8,cy-8,17,10);b.fillStyle="#3c2614";for(let y=-7;y<2;y+=3)b.fillRect(cx-8,cy+y,17,1);
  b.fillStyle="#ffd84a";b.fillRect(cx-5,cy-5,4,4);b.fillStyle="#2a1a0c";b.fillRect(cx+3,cy-5,3,7);
  b.fillStyle="#7a4a3a";b.fillRect(cx+4,cy-19,3,8);b.fillStyle="#fff";b.fillRect(cx+3,cy-20,5,2);
  for(let k=0;k<8;k++){b.fillStyle="#fff";b.fillRect(cx-3-k,cy-16+k,7+k*2,1)}
  b.fillStyle="#b8c8e4";for(const[x,y]of[[6,-23],[7,-26],[5,-29],[7,-32],[9,-35]])b.fillRect(cx+x,cy+y,2,2);
- for(let x=4;x<W;x+=15+(x*7)%17)if(Math.abs(x-cx)>16)pine(x,f3(x)+5+(x%5),20+(x*3)%9,"#0b2b2a","#7f93bd");
+ for(let x=4;x<W;x+=15+(x*7)%17)if(Math.abs(x-cx)>16)pine(x,f3(x)+5+(x%5),20+(x*3)%9,"#0f3a34","#fff");
  b.fillStyle="#4a3a28";b.fillRect(0,H-BASE,W,BASE);aim();
 }
 /* five zones across, easing from one depth to the next */
@@ -221,20 +219,22 @@ function draw(){
  g.drawImage(bg,0,0);
  g.fillStyle="#fff";for(const f of fl)g.fillRect(f.x|0,f.y|0,f.v>.55?2:1,f.v>.55?2:1);
  const k=ppi(),G=H-BASE,SX=ST.map((_,i)=>Math.round((i+.5)*W/ST.length-8)),step=top<=18?3:top<=36?6:12,Z=G-OLD;
+ if(egg)g.globalAlpha=.28;
  for(const sx of SX){
   g.fillStyle="#000";g.fillRect(sx-1,Z-top*k-5,12,top*k+OLD+6);g.fillStyle="#ffe000";g.fillRect(sx,Z-top*k-4,10,top*k+4);g.fillStyle="#8a7a30";g.fillRect(sx,Z,10,OLD);
   for(let i=0;i<=top;i++){const y=Math.round(Z-i*k),big=i%step===0;if(k<1.5&&!big&&i%6)continue;g.fillStyle=big?"#d00000":"#000";g.fillRect(sx,y,big?10:3,1);if(big&&i){num(i,sx+14,y-1,"#000");num(i,sx+13,y-2,"#fff")}}}
+ g.globalAlpha=1;
  for(let x=0;x<W;x++){const t=Math.round(h[x]);if(t<1)continue;const o=want[x]-D[x];
   g.fillStyle=CO[0];g.fillRect(x,G-t,1,t);
-  for(let i=0;i<3;i++){const w=Math.min(t,Math.round(K[i][x]+o));if(w>0){g.fillStyle=CO[i+1];g.fillRect(x,G-w,1,w);if(w<t){g.fillStyle="#04081c";g.fillRect(x,G-w,1,1)}}}
+  for(let i=0;i<3;i++){const w=Math.min(t,Math.round(K[i][x]+o));if(w>0){g.fillStyle=CO[i+1];g.fillRect(x,G-w,1,w);if(w<t){g.fillStyle="#0a1440";g.fillRect(x,G-w,1,1)}}}
   const w=Math.min(t,Math.round(K[2][x]+o));
-  if(w>0)for(let y=1;y<w;y++){const deep=1-y/Math.max(1,K[2][x]);if((x*7+y*13+(x*y)%5)%11<deep*7){g.fillStyle="#343941";g.fillRect(x,G-y,1,1)}}
+  if(w>0)for(let y=1;y<w;y++){const deep=1-y/Math.max(1,K[2][x]);if((x*7+y*13+(x*y)%5)%11<deep*7){g.fillStyle="#1d3488";g.fillRect(x,G-y,1,1)}}
  }
  if(shov&&!egg&&!sweep&&loaded){const s=spr("shovel"),x=Math.round(W/ST.length*.62),y=G-Math.max(0,h[Math.min(W-1,x+2)])-s.height+9-Math.round(Math.abs(Math.sin(tk*.09))*4);put("shovel",x,y,.12);const lv=h[Math.min(W-1,x+2)]+7;for(let i=x-1;i<x+16;i++){const q=Math.round(h[i]||0);if(q>2&&q<lv){g.fillStyle="#fff";g.fillRect(i,G-q,1,Math.min(q,9))}}}
  if(egg)drawEgg();
  g.fillStyle="#4a3a28";g.fillRect(0,G,W,BASE);
  g.globalAlpha=.22;g.fillStyle="#806000";for(const sx of SX)for(let x=sx;x<sx+10;x++)g.fillRect(x,G-h[x],1,h[x]);g.globalAlpha=1;
- {const x=Math.round(W/2-16);if(loaded&&Math.min(...h.slice(x,x+32))>OLD-5){num("OLD SNOW",x+1,G-OLD/2-1,"#1c212a");num("OLD SNOW",x,G-OLD/2-2,"#fff")}}
+ {const x=Math.round(W/2-16);if(loaded&&Math.min(...h.slice(x,x+32))>OLD-5){num("OLD SNOW",x+1,G-OLD/2-1,"#060c2a");num("OLD SNOW",x,G-OLD/2-2,"#fff")}}
  if(sweep)drawCrew();
  for(const b of bits){g.fillStyle=b.c||"#fff";g.fillRect(b.x|0,b.y|0,b.s||2,b.s||2)}
 }
@@ -264,7 +264,7 @@ function show(){
  const mx=Math.max(...dep);top=[12,18,24,30,36,48,60,72,96].find(t=>t>=mx*1.2)||120;
  table();if(!loaded)return;
  cv.setAttribute("aria-label","Snow stakes, new inches in the last 7 days: "+ST.map(s=>s[0]+" "+(data[s[1]]?data[s[1]].n[2]:"no reading")).join(", "));
- $("stkn").textContent="New snow estimated from hourly depth readings through "+(ST.slice(1).map(s=>data[s[1]]).filter(Boolean)[0]||{at:"today"}).at+". Bozeman is measured each morning by a volunteer gauge in town (MSU as backup), plus modeled snow since. Season starts Oct 1. Stakes measure the last 7 days; the dark gray layer is older snow, not to scale. Stations: "+ST.slice(1).map(s=>s[2]+" "+s[3]).join(", ");
+ $("stkn").textContent="New snow estimated from hourly depth readings through "+(ST.slice(1).map(s=>data[s[1]]).filter(Boolean)[0]||{at:"today"}).at+". Bozeman is measured each morning by a volunteer gauge in town (MSU as backup), plus modeled snow since. Season starts Oct 1. Stakes measure the last 7 days; the dark blue layer is older snow, not to scale. Stations: "+ST.slice(1).map(s=>s[2]+" "+s[3]).join(", ");
  aim();if(still)h=want.slice();else{h=h.map(()=>0);fill=Math.max(.8,peak()/45)}
  draw();go();
 }
@@ -558,10 +558,14 @@ function drawEgg(){
  if(how==="run"){const v=n==="cat"?.9:2.4,span=W+sw+60,x=still?mid:(t*v)%span-sw,wh=n==="sled"?Math.max(0,Math.sin(t*.05))*.35:0;put(n,x,G-sh+1-wh*14+(t%4<2?0:1),-wh);
   if(!still&&x>-sw+4&&x<W)n==="cat"?t%3||roost(x+4,1,1):roost(x+6,3,4)}
  else if(how==="walk"){const x=still?mid:(t*.45)%(W+sw+30)-sw;put(n,x,G-sh+1+(t%24<12?0:1))}
- else if(how==="joring"){const v=1.5,rope=22,k=spr("cowboy"),all=sw+rope+k.width,x=still?(W-all)/2:(t*v)%(W+all+40)-all,hy=G-sh+1-Math.abs(Math.sin(t*.22))*4,ky=G-k.height+1-Math.max(0,Math.sin(t*.06))*16;
+ else if(how==="joring"){const v=Math.max(1.7,W/130),rope=W<220?14:22,k=spr("cowboy"),all=sw+rope+k.width,x=still?(W-all)/2:(t*v)%(W+all+12)-all,hy=G-sh+1-Math.abs(Math.sin(t*.22))*4,ky=G-k.height-Math.max(0,Math.sin(t*.06))*16;
   g.strokeStyle="#111";g.lineWidth=1;g.beginPath();g.moveTo(x+k.width-16,ky+16);g.lineTo(x+k.width+rope+2,hy+13);g.stroke();put("cowboy",x,ky);put("horse",x+k.width+rope,hy);if(!still)roost(x+k.width+rope+6,1,3)}
- else if(how==="ski"){const q=still?.5:(t*.011)%1.5,x=q*(W+sw)-sw,y=38+(G-sh-38)*Math.min(1,q*1.15)-Math.max(0,Math.sin(q*16))*9;
-  g.fillStyle="#eef4fb";for(let i=0;i<=W;i++){const yy=38+(G-38-4)*Math.min(1,(i/(W+sw))*1.15+.12);g.fillRect(i,yy+3,1,H)}g.fillStyle="#4a3a28";g.fillRect(0,G,W,BASE);put(n,x,y+2,.18);if(!still&&q<1)roost(x+4,0,2)}
+ else if(how==="ski"){/* full-width run, skis flat on the snow, a couple of little airs */
+  const y0=52,y1=G-10,sl=(y1-y0)/W,an=Math.atan(sl),sf=x=>y0+sl*x+Math.sin(x*.09)*1.5;
+  for(let i=0;i<W;i++){const yy=Math.round(sf(i));g.fillStyle="#eef4fb";g.fillRect(i,yy,1,G-yy);g.fillStyle="#fff";g.fillRect(i,yy,1,2);if((i*7)%13<2){g.fillStyle="#c4d3ea";g.fillRect(i,yy+6+(i*5)%20,2,1)}}
+  const v=Math.max(1.5,W/115),q=still?W/2:(t*v)%(W+sw*1.3)-sw*.5,a=Math.max(0,Math.sin(t*.085)),air=still?0:a>.55?(a-.55)*30:0,cy=sf(q)-air,rot=an*(air?.35:1);
+  put(n,q+Math.sin(rot)*(sh/2-2)-sw/2,cy-Math.cos(rot)*(sh/2-2)-sh/2,rot);
+  if(!still&&!air&&q>0&&q<W)for(let k=0;k<2;k++)chunk(q-14,sf(q-14)-1,-Math.random()*1.6,-.6-Math.random()*1.4)}
  else if(how==="hop"){const x=still?mid:(t*.9)%(W+sw+20)-sw;put(n,x,G-sh+1-Math.abs(Math.sin(t*.09))*26)}
  else if(how==="tumble"){const q=Math.min(1,t/110),x=still?mid:-sw+(mid+sw)*q,y=G-sh+1-Math.abs(Math.sin(q*9.4))*34*(1-q);put(n,x,still?y:y+(q===1?4:0),q<1?q*19:1.5);
   const f=Math.max(0,Math.min(1,(t-40)/70)),arc=Math.sin(f*3.14)*44,cx=mid+sw/2;g.fillStyle="#ff30c0";g.fillRect(cx-46*f-10,G-3-arc,20,2);g.fillStyle="#ffd800";g.fillRect(cx+46*f-10,G-3-arc*.8,20,2);g.fillStyle="#a8a8b0";g.fillRect(cx+26*f,G-12-arc*1.2,1,12);g.fillStyle="#2050d0";g.fillRect(cx-24*f-3,G-6-arc*1.3,6,5)}
@@ -669,14 +673,14 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <iframe id="windy" title="Windy forecast" style="height:640px" loading="lazy"></iframe>
 <div class="cap"><span id="spotcap">Temps, wind, clouds and snow by hour</span><a id="nws" href="#">NWS forecast ↗</a></div>
 </div>
-<p class="note">Tap a spot to switch the forecast. Elevations are the ground at each pin. The weather model smooths out steep terrain, so expect high peaks to run colder and windier than shown. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
+<p class="note">Tap a spot to switch the forecast. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
 </section>
 
 
 <section id="stations">
 <h2>Recent weather (SWMT)</h2>
-<div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
-<div class="cap"><span id="wxasof">Last 24 hours, station readings</span><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a></div></div>
+<div class="card"><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
+<div class="cap"><span id="wxasof">Last 24 hours, raw station data</span><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a></div></div>
 <details class="card more"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="SWMT station table"><p class="stmsg">Loading station table…</p></div>
 <div class="cap"><span>Swipe sideways, station names stay put</span><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></div>
 </details>
@@ -687,44 +691,34 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <h2>Nordic grooming</h2>
 <div class="card">
 <div class="chips" id="ngc"></div>
-<div class="zone" id="ngz"><h3>BSF town trails</h3><div class="chips" id="ngs"></div><p id="ngn"></p></div>
 <div id="ngv" style="margin-top:10px"></div>
 <div class="cap"><span id="ngt"></span><a id="ngl" href="#">Source ↗</a></div>
-<div class="hu"><h3>Groomer reports: BSF town trails</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Painted Hills / Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Bridger-Creek">Golf Course</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a></div><h3 style="margin-top:12px">Groomer reports: farther out</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></div></div>
+<div class="hu"><h3>Latest groomer reports</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></div></div>
 </div>
 <script>
 {
-/* a sixth value puts an area in the town trails zone, and is the note shown there */
-const NG=[["Lindley","BSF-Sunset-Hills",720,"BSF Lindley (Sunset Hills)","https://www.bridgerskifoundation.org/trails/grooming-report","Lindley is listed as Sunset Hills."],
-["Painted Hills","BSF-Highland-Glen",720,"BSF Painted Hills (Highland Glen map)","https://www.bridgerskifoundation.org/trails/grooming-report","Painted Hills is the south end of the Highland Glen map: Kagy Loop, from the Kagy Blvd lot."],
-["Highland Glen","BSF-Highland-Glen",720,"BSF Highland Glen","https://www.bridgerskifoundation.org/trails/grooming-report","Ranch Loop and Serpentine are at the north end, off Highland Blvd."],
-["Golf Course","BSF-Bridger-Creek",720,"BSF Bridger Creek Golf Course","https://www.bridgerskifoundation.org/trails/grooming-report","Bridger Creek Golf Course, upper and lower loops."],
-["Sourdough","BSF-Sourdough",720,"BSF Sourdough","https://www.bridgerskifoundation.org/trails/grooming-report","Sourdough canyon, from the trailhead up."],
-["All BSF","region/Bridger-Ski-Foundation",1660,"All BSF areas, including Hyalite","https://www.bridgerskifoundation.org/trails/grooming-report"],
+const NG=[["BSF","region/Bridger-Ski-Foundation",1660,"BSF: Bridger Creek, Sunset Hills (Lindley), Sourdough, Hyalite, Highland Glen","https://www.bridgerskifoundation.org/trails/grooming-report"],
 ["Crosscut","Crosscut-Nordic-Ski",720,"Crosscut ski trails","https://www.crosscutmt.org/grooming-report"],
-["Narrow Gauge","Crosscut-Snowshoe-Fatbike",720,"Crosscut Narrow Gauge","https://www.crosscutmt.org/grooming-report"],
 ["Lone Mountain Ranch","Lone-Mountain-Ranch",720,"Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/"]];
 const $=i=>document.getElementById(i);
 const box=$("ngv"),F=[];let on=0;box.style.cssText="margin-top:10px;position:relative;overflow:hidden";
 /* jump to the map: the trail list anchor wakes the map up, then the map's own anchor lines it up. Stops if you tap into the frame. BSF already shows its map. */
-const jump=i=>{const o=F[i];if(NG[i][1].startsWith("region")||!o||!o.up)return;clearTimeout(o.tm);const s=[["trails",0],["trails-rollover",120],["trails-rollover",150],["trails-rollover",250],["trails-rollover",400],["trails-rollover",800],["trails-rollover",1500]];
+const jump=i=>{const o=F[i];if(!i||!o||!o.up)return;clearTimeout(o.tm);const s=[["trails",0],["trails-rollover",120],["trails-rollover",150],["trails-rollover",250],["trails-rollover",400],["trails-rollover",800],["trails-rollover",1500]];
  let k=0;const go=()=>{if(k>=s.length||document.activeElement===o.f)return;o.f.contentWindow.location.replace(o.src+"#"+s[k][0]);if(++k<s.length)o.tm=setTimeout(go,s[k][1])};go()};
-/* areas on the same map share one frame; the all-BSF page only loads if you open it */
-const make=i=>{if(F[i])return;const tw=NG.findIndex((g,j)=>F[j]&&g[1]===NG[i][1]);if(tw>=0){F[i]=F[tw];return}const[n,u,h]=NG[i],f=document.createElement("iframe"),o=F[i]={f,src:`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`};
+const make=i=>{if(F[i])return;const[n,u,h]=NG[i],f=document.createElement("iframe"),o=F[i]={f,src:`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`};
  f.title=n+" grooming";f.src=o.src;f.style.cssText=`position:absolute;left:0;top:0;height:${h}px;opacity:0;pointer-events:none`;f.inert=true;
- f.onload=()=>{f.onload=null;o.up=true;if(F[on]===o)jump(on);const nx=NG.findIndex((g,j)=>!g[1].startsWith("region")&&!NG.some((q,m)=>F[m]&&q[1]===g[1]));if(nx>=0)setTimeout(()=>make(nx),300)};box.append(f)};
-let near=false,town=0;
-const show=i=>{on=i;const[,,h,c,l,z]=NG[i];if(z)town=i;$("ngz").hidden=!z;$("ngn").textContent=z||"";box.style.height=h+"px";$("ngt").textContent=c;$("ngl").href=l;if(near)make(i);
- F.forEach((o,j)=>{if(!o)return;const a=o===F[i];o.f.style.opacity=a?1:0;o.f.style.pointerEvents=a?"":"none";o.f.style.zIndex=a?1:0;o.f.inert=!a});jump(i);
- document.querySelectorAll("#ngc button,#ngs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==="town"?!!z:+b.dataset.i===i));
- try{localStorage.setItem("nordic2",i)}catch(e){}};
+ f.onload=()=>{f.onload=null;o.up=true;jump(i);const nx=NG.findIndex((_,j)=>!F[j]);if(nx>=0)setTimeout(()=>make(nx),300)};box.append(f)};
+let near=false;
+const show=i=>{on=i;const[,,h,c,l]=NG[i];box.style.height=h+"px";$("ngt").textContent=c;$("ngl").href=l;if(near)make(i);
+ F.forEach((o,j)=>{if(!o)return;const a=j===i;o.f.style.opacity=a?1:0;o.f.style.pointerEvents=a?"":"none";o.f.style.zIndex=a?1:0;o.f.inert=!a});jump(i);
+ $("ngc").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ try{localStorage.setItem("nordic",i)}catch(e){}};
 /* start loading as you scroll toward this section, then line the map up again once it's on screen */
 new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();near=true;show(on)}},{rootMargin:"1500px"}).observe(box);
 new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();setTimeout(()=>jump(on),100)}}).observe(box);
-const chip=(g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`,pick=z=>NG.map((g,i)=>!!g[5]===z?chip(g,i):"").join("");
-$("ngc").innerHTML=chip(["Town trails"],"town")+pick(false);$("ngs").innerHTML=pick(true);
-for(const k of["ngc","ngs"])$(k).addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.i==="town"?town:+b.dataset.i)});
-let s=0;try{s=+localStorage.getItem("nordic2")||0}catch(e){}show(NG[s]?s:0);
+$("ngc").innerHTML=NG.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join("");
+$("ngc").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+let s=0;try{s=+localStorage.getItem("nordic")||0}catch(e){}show(NG[s]?s:0);
 }
 </script>
 </section>
@@ -761,15 +755,30 @@ Promise.allSettled(SP.map(s=>getj(`https://api.weather.gov/alerts/active?point=$
 /* ---------- avalanche danger ---------- */
 const Z=[["Bridger Range","Bridgers"],["Northern Gallatin Range","Hyalite"],["Northern Madison Range","Big Sky"],["Cooke City","Cooke City"]];
 const AV="https://www.mtavalanche.com/avalanche-forecast";
-getj("https://api.avalanche.org/v2/public/products/map-layer/GNFAC").then(j=>{
- const by=Object.fromEntries((j.features||[]).map(f=>[f.properties.name,f.properties]));let warn=[],old=false;
- const h=Z.map(([k,n])=>{const a=by[k],l=a?+a.danger_level:0,end=a&&a.end_date?new Date(a.end_date+(/Z$/.test(a.end_date)?"":"Z")):null;
-  const exp=!!end&&end<new Date();if(exp)old=true;const ok=l>=1&&l<=5&&!exp;
-  if(ok&&l>=4)warn.push(n.toUpperCase()+" "+String(a.danger).toUpperCase());
-  return `<p><span class="pill ${ok?["p0","p1","p2","p3","p5"][l-1]:""}">${ok?l+" "+esc(String(a.danger).toUpperCase()):"NO RATING"}</span>${esc(n)}</p>`}).join("");
- $("huavy").innerHTML=`<h3>Avalanche danger today</h3>${h}${old?"<p>Today's forecast isn't posted yet.</p>":""}<p><a href="${AV}">Read the full GNFAC forecast ↗</a></p>`;
- if(warn.length){TK.avy="AVALANCHE DANGER: "+warn.join(" / ");tick()}
-}).catch(()=>{$("huavy").innerHTML=`<h3>Avalanche danger</h3><p>Couldn't load the ratings. <a href="${AV}">Check GNFAC ↗</a></p>`});
+/* the banner goes by the date each forecast was issued. Feed times are UTC. Anything not issued today is never shown as today's danger. */
+const dDay=d=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d),utc=s=>{const d=s?new Date(s+(/Z$|[+-]\d\d:?\d\d$/.test(s)?"":"Z")):null;return d&&!isNaN(d)?d:null},
+ fmtT=d=>d.toLocaleString("en-US",{timeZone:TZ,weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+let avAt=0;
+function avy(){
+ avAt=Date.now();
+ fetch("https://api.avalanche.org/v2/public/products/map-layer/GNFAC",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ const now=new Date(),today=dDay(now),by=Object.fromEntries((j.features||[]).map(f=>[f.properties.name,f.properties])),warn=[];
+ const Q=Z.map(([k,n])=>{const a=by[k],l=a?+a.danger_level:0,s=a&&utc(a.start_date),e=a&&utc(a.end_date);return{n,l:l>=1&&l<=5?l:0,w:a?String(a.danger).toUpperCase():"",s,cur:!!s&&dDay(s)===today&&s<=now&&(!e||e>now)}});
+ const all=Q.every(q=>q.cur),some=Q.some(q=>q.cur),dated=Q.filter(q=>q.s).map(q=>q.s),last=dated.length?new Date(Math.max(...dated)):null,old=Q.filter(q=>!q.cur&&q.s).map(q=>q.s),oldest=old.length?new Date(Math.min(...old)):null;
+ const h=Q.map(q=>{if(q.cur&&q.l>=4)warn.push(q.n.toUpperCase()+" "+q.w);
+  return `<p>${q.l?`<span class="pill ${q.cur?["p0","p1","p2","p3","p5"][q.l-1]:"pold"}">${q.cur?"":"OLD: "}${q.l} ${esc(q.w)}</span>`:'<span class="pill">NO RATING</span>'}${esc(q.n)}</p>`}).join("");
+ const early=+now.toLocaleString("en-US",{timeZone:TZ,hour:"numeric",hourCycle:"h23"})<8;
+ const ban=all?`<div class="avb ok"><b>\u2713 TODAY'S REPORT</b>Issued ${esc(fmtT(last))}</div>`
+  :`<div class="avb bad"><b>\u26A0 ${some?"SOME AREAS ARE NOT TODAY'S REPORT":"NOT TODAY'S REPORT"}</b>${oldest?`${some?"Old ratings were":"This was"} issued ${esc(fmtT(oldest))}. `:"No issue date on this one. "}Don't use ${some?"those":"it"} for today. ${early?"Today's report usually posts between 6:30 and 7:30 AM.":"Check GNFAC directly."}</div>`;
+ $("huavy").innerHTML=`<h3>Avalanche danger${all?" today":""}</h3>${ban}${h}<p><a href="${AV}">Read the full GNFAC forecast ↗</a></p><p class="avc">Last checked ${esc(fmtT(new Date()))}</p>`;
+ if(warn.length)TK.avy="AVALANCHE DANGER TODAY: "+warn.join(" / ");else if(!some)TK.avy="AVALANCHE REPORT IS NOT TODAY'S. CHECK GNFAC";else delete TK.avy;tick();
+}).catch(()=>{delete TK.avy;tick();$("huavy").innerHTML=`<h3>Avalanche danger</h3><div class="avb bad"><b>\u26A0 COULDN'T LOAD THE REPORT</b>No current rating is showing here. Check GNFAC directly.</div><p><a href="${AV}">Open GNFAC ↗</a></p>`});
+}
+avy();
+/* keep it honest if the page is left open: recheck every 10 minutes and whenever you come back to it */
+setInterval(()=>{if(!document.hidden)avy()},6e5);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-avAt>6e4)avy()});
+addEventListener("pageshow",e=>{if(e.persisted)avy()});
 /* ---------- events: [start,end,who,what,time,link] ---------- */
 const CC="https://www.crosscutmt.org/events-calendar",BS="https://www.bridgerskifoundation.org/events/main",BB="https://bridgerbowl.com/events";
 const EV=[
@@ -842,20 +851,19 @@ getj("https://raw.githubusercontent.com/koby-wq/ski-report/main/events.json").ca
 <script>
 {
 const spots=[
- /* last value: ground elevation at the pin, feet, USGS */
- ["Bozeman",45.679,-111.038,"4,810'"],["Bridger Bowl",45.817,-110.897,"6,120'"],["Hyalite",45.475,-111.010,"8,500'"],
- ["Big Sky",45.284,-111.401,"7,530'"],["Emigrant Peak",45.255,-110.705,"10,310'"],["Cooke City",45.020,-109.934,"7,590'"]];
+ ["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.475,-111.010],
+ ["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
 const box=document.getElementById("spots"),fr=document.getElementById("windy"),nws=document.getElementById("nws"),cap=document.getElementById("spotcap");
 let cur=1;try{cur=+localStorage.getItem("spot")||1}catch(e){}
 function show(i){
- cur=i;const[n,la,lo,el]=spots[i];
+ cur=i;const[n,la,lo]=spots[i];
  fr.src=`https://embed.windy.com/embed2.html?lat=${la}&lon=${lo}&detailLat=${la}&detailLon=${lo}&zoom=9&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1`;
  nws.href=`https://forecast.weather.gov/MapClick.php?lat=${la}&lon=${lo}`;
- cap.textContent=`${n}, forecast point at ${el}: temps, wind, clouds and snow by hour`;
+ cap.textContent=`${n}: temps, wind, clouds and snow by hour`;
  box.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
  try{localStorage.setItem("spot",i)}catch(e){}
 }
-box.innerHTML=spots.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}<small>${s[3]}</small></button>`).join("");
+box.innerHTML=spots.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join("");
 box.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
 show(cur);
 document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" · pull to refresh";
@@ -964,7 +972,7 @@ fetch(CSV).then(r=>r.text()).then(t=>{
   if(dp)bits.push(`${Math.round(dp.depth)}" on the ground at ${esc(dp.name)}.`);
   return bits.length?`<div class="rg"><b class="t">${esc(R)}</b><p>${bits.join(" ")}</p></div>`:"";
  }).join("");
- document.getElementById("wxasof").textContent=`Straight from the sensors as of ${asof}. Some may be offline or glitchy.`;
+ document.getElementById("wxasof").textContent=`Raw station data as of ${asof}. Unchecked readings, some sensors offline.`;
 }).catch(()=>{document.getElementById("wxsum").textContent="Couldn't load station data. Open the original sheet below.";document.getElementById("sttable").innerHTML='<p class="stmsg">Station table unavailable right now.</p>'});
 }
 </script>
