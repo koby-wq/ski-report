@@ -691,11 +691,13 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 {
 const NG=[["BSF","region/Bridger-Ski-Foundation",1660,"BSF: Bridger Creek, Sunset Hills (Lindley), Sourdough, Hyalite, Highland Glen","https://www.bridgerskifoundation.org/trails/grooming-report"],
 ["Crosscut","Crosscut-Nordic-Ski",720,"Crosscut ski trails","https://www.crosscutmt.org/grooming-report"],
-["Narrow Gauge","Crosscut-Snowshoe-Fatbike",560,"Crosscut Narrow Gauge","https://www.crosscutmt.org/grooming-report"],
+["Narrow Gauge","Crosscut-Snowshoe-Fatbike",720,"Crosscut Narrow Gauge","https://www.crosscutmt.org/grooming-report"],
 ["Lone Mountain Ranch","Lone-Mountain-Ranch",720,"Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/"]];
 const $=i=>document.getElementById(i);
 const show=i=>{const[n,u,h,c,l]=NG[i],f=document.createElement("iframe");
  f.loading="lazy";f.title=n+" grooming";f.style.height=h+"px";f.src=`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`;
+ /* jump to the map: the trail list anchor wakes the map up, then the map's own anchor lines it up. Stops if you tap into the frame. BSF already shows its map. */
+ if(i)f.onload=()=>{f.onload=null;const s=f.src;[[700,"trails"],[1600,"trails-rollover"],[2800,"trails-rollover"],[4500,"trails-rollover"]].forEach(([w,a])=>setTimeout(()=>{if(f.isConnected&&document.activeElement!==f)f.contentWindow.location.replace(s+"#"+a)},w))};
  $("ngv").replaceChildren(f);$("ngt").textContent=c;$("ngl").href=l;
  $("ngc").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
  try{localStorage.setItem("nordic",i)}catch(e){}};
