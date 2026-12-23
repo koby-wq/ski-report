@@ -694,13 +694,21 @@ const NG=[["BSF","region/Bridger-Ski-Foundation",1660,"BSF: Bridger Creek, Sunse
 ["Narrow Gauge","Crosscut-Snowshoe-Fatbike",720,"Crosscut Narrow Gauge","https://www.crosscutmt.org/grooming-report"],
 ["Lone Mountain Ranch","Lone-Mountain-Ranch",720,"Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/"]];
 const $=i=>document.getElementById(i);
-const show=i=>{const[n,u,h,c,l]=NG[i],f=document.createElement("iframe");
- f.loading="lazy";f.title=n+" grooming";f.style.height=h+"px";f.src=`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`;
- /* jump to the map: the trail list anchor wakes the map up, then the map's own anchor lines it up. Stops if you tap into the frame. BSF already shows its map. */
- if(i)f.onload=()=>{f.onload=null;const s=f.src;[[700,"trails"],[1600,"trails-rollover"],[2800,"trails-rollover"],[4500,"trails-rollover"]].forEach(([w,a])=>setTimeout(()=>{if(f.isConnected&&document.activeElement!==f)f.contentWindow.location.replace(s+"#"+a)},w))};
- $("ngv").replaceChildren(f);$("ngt").textContent=c;$("ngl").href=l;
+const box=$("ngv"),F=[];let on=0;box.style.cssText="margin-top:10px;position:relative;overflow:hidden";
+/* jump to the map: the trail list anchor wakes the map up, then the map's own anchor lines it up. Stops if you tap into the frame. BSF already shows its map. */
+const jump=i=>{const o=F[i];if(!i||!o||!o.up)return;clearTimeout(o.tm);const s=[["trails",0],["trails-rollover",120],["trails-rollover",150],["trails-rollover",250],["trails-rollover",400],["trails-rollover",800],["trails-rollover",1500]];
+ let k=0;const go=()=>{if(k>=s.length||document.activeElement===o.f)return;o.f.contentWindow.location.replace(o.src+"#"+s[k][0]);if(++k<s.length)o.tm=setTimeout(go,s[k][1])};go()};
+const make=i=>{if(F[i])return;const[n,u,h]=NG[i],f=document.createElement("iframe"),o=F[i]={f,src:`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`};
+ f.title=n+" grooming";f.src=o.src;f.style.cssText=`position:absolute;left:0;top:0;height:${h}px;opacity:0;pointer-events:none`;f.inert=true;
+ f.onload=()=>{f.onload=null;o.up=true;jump(i);const nx=NG.findIndex((_,j)=>!F[j]);if(nx>=0)setTimeout(()=>make(nx),300)};box.append(f)};
+let near=false;
+const show=i=>{on=i;const[,,h,c,l]=NG[i];box.style.height=h+"px";$("ngt").textContent=c;$("ngl").href=l;if(near)make(i);
+ F.forEach((o,j)=>{if(!o)return;const a=j===i;o.f.style.opacity=a?1:0;o.f.style.pointerEvents=a?"":"none";o.f.style.zIndex=a?1:0;o.f.inert=!a});jump(i);
  $("ngc").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
  try{localStorage.setItem("nordic",i)}catch(e){}};
+/* start loading as you scroll toward this section, then line the map up again once it's on screen */
+new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();near=true;show(on)}},{rootMargin:"1500px"}).observe(box);
+new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();setTimeout(()=>jump(on),100)}}).observe(box);
 $("ngc").innerHTML=NG.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join("");
 $("ngc").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
 let s=0;try{s=+localStorage.getItem("nordic")||0}catch(e){}show(NG[s]?s:0);
