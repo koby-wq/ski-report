@@ -90,6 +90,7 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verdana,sans-serif}
 .stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
 #spots small{display:block;font:bold 12px "Courier New",monospace;margin-top:3px}
+@media(max-width:480px){nav{padding:6px 5px;gap:3px}nav a{padding:6px 5px}}
 .clk{background:#000;color:#39ff14;border:2px inset #fff;margin:8px 8px 0;padding:6px 10px;font:bold 16px "Courier New",monospace;text-align:center}
 .ver{background:#000;color:#fff;border:2px inset #fff;margin:8px 8px 0;padding:7px 10px;font-size:13.5px}.ver b{color:#39ff14;font-family:"Courier New",monospace}
 .ngp h3{margin:0;padding:8px 14px;background:#000080;color:#fff;font:bold 14px Tahoma,Verdana,sans-serif}.ngp h3 small{display:block;font-weight:400;font-size:12.5px}.ngp iframe{margin-bottom:10px}
@@ -111,7 +112,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
 <script>window.TK={};window.tick=function(){const o=["shovel","alert","avy","cc","event","now","wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <nav>
-<a href="#stake">Stake</a><a href="#today">Today</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#nordic">Nordic</a>
+<a href="#stake">Stake</a><a href="#today">Today</a><a href="#cams">Cams</a><a href="#weather">Detailed weather</a><a href="#nordic">Nordic</a>
 </nav>
 <main>
 
@@ -676,7 +677,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 </section>
 
 <section id="weather">
-<h2>Weather</h2>
+<h2>Detailed weather</h2>
 <div class="card">
 <div class="chips" id="spots"></div>
 <iframe id="windy" title="Windy forecast" style="height:640px" loading="lazy"></iframe>
