@@ -1,6 +1,6 @@
 {
  "crosscut": {
-  "checked": "2026-12-22T17:02:56.398Z",
+  "checked": "2026-12-23T19:35:13.252Z",
   "events": [
    {
     "start": "2026-12-25",
@@ -73,10 +73,10 @@
     "url": "https://www.crosscutmt.org/events/the-hoot-at-crosscut-2027"
    }
   ],
-  "notice": ""
+  "notice": "Holiday Hours: Christmas Eve: 9am-4pm (no Night Skiing) | Christmas Day: 10am-4pm | New Year's Eve: 9am-8pm (Cosmic Night Skiing) | New Year's Day: 9am-4pm"
  },
  "bsf": {
-  "checked": "2026-12-22T17:02:56.712Z",
+  "checked": "2026-12-23T19:35:13.428Z",
   "events": [
    {
     "start": "2026-12-22",
@@ -104,7 +104,7 @@
     "end": "2027-01-16",
     "title": "Avalanche Fundamentals Course, BSF Office (Fri) & Bridger Bowl (Sat)",
     "time": "6pm",
-    "url": "https://www.bridgerskifoundation.org/events/undefined"
+    "url": "https://www.bridgerskifoundation.org/events/main"
    },
    {
     "start": "2027-01-15",
@@ -132,7 +132,7 @@
     "end": "",
     "title": "Trail Ambassador Day, Bridger Creek Golf Course",
     "time": "10am",
-    "url": "https://www.bridgerskifoundation.org/events/undefined"
+    "url": "https://www.bridgerskifoundation.org/events/main"
    },
    {
     "start": "2027-02-03",
@@ -146,7 +146,7 @@
     "end": "",
     "title": "USASA Terrain Park Event, Bridger Bowl",
     "time": "10am",
-    "url": "https://www.bridgerskifoundation.org/events/undefined"
+    "url": "https://www.bridgerskifoundation.org/events/main"
    },
    {
     "start": "2027-02-10",
@@ -195,7 +195,7 @@
     "end": "",
     "title": "Nordic Intermountain Youth Championships, Sunset Hills, Bozeman, MT",
     "time": "9am",
-    "url": "https://www.bridgerskifoundation.org/events/undefined"
+    "url": "https://www.bridgerskifoundation.org/events/main"
    },
    {
     "start": "2027-03-03",
@@ -209,7 +209,7 @@
     "end": "2027-03-06",
     "title": "Freestyle Northern Division Championships, Bridger Bowl",
     "time": "10am",
-    "url": "https://www.bridgerskifoundation.org/events/undefined"
+    "url": "https://www.bridgerskifoundation.org/events/main"
    },
    {
     "start": "2027-03-26",
