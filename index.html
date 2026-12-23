@@ -748,7 +748,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const $=i=>document.getElementById(i),TZ="America/Denver";
 const getj=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 /* ---------- NWS alerts ---------- */
-const SP=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.916],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.260,-110.696],["Cooke City",45.020,-109.934]];
+const SP=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.916],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.260,-110.691],["Cooke City",45.020,-109.934]];
 Promise.allSettled(SP.map(s=>getj(`https://api.weather.gov/alerts/active?point=${s[1]},${s[2]}`))).then(R=>{
  const m=new Map(),miss=[];
  R.forEach((r,i)=>{if(r.status!=="fulfilled"){miss.push(SP[i][0]);return}
@@ -862,7 +862,7 @@ getj("https://raw.githubusercontent.com/koby-wq/ski-report/main/events.json").ca
 const spots=[
  /* last value: ground elevation at the pin, feet, USGS */
  ["Bozeman",45.679,-111.038,"4,810'"],["Bridger Bowl",45.817,-110.916,"6,970'"],["Hyalite",45.475,-111.010,"8,500'"],
- ["Big Sky",45.284,-111.401,"7,530'"],["Emigrant Peak, east side",45.260,-110.696,"9,010'"],["Cooke City",45.020,-109.934,"7,590'"]];
+ ["Big Sky",45.284,-111.401,"7,530'"],["Emigrant Peak, east side",45.260,-110.691,"8,510'"],["Cooke City",45.020,-109.934,"7,590'"]];
 const box=document.getElementById("spots"),fr=document.getElementById("windy"),nws=document.getElementById("nws"),cap=document.getElementById("spotcap");
 let cur=1;try{cur=+localStorage.getItem("spot")||1}catch(e){}
 function show(i){
@@ -881,7 +881,7 @@ document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([
 </script>
 <script>
 {
-const AREAS=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.916],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.260,-110.696],["Cooke City",45.020,-109.934]];
+const AREAS=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.916],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.260,-110.691],["Cooke City",45.020,-109.934]];
 const PAST=0,NEXT=7;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dirs=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
