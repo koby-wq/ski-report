@@ -88,6 +88,7 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 .p0{background:#00ff00}.p1{background:#ffff00}.p2{background:#ff9900}.p3{background:#ff4040;color:#fff}
 details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verdana,sans-serif}
 .stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
+#spots small{display:block;font:bold 12px "Courier New",monospace;margin-top:3px}
 .ver{background:#000;color:#fff;border:2px inset #fff;margin:8px 8px 0;padding:7px 10px;font-size:13.5px}.ver b{color:#39ff14;font-family:"Courier New",monospace}
 .zone{background:#fff;border:2px inset #fff;margin:10px 8px 0;padding:8px 10px}.zone[hidden]{display:none}.zone h3{margin:0;font:bold 13px Tahoma,Verdana,sans-serif;color:#000080}.zone .chips{padding:6px 0 0}.zone p{margin:8px 0 0;font-size:13.5px}
 .stmsg{margin:0;padding:10px 12px;font-size:13.5px}
@@ -668,7 +669,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <iframe id="windy" title="Windy forecast" style="height:640px" loading="lazy"></iframe>
 <div class="cap"><span id="spotcap">Temps, wind, clouds and snow by hour</span><a id="nws" href="#">NWS forecast ↗</a></div>
 </div>
-<p class="note">Tap a spot to switch the forecast. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
+<p class="note">Tap a spot to switch the forecast. Elevations are the ground at each pin. The weather model smooths out steep terrain, so expect high peaks to run colder and windier than shown. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
 </section>
 
 
@@ -841,19 +842,20 @@ getj("https://raw.githubusercontent.com/koby-wq/ski-report/main/events.json").ca
 <script>
 {
 const spots=[
- ["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.475,-111.010],
- ["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
+ /* last value: ground elevation at the pin, feet, USGS */
+ ["Bozeman",45.679,-111.038,"4,810'"],["Bridger Bowl",45.817,-110.897,"6,120'"],["Hyalite",45.475,-111.010,"8,500'"],
+ ["Big Sky",45.284,-111.401,"7,530'"],["Emigrant Peak",45.255,-110.705,"10,310'"],["Cooke City",45.020,-109.934,"7,590'"]];
 const box=document.getElementById("spots"),fr=document.getElementById("windy"),nws=document.getElementById("nws"),cap=document.getElementById("spotcap");
 let cur=1;try{cur=+localStorage.getItem("spot")||1}catch(e){}
 function show(i){
- cur=i;const[n,la,lo]=spots[i];
+ cur=i;const[n,la,lo,el]=spots[i];
  fr.src=`https://embed.windy.com/embed2.html?lat=${la}&lon=${lo}&detailLat=${la}&detailLon=${lo}&zoom=9&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1`;
  nws.href=`https://forecast.weather.gov/MapClick.php?lat=${la}&lon=${lo}`;
- cap.textContent=`${n}: temps, wind, clouds and snow by hour`;
+ cap.textContent=`${n}, forecast point at ${el}: temps, wind, clouds and snow by hour`;
  box.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
  try{localStorage.setItem("spot",i)}catch(e){}
 }
-box.innerHTML=spots.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join("");
+box.innerHTML=spots.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}<small>${s[3]}</small></button>`).join("");
 box.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
 show(cur);
 document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" · pull to refresh";
