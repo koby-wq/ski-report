@@ -90,6 +90,7 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verdana,sans-serif}
 .stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
 #spots small{display:block;font:bold 12px "Courier New",monospace;margin-top:3px}
+.clk{background:#000;color:#39ff14;border:2px inset #fff;margin:8px 8px 0;padding:6px 10px;font:bold 16px "Courier New",monospace;text-align:center}
 .ver{background:#000;color:#fff;border:2px inset #fff;margin:8px 8px 0;padding:7px 10px;font-size:13.5px}.ver b{color:#39ff14;font-family:"Courier New",monospace}
 .ngp h3{margin:0;padding:8px 14px;background:#000080;color:#fff;font:bold 14px Tahoma,Verdana,sans-serif}.ngp h3 small{display:block;font-weight:400;font-size:12.5px}.ngp iframe{margin-bottom:10px}
 .stmsg{margin:0;padding:10px 12px;font-size:13.5px}
@@ -159,7 +160,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <h2>Snow stakes</h2>
 <div class="card">
 <div class="stk"><div class="shv" id="shv" hidden></div><div class="stkr" id="stkr"></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stke" id="stke" role="status" hidden></div></div></div>
-<div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><span id="stkm">Swipe the snow to clear it.</span></div>
+<div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><button type="button" id="stkp" hidden>Pause motion</button><span id="stkm">Swipe the snow to clear it.</span></div>
 <details class="src"><summary>Sources</summary><p id="stkn">New snow, SNOTEL</p><a id="stkl" href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a></details>
 </div>
 </section>
@@ -170,7 +171,9 @@ const ST=[["Bozeman","boz","in town","4,900'"],["Bridger",365,"Brackett Creek","
 const $=i=>document.getElementById(i),cv=$("stkv"),g=cv.getContext("2d"),PX=2,H=160,BASE=6,HEAD=40;
 /* OLD is the squashed layer of snow from before this week; the stakes read zero at its top */
 const OLD=26,CO=["#ffffff","#7fe3ff","#2f86f0","#0f1f80"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* phones set to Reduce Motion still animate, but get a pause button that sticks */
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;let paused=false;try{paused=localStorage.getItem("motion")==="off"}catch(e){}
+const still=calm&&paused;
 const F={" ":"000000000000000",O:"111101101101111",L:"100100100100111",D:"110101101101110",S:"111100111001111",N:"110101101101101",W:"101101111111101",0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
 let shov=false,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
 const ppi=()=>(H-BASE-OLD-HEAD)/top;
@@ -252,7 +255,7 @@ function step(){
  if(sp){let done=true;for(let x=0;x<W;x++){if(h[x]<want[x]){h[x]=Math.min(want[x],h[x]+sp*(.5+Math.random()));done=false}else if(h[x]>want[x])h[x]=Math.max(want[x],h[x]-2)}if(done)fill=0}
  else settle();
 }
-function frame(t){raf=0;if(!vis||document.hidden)return;if(t-last>30){last=t;step();draw();say()}raf=requestAnimationFrame(frame)}
+function frame(t){raf=0;if(!vis||document.hidden)return;if(t-last>28){last=t;step();draw();say()}raf=requestAnimationFrame(frame)}
 const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const peak=()=>Math.max(1,...D);
 let said="";
@@ -587,7 +590,8 @@ $("stkd").onclick=()=>{sweep=null;if(egg)unhatch();armed=true;swept=0;if(still){
 sizeUp();draw();
 new ResizeObserver(()=>{sizeUp();if(still)h=want.slice();draw()}).observe(cv);
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)go()}).observe(cv);
-document.addEventListener("visibilitychange",go);
+document.addEventListener("visibilitychange",go);addEventListener("pageshow",go);cv.addEventListener("pointerdown",go);
+if(calm){const b=$("stkp");b.hidden=false;b.textContent=still?"Play motion":"Pause motion";b.onclick=()=>{try{localStorage.setItem("motion",still?"on":"off")}catch(e){}location.reload()}}
 /* data: hourly depth for the last 8 days, daily depth back to Oct 1 */
 const API="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+ST.slice(1).map(s=>s[1]+":MT:SNTL").join(",")+"&elements=SNWD",yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0);
 const pull=q=>fetch(API+q).then(r=>{if(!r.ok)throw 0;return r.json()}),vals=s=>((s.data[0]||{}).values||[]).filter(v=>v.value!=null&&v.value>=0&&v.value<300);
@@ -647,6 +651,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <section id="today">
 <h2>Today's weather</h2>
 <div class="card">
+<div class="clk" id="clk"></div>
 <div class="sum" id="sum">Loading forecast…</div>
 <table class="wx"><thead><tr><th>Area</th><th>Now</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
 <div class="cap"><span>Open-Meteo forecast, snow from NOAA NBM</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
@@ -881,7 +886,8 @@ document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([
 </script>
 <script>
 {
-const AREAS=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.916],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.260,-110.691],["Cooke City",45.020,-109.934]];
+{const c=document.getElementById("clk"),f=()=>{c.textContent=new Date().toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};f();setInterval(f,5000);addEventListener("pageshow",f)}
+const AREAS=[["Bozeman",45.679,-111.038,"4,810'"],["Bridger Bowl",45.817,-110.916,"6,970'"],["Hyalite",45.475,-111.010,"8,500'"],["Big Sky",45.284,-111.401,"7,530'"],["Emigrant Peak",45.260,-110.691,"8,510'"],["Cooke City",45.020,-109.934,"7,590'"]];
 const PAST=0,NEXT=7;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dirs=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
@@ -897,7 +903,7 @@ const snowUrl="https://api.open-meteo.com/v1/forecast?latitude="+AREAS.map(a=>a[
 const get=u=>fetch(u).then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}).then(j=>Array.isArray(j)?j:[j]);
 Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
  if(snow)list.forEach((d,i)=>{const s=snow[i]&&snow[i].daily;if(s&&s.snowfall_sum)d.daily.snowfall_sum=d.daily.time.map((t,j)=>{const k=s.time.indexOf(t);return k<0?d.daily.snowfall_sum[j]:(s.snowfall_sum[k]??d.daily.snowfall_sum[j])})});
- const data=list.map((d,i)=>{const D=d.daily,t=PAST,h=snow&&snow[i]&&snow[i].hourly&&snow[i].hourly.snowfall;return{name:AREAS[i][0],D,t,
+ const data=list.map((d,i)=>{const D=d.daily,t=PAST,h=snow&&snow[i]&&snow[i].hourly&&snow[i].hourly.snowfall;return{name:AREAS[i][0],el:AREAS[i][3],D,t,
   next2:h&&h.some(v=>v!=null)?h.reduce((a,b)=>a+(b||0),0):D.snowfall_sum.slice(t,t+2).reduce((a,b)=>a+(b||0),0),
   now:d.current?d.current.temperature_2m:null,feel:d.current?d.current.apparent_temperature:null,hi:D.temperature_2m_max[t],lo:D.temperature_2m_min[t],wind:D.wind_speed_10m_max[t],gust:D.wind_gusts_10m_max[t],
   dir:compass(D.wind_direction_10m_dominant[t]),cloud:D.cloud_cover_mean?D.cloud_cover_mean[t]:null,pop:D.precipitation_probability_max[t],
@@ -911,7 +917,7 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
  TK.wind="WINDIEST: "+windy.name.toUpperCase()+" GUSTS "+r(windy.gust)+" MPH";
  TK.next3=snowy.next3>=0.5?"NEXT 3 DAYS: "+data.filter(d=>d.next3>=0.5).sort((a,b)=>b.next3-a.next3).slice(0,3).map(d=>d.name.toUpperCase()+" "+inch(d.next3)).join(" / "):"NO REAL SNOW IN NEXT 3 DAYS";
  tick();
- rows.innerHTML=data.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td><b>${r(d.now)}°</b><small>feels ${r(d.feel)}°</small></td><td><b>${r(d.hi)}° / ${r(d.lo)}°</b></td><td><b>${esc(d.dir)} ${r(d.wind)}</b><small>gusts ${r(d.gust)}</small></td><td><b>${esc(sky(d.cloud))}</b><small>${d.cloud==null?"":r(d.cloud)+"% cloud"}</small></td><td class="opt"><b>${inch(d.snow)}</b><small>${r(d.pop)}% chance</small></td></tr>`).join("");
+ rows.innerHTML=data.map(d=>`<tr><td><b>${esc(d.name)}</b><small>${esc(d.el)}</small></td><td><b>${r(d.now)}°</b><small>feels ${r(d.feel)}°</small></td><td><b>${r(d.hi)}° / ${r(d.lo)}°</b></td><td><b>${esc(d.dir)} ${r(d.wind)}</b><small>gusts ${r(d.gust)}</small></td><td><b>${esc(sky(d.cloud))}</b><small>${d.cloud==null?"":r(d.cloud)+"% cloud"}</small></td><td class="opt"><b>${inch(d.snow)}</b><small>${r(d.pop)}% chance</small></td></tr>`).join("");
  const max=Math.max(2,...data.flatMap(d=>d.D.snowfall_sum.slice(0,PAST+1+NEXT).map(v=>v||0)));
  charts.innerHTML=data.map((d,i)=>`<div class="snowrow"><div class="snowhead"><b>${esc(d.name)}</b><strong class="n2${d.next2>=0.5?" on":""}">Next 2 days: ${inch(d.next2)}</strong></div><div class="snowhead"><span>next 7 days <em>${inch(d.next)}</em></span></div><svg id="sc${i}" role="img" aria-label="${esc(d.name)} snow forecast"></svg></div>`).join("");
  const draw=()=>data.forEach((d,i)=>{
