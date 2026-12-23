@@ -135,11 +135,11 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .stk{position:relative;margin:8px;border:2px inset #fff;background:#10205c;overflow:hidden}
 .stk canvas{display:block;width:100%;height:332px;image-rendering:pixelated;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stk canvas:active{cursor:grabbing}
-.stkr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#000;color:#39ff14;border-top:2px solid #808080;text-align:center;font:bold 12px/1.35 "Courier New",monospace}
+.stkr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#000;color:#39ff14;border-bottom:2px solid #808080;text-align:center;font:bold 12px/1.35 "Courier New",monospace}
 .stkr div{padding:7px 2px 8px;border-left:1px solid #444}.stkr div:first-child{border-left:0}
 .stkr i{display:block;font:bold 12px/1.2 Tahoma,Verdana,sans-serif;color:#fff}
-.stkr b{display:block;font:bold 25px/1.1 Verdana,Tahoma,sans-serif;color:#ffff00;text-shadow:2px 2px 0 #ff00ff;margin:3px 0 4px}
-.stkr small{display:block;font-size:12px}
+.stkr b{display:block;font:bold 25px/1.1 Verdana,Tahoma,sans-serif;color:#ffff00;text-shadow:2px 2px 0 #ff00ff;margin:4px 0 0}
+.stkr small{display:block;font-size:12px}.stkr b.z{color:#c0c0c0;text-shadow:none}.stkr u{display:block;text-decoration:none;font-size:16px;margin-top:5px}.stkr s{display:block;text-decoration:none;font-weight:400;color:#a8a8a8;margin-top:5px}
 @media(max-width:480px){.stkr i{font-size:11px;letter-spacing:-.2px}.stkr b{font-size:21px}.stkr small{font-size:11px;letter-spacing:-.4px}}
 .stkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 8px 8px;font-size:13px}
 .stkb button{font:bold 13px Tahoma,Verdana,sans-serif;padding:8px 10px;border:2px outset #fff;background:#c0c0c0;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}
@@ -148,7 +148,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <section id="stake">
 <h2>Snow stakes</h2>
 <div class="card">
-<div class="stk"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stkr" id="stkr"></div></div>
+<div class="stk"><div class="stkr" id="stkr"></div><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas></div>
 <div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><span id="stkm">Swipe the snow to clear it.</span></div>
 <div class="cap"><span id="stkn">Measured snow depth, SNOTEL</span><a id="stkl" href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a></div>
 </div>
@@ -241,7 +241,7 @@ function show(){
  loaded=ST.some(s=>data[s[1]]);
  ST.forEach((s,i)=>{const v=data[s[1]];dep[i]=v?v.now:0;wks[i]=v?v.wk:null});
  const mx=Math.max(...dep);top=[36,48,60,72,96,120,144,192].find(t=>t>=mx*1.3)||240;
- $("stkr").innerHTML=ST.map(s=>{const v=data[s[1]];return `<div><i>${s[0]}</i><b>${v?v.now+'"':"–"}</b>${v?`<small>${v.day==null?"–":sg(v.now-v.day)} 24hr</small><small>${v.wk==null?"–":sg(v.now-v.wk)} 7day</small>`:"<small>no reading</small>"}</div>`}).join("");
+ $("stkr").innerHTML=ST.map(s=>{const v=data[s[1]];if(!v)return `<div><i>${s[0]}</i><b class="z">–</b><small>no reading</small></div>`;const a=v.day==null?null:v.now-v.day;return `<div><i>${s[0]}</i><b${a>0?"":' class="z"'}>${a==null?"–":sg(a)}</b><small>24 hr</small><u>${v.wk==null?"–":sg(v.now-v.wk)}</u><small>7 day</small><s>${v.now}" total</s></div>`}).join("");
  if(!loaded)return;
  cv.setAttribute("aria-label","Snow stakes: "+ST.map(s=>s[0]+" "+(data[s[1]]?data[s[1]].now+" inches":"no reading")).join(", "));
  $("stkn").textContent="Measured "+ST.map(s=>data[s[1]]).filter(Boolean)[0].at+" at SNOTEL stations: "+ST.map(s=>s[2]+" "+s[3]).join(", ")+". Pink line: a week ago";
