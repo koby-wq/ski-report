@@ -106,7 +106,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
 <script>window.TK={};window.tick=function(){const o=["shovel","alert","avy","cc","event","now","wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <nav>
-<a href="#stake">Stake</a><a href="#alerts">Alerts</a><a href="#today">Today</a><a href="#snowfall">Snowfall</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#stations">Stations</a><a href="#nordic">Nordic</a><a href="#links">Links</a>
+<a href="#stake">Stake</a><a href="#alerts">Alerts</a><a href="#today">Today</a><a href="#snowfall">Forecast</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#stations">Stations</a><a href="#nordic">Nordic</a><a href="#links">Links</a>
 </nav>
 <main>
 
@@ -125,6 +125,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .snowhead b{font-size:15.5px}
 .snowhead span{font-size:13px;color:var(--mute)}
 .snowhead em{font-style:normal;font-weight:700;color:var(--ink)}
+#snowcharts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .snowrow svg{display:block;width:100%;height:118px}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);padding:10px 14px 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
@@ -162,11 +163,12 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 /* snow stake: measured SNOTEL depth, drawn as a snowpack you can swipe away */
 const ST=[["Bozeman","boz","in town","4,900'"],["Bridger",365,"Brackett Creek","7,370'"],["Hyalite",754,"Shower Falls","8,060'"],["Big Sky",590,"Lone Mountain","8,820'"],["Cooke City",480,"Fisher Creek","9,110'"],["Emigrant",635,"Monument Peak","8,740'"]];
 const $=i=>document.getElementById(i),cv=$("stkv"),g=cv.getContext("2d"),PX=2,H=160,BASE=6,HEAD=40;
-const CO=["#ffffff","#bff4ff","#ffc4ec","#a3bfe8"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
+/* OLD is the squashed layer of snow from before this week; the stakes read zero at its top */
+const OLD=26,CO=["#ffffff","#6fe3ff","#ff8fd8","#76839a"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const F={0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
+const F={" ":"000000000000000",O:"111101101101111",L:"100100100100111",D:"110101101101110",S:"111100111001111",N:"110101101101101",W:"101101111111101",0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
 let shov=false,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
-const ppi=()=>(H-BASE-HEAD)/top;
+const ppi=()=>(H-BASE-OLD-HEAD)/top;
 function num(s,x,y,c){g.fillStyle=c;for(const ch of String(s)){for(let i=0;i<15;i++)if(F[ch][i]==="1")g.fillRect(x+i%3,y+(i/3|0),1,1);x+=4}}
 function sizeUp(){
  const w=Math.max(120,Math.round(cv.clientWidth/PX));if(w===W)return;
@@ -197,7 +199,7 @@ function sizeUp(){
 /* five zones across, easing from one depth to the next */
 function mix(a,x){const z=x*ST.length/W-.5,i=Math.max(0,Math.min(ST.length-1,Math.floor(z))),n=Math.min(ST.length-1,i+1),f=Math.max(0,Math.min(1,(z-i-.35)/.3));return a[i]+(a[n]-a[i])*f*f*(3-2*f)}
 function aim(){const k=ppi();D=[];K=[[],[],[]];want=[];
- for(let x=0;x<W;x++){const d=mix(dep,x);D.push(d*k);lay.forEach((l,i)=>K[i].push(Math.max(0,mix(dep.map((d,j)=>Math.max(0,d-l[j])),x))*k));want.push(d>.5?Math.max(1,d*k+1.6*Math.sin(x*.06)+1.1*Math.sin(x*.17+2)):0)}}
+ for(let x=0;x<W;x++){const d=mix(dep,x);D.push(OLD+d*k);lay.forEach((l,i)=>K[i].push(OLD+Math.max(0,mix(dep.map((d,j)=>Math.max(0,d-l[j])),x))*k));want.push(OLD+d*k+1.2*Math.sin(x*.06)+.9*Math.sin(x*.17+2))}}
 function settle(){for(let p=0;p<2;p++)for(let x=1;x<W;x++){const d=h[x]-h[x-1];if(Math.abs(d)>5){const m=(Math.abs(d)-5)*.22*Math.sign(d);h[x]-=m;h[x-1]+=m}}}
 /* this week's snow comes off in one pass; below that it's packed, and takes more passes the deeper you go */
 function carve(x0,x1,y,vx,force){
@@ -214,20 +216,21 @@ function carve(x0,x1,y,vx,force){
 function draw(){
  g.drawImage(bg,0,0);
  g.fillStyle="#fff";for(const f of fl)g.fillRect(f.x|0,f.y|0,f.v>.55?2:1,f.v>.55?2:1);
- const k=ppi(),G=H-BASE,SX=ST.map((_,i)=>Math.round((i+.5)*W/ST.length-8)),step=top>96?24:12;
+ const k=ppi(),G=H-BASE,SX=ST.map((_,i)=>Math.round((i+.5)*W/ST.length-8)),step=top<=18?3:top<=36?6:12,Z=G-OLD;
  for(const sx of SX){
-  g.fillStyle="#000";g.fillRect(sx-1,G-top*k-5,12,top*k+6);g.fillStyle="#ffe000";g.fillRect(sx,G-top*k-4,10,top*k+4);
-  for(let i=0;i<=top;i+=k>1.6?1:step/4){const y=Math.round(G-i*k),big=i%step===0;g.fillStyle=big?"#d00000":"#000";g.fillRect(sx,y,big?10:i%6===0?5:3,1);if(big&&i){num(i,sx+14,y-1,"#000");num(i,sx+13,y-2,"#fff")}}}
+  g.fillStyle="#000";g.fillRect(sx-1,Z-top*k-5,12,top*k+OLD+6);g.fillStyle="#ffe000";g.fillRect(sx,Z-top*k-4,10,top*k+4);g.fillStyle="#8a7a30";g.fillRect(sx,Z,10,OLD);
+  for(let i=0;i<=top;i++){const y=Math.round(Z-i*k),big=i%step===0;if(k<1.5&&!big&&i%6)continue;g.fillStyle=big?"#d00000":"#000";g.fillRect(sx,y,big?10:3,1);if(big&&i){num(i,sx+14,y-1,"#000");num(i,sx+13,y-2,"#fff")}}}
  for(let x=0;x<W;x++){const t=Math.round(h[x]);if(t<1)continue;const o=want[x]-D[x];
   g.fillStyle=CO[0];g.fillRect(x,G-t,1,t);
   for(let i=0;i<3;i++){const w=Math.min(t,Math.round(K[i][x]+o));if(w>0){g.fillStyle=CO[i+1];g.fillRect(x,G-w,1,w)}}
   const w=Math.min(t,Math.round(K[2][x]+o));
-  if(w>0)for(let y=1;y<w;y++){const deep=1-y/Math.max(1,K[2][x]);if((x*7+y*13+(x*y)%5)%11<deep*7){g.fillStyle="#86a6d8";g.fillRect(x,G-y,1,1)}}
+  if(w>0)for(let y=1;y<w;y++){const deep=1-y/Math.max(1,K[2][x]);if((x*7+y*13+(x*y)%5)%11<deep*7){g.fillStyle="#5d6a82";g.fillRect(x,G-y,1,1)}}
   g.fillStyle="#fff";g.fillRect(x,G-t,1,Math.min(2,t))}
  if(shov&&!egg&&!sweep&&loaded){const s=spr("shovel"),x=Math.round(W/ST.length*.62),y=G-Math.max(0,h[Math.min(W-1,x+2)])-s.height+9-Math.round(Math.abs(Math.sin(tk*.09))*4);put("shovel",x,y,.12);const lv=h[Math.min(W-1,x+2)]+7;for(let i=x-1;i<x+16;i++){const q=Math.round(h[i]||0);if(q>2&&q<lv){g.fillStyle="#fff";g.fillRect(i,G-q,1,Math.min(q,9))}}}
  if(egg)drawEgg();
  g.fillStyle="#4a3a28";g.fillRect(0,G,W,BASE);
  g.globalAlpha=.22;g.fillStyle="#806000";for(const sx of SX)for(let x=sx;x<sx+10;x++)g.fillRect(x,G-h[x],1,h[x]);g.globalAlpha=1;
+ {const x=Math.round(W/2-16);if(loaded&&Math.min(...h.slice(x,x+32))>OLD-5){num("OLD SNOW",x+1,G-OLD/2-1,"#2c3648");num("OLD SNOW",x,G-OLD/2-2,"#fff")}}
  if(sweep)drawCrew();
  for(const b of bits){g.fillStyle=b.c||"#fff";g.fillRect(b.x|0,b.y|0,b.s||2,b.s||2)}
 }
@@ -247,17 +250,17 @@ const peak=()=>Math.max(1,...D);
 let said="";
 function say(){
  if(!loaded||egg||sweep)return;const left=h.reduce((a,b)=>a+b,0)/Math.max(1,want.reduce((a,b)=>a+b,0));
- if(left>.6)armed=true;if(armed&&!fill&&swept&&left<.07){hatch();return}
+ if(left>.6)armed=true;if(armed&&!fill&&swept&&left<.09){hatch();return}
  const m=swept&&idle<=200?"":"Swipe the snow. There's something under there.";
  if(m!==said)$("stkm").textContent=said=m;
 }
 function show(){
  loaded=ST.some(s=>data[s[1]]);
- ST.forEach((s,i)=>{const v=data[s[1]];dep[i]=v?v.now:0;for(let k=0;k<3;k++)lay[k][i]=v?v.n[k]:0});
- const mx=Math.max(...dep);top=[36,48,60,72,96,120,144,192].find(t=>t>=mx*1.3)||240;
+ ST.forEach((s,i)=>{const v=data[s[1]];dep[i]=v?v.n[2]:0;for(let k=0;k<3;k++)lay[k][i]=v?v.n[k]:0});
+ const mx=Math.max(...dep);top=[12,18,24,30,36,48,60,72,96].find(t=>t>=mx*1.2)||120;
  table();if(!loaded)return;
- cv.setAttribute("aria-label","Snow stakes, inches on the ground: "+ST.map(s=>s[0]+" "+(data[s[1]]?data[s[1]].now:"no reading")).join(", "));
- $("stkn").textContent="New snow estimated from hourly depth readings through "+(ST.slice(1).map(s=>data[s[1]]).filter(Boolean)[0]||{at:"today"}).at+". Bozeman is measured each morning by a volunteer gauge in town (MSU as backup), plus modeled snow since. Season starts Oct 1. Stakes show inches on the ground. Stations: "+ST.slice(1).map(s=>s[2]+" "+s[3]).join(", ");
+ cv.setAttribute("aria-label","Snow stakes, new inches in the last 7 days: "+ST.map(s=>s[0]+" "+(data[s[1]]?data[s[1]].n[2]:"no reading")).join(", "));
+ $("stkn").textContent="New snow estimated from hourly depth readings through "+(ST.slice(1).map(s=>data[s[1]]).filter(Boolean)[0]||{at:"today"}).at+". Bozeman is measured each morning by a volunteer gauge in town (MSU as backup), plus modeled snow since. Season starts Oct 1. Stakes measure the last 7 days; the gray layer is older snow, not to scale. Stations: "+ST.slice(1).map(s=>s[2]+" "+s[3]).join(", ");
  aim();if(still)h=want.slice();else{h=h.map(()=>0);fill=Math.max(.8,peak()/45)}
  draw();go();
 }
@@ -639,11 +642,11 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 </section>
 
 <section id="snowfall">
-<h2>Snowfall, past week and next week</h2>
+<h2>Snow forecast</h2>
 <div class="card">
-<div class="legend"><span><i style="background:#808080"></i>Past 7 days</span><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
+<div class="legend"><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
 <div id="snowcharts"><div class="snowrow">Loading…</div></div>
-<div class="cap"><span>NOAA National Blend of Models, daily snowfall in inches, same scale for every area</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
+<div class="cap"><span>NOAA National Blend of Models, forecast snowfall in inches by day, same scale for every area</span><a href="https://open-meteo.com/">Open-Meteo ↗</a></div>
 </div>
 </section>
 
@@ -678,17 +681,29 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 
 <section id="nordic">
 <h2>Nordic grooming</h2>
-<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation?embed=true&header=false&footer=false&tempUnits=F" title="BSF grooming" style="height:1660px" loading="lazy"></iframe>
-<div class="cap"><span>BSF: Bridger Creek, Sunset Hills (Lindley), Sourdough, Hyalite, Highland Glen</span><a href="https://www.bridgerskifoundation.org/trails/grooming-report">BSF ↗</a></div></div>
-<div class="card"><div class="hu"><h3>Latest groomer reports</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></div></div></div>
-<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough?embed=true&header=false&footer=false&tempUnits=F" title="Sourdough grooming" style="height:720px" loading="lazy"></iframe>
-<div class="cap"><span>Sourdough</span><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Nordic Pulse ↗</a></div></div>
-<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski?embed=true&header=false&footer=false&tempUnits=F" title="Crosscut grooming" style="height:720px" loading="lazy"></iframe>
-<div class="cap"><span>Crosscut ski trails</span><a href="https://www.crosscutmt.org/grooming-report">Crosscut ↗</a></div></div>
-<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Snowshoe-Fatbike?embed=true&header=false&footer=false&tempUnits=F" title="Crosscut Narrow Gauge grooming" style="height:560px" loading="lazy"></iframe>
-<div class="cap"><span>Crosscut Narrow Gauge</span><a href="https://www.crosscutmt.org/grooming-report">Crosscut ↗</a></div></div>
-<div class="card"><iframe src="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch?embed=true&header=false&footer=false&tempUnits=F" title="Lone Mountain Ranch grooming" style="height:720px" loading="lazy"></iframe>
-<div class="cap"><span>Lone Mountain Ranch</span><a href="https://lonemountainranch.com/grooming-report/">LMR ↗</a></div></div>
+<div class="card">
+<div class="chips" id="ngc"></div>
+<div id="ngv" style="margin-top:10px"></div>
+<div class="cap"><span id="ngt"></span><a id="ngl" href="#">Source ↗</a></div>
+<div class="hu"><h3>Latest groomer reports</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></div></div>
+</div>
+<script>
+{
+const NG=[["BSF","region/Bridger-Ski-Foundation",1660,"BSF: Bridger Creek, Sunset Hills (Lindley), Sourdough, Hyalite, Highland Glen","https://www.bridgerskifoundation.org/trails/grooming-report"],
+["Crosscut","Crosscut-Nordic-Ski",720,"Crosscut ski trails","https://www.crosscutmt.org/grooming-report"],
+["Narrow Gauge","Crosscut-Snowshoe-Fatbike",560,"Crosscut Narrow Gauge","https://www.crosscutmt.org/grooming-report"],
+["Lone Mountain Ranch","Lone-Mountain-Ranch",720,"Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/"]];
+const $=i=>document.getElementById(i);
+const show=i=>{const[n,u,h,c,l]=NG[i],f=document.createElement("iframe");
+ f.loading="lazy";f.title=n+" grooming";f.style.height=h+"px";f.src=`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`;
+ $("ngv").replaceChildren(f);$("ngt").textContent=c;$("ngl").href=l;
+ $("ngc").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ try{localStorage.setItem("nordic",i)}catch(e){}};
+$("ngc").innerHTML=NG.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join("");
+$("ngc").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+let s=0;try{s=+localStorage.getItem("nordic")||0}catch(e){}show(NG[s]?s:0);
+}
+</script>
 </section>
 <section id="links">
 <h2>Links</h2>
@@ -825,7 +840,7 @@ document.getElementById("now").textContent="Loaded "+new Date().toLocaleString([
 <script>
 {
 const AREAS=[["Bozeman",45.679,-111.038],["Bridger Bowl",45.817,-110.897],["Hyalite",45.475,-111.010],["Big Sky",45.284,-111.401],["Emigrant Peak",45.255,-110.705],["Cooke City",45.020,-109.934]];
-const PAST=7,NEXT=7;
+const PAST=0,NEXT=7;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dirs=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 const compass=d=>d==null?"":dirs[Math.round(d/22.5)%16];
@@ -847,14 +862,8 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
   snow:D.snowfall_sum[t],past:D.snowfall_sum.slice(0,t).reduce((a,b)=>a+(b||0),0),next:D.snowfall_sum.slice(t+1,t+1+NEXT).reduce((a,b)=>a+(b||0),0),
   next3:D.snowfall_sum.slice(t,t+3).reduce((a,b)=>a+(b||0),0)}});
  const by=(k,f)=>data.reduce((a,b)=>f(b[k],a[k])?b:a);
- const windy=by("gust",(x,y)=>x>y),cold=by("lo",(x,y)=>x<y),warm=by("hi",(x,y)=>x>y),snowy=by("next3",(x,y)=>x>y),deep=by("past",(x,y)=>x>y);
- const avgCloud=data.reduce((a,b)=>a+(b.cloud||0),0)/data.length;
- const nowLine=`<p><b>Right now:</b> ${data.map(d=>`${esc(d.name)} ${r(d.now)}°`).join(", ")}.</p>`;
- const lines=[nowLine,
-  `<p>${esc(sky(avgCloud))} across the area on average. Highs run from ${r(Math.min(...data.map(d=>d.hi)))}° to ${r(warm.hi)}° (warmest in ${esc(warm.name)}), and lows drop to ${r(cold.lo)}° in ${esc(cold.name)}.</p>`,
-  `<p>The strongest wind is at ${esc(windy.name)}, ${esc(windy.dir)} ${r(windy.wind)} mph gusting to <span class="hi">${r(windy.gust)} mph</span>.</p>`,
-  snowy.next3>=0.5?`<p>Most snow in the next 3 days: <span class="hi">${esc(snowy.name)}, ${inch(snowy.next3)}</span>. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`
-   :`<p>Little new snow is expected over the next 3 days. Over the past week ${esc(deep.name)} picked up the most, about ${inch(deep.past)}.</p>`];
+ const windy=by("gust",(x,y)=>x>y),snowy=by("next3",(x,y)=>x>y);
+ const lines=[`<p><b>Windiest:</b> ${esc(windy.name)}, ${esc(windy.dir)} ${r(windy.wind)} mph gusting to <span class="hi">${r(windy.gust)}</span>. `+(snowy.next3>=0.5?`<b>Most snow, next 3 days:</b> ${esc(snowy.name)}, <span class="hi">${inch(snowy.next3)}</span>.</p>`:`Little new snow in the next 3 days.</p>`)];
  sum.innerHTML=lines.join("");
  TK.now="NOW: "+data.map(d=>d.name.toUpperCase()+" "+r(d.now)+"°").join(" / ");
  TK.wind="WINDIEST: "+windy.name.toUpperCase()+" GUSTS "+r(windy.gust)+" MPH";
@@ -862,7 +871,7 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
  tick();
  rows.innerHTML=data.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td><b>${r(d.now)}°</b><small>feels ${r(d.feel)}°</small></td><td><b>${r(d.hi)}° / ${r(d.lo)}°</b></td><td><b>${esc(d.dir)} ${r(d.wind)}</b><small>gusts ${r(d.gust)}</small></td><td><b>${esc(sky(d.cloud))}</b><small>${d.cloud==null?"":r(d.cloud)+"% cloud"}</small></td><td class="opt"><b>${inch(d.snow)}</b><small>${r(d.pop)}% chance</small></td></tr>`).join("");
  const max=Math.max(2,...data.flatMap(d=>d.D.snowfall_sum.slice(0,PAST+1+NEXT).map(v=>v||0)));
- charts.innerHTML=data.map((d,i)=>`<div class="snowrow"><div class="snowhead"><b>${esc(d.name)}</b><strong class="n2${d.next2>=0.5?" on":""}">Next 2 days: ${inch(d.next2)}</strong></div><div class="snowhead"><span>past 7 <em>${inch(d.past)}</em> · next 7 <em>${inch(d.next)}</em></span></div><svg id="sc${i}" role="img" aria-label="${esc(d.name)} daily snowfall"></svg></div>`).join("");
+ charts.innerHTML=data.map((d,i)=>`<div class="snowrow"><div class="snowhead"><b>${esc(d.name)}</b><strong class="n2${d.next2>=0.5?" on":""}">Next 2 days: ${inch(d.next2)}</strong></div><div class="snowhead"><span>next 7 days <em>${inch(d.next)}</em></span></div><svg id="sc${i}" role="img" aria-label="${esc(d.name)} snow forecast"></svg></div>`).join("");
  const draw=()=>data.forEach((d,i)=>{
   const svg=document.getElementById("sc"+i);if(!svg)return;
   const W=svg.clientWidth||320,H=118,top=16,bot=20,n=PAST+1+NEXT,gap=3,bw=(W-gap*(n-1))/n;
@@ -871,7 +880,7 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
   vals.forEach((v,j)=>{v=v||0;const h=Math.max(v>0?2:0,(H-top-bot)*v/max),x=j*(bw+gap),y=H-bot-h;
    const col=j<PAST?"#808080":j===PAST?"#ff0000":"#0000ff";
    s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}"/>`;
-   if(v>=0.5)s+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">${Math.round(v)}</text>`;
+   if(v>=0.5)s+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">${inch(v).replace('"',"")}</text>`;
    const dt=new Date(days[j]+"T12:00:00");
    s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="10" fill="currentColor" opacity="${j===PAST?1:.6}" font-weight="${j===PAST?700:400}">${"SMTWTFS"[dt.getDay()]}</text>`;
   });
