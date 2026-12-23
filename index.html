@@ -104,7 +104,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <p id="now">Live from each source</p>
 </header>
 <div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
-<script>window.TK={};window.tick=function(){const o=["alert","avy","cc","event","now","wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
+<script>window.TK={};window.tick=function(){const o=["shovel","alert","avy","cc","event","now","wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <nav>
 <a href="#stake">Stake</a><a href="#alerts">Alerts</a><a href="#today">Today</a><a href="#snowfall">Snowfall</a><a href="#cams">Cams</a><a href="#weather">Map</a><a href="#stations">Stations</a><a href="#nordic">Nordic</a><a href="#links">Links</a>
 </nav>
@@ -135,14 +135,16 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .stk{position:relative;margin:8px;border:2px inset #fff;background:#10205c;overflow:hidden}
 .stk canvas{display:block;width:100%;height:320px;image-rendering:pixelated;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stk canvas:active{cursor:grabbing}
-.stkr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#000;border-bottom:2px solid #808080;text-align:center;padding-bottom:6px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif}
+.stkr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#000;border-bottom:2px solid #808080;text-align:center;padding-bottom:6px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif}
 .stkr i{font:bold 12.5px/1.2 Tahoma,Verdana,sans-serif;color:#000;background:#c0c0c0;padding:6px 1px;border-right:1px solid #808080}
 .stkr p{grid-column:1/-1;margin:7px 0 2px;font:bold 12px/1.2 "Courier New",monospace;color:#39ff14;display:flex;align-items:center;justify-content:center;gap:7px}
 .stkr p u{width:13px;height:13px;border:1px solid #fff}
 .stkr b{color:#9a9a9a}.stkr b.on{color:#fff}
+.shv{background:#ffffe1;color:#000;border-bottom:2px solid #808080;padding:8px 10px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center}.shv.yes{background:#ff0;color:#d00000;font-size:16px}
+.stkr em{font-style:normal;font-size:14px}
 .stkr .d1{font-size:30px;line-height:1.1}.stkr .d1.on{color:#ff0;text-shadow:2px 2px 0 #f0f}
 .stkw{position:relative}.stke{position:absolute;left:8px;right:8px;top:8px;margin:auto;width:fit-content;max-width:430px;background:#ffffe1;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;padding:7px 11px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center;pointer-events:none}.stke[hidden]{display:none}
-@media(max-width:480px){.stkr{font-size:16px}.stkr i{font-size:11px;letter-spacing:-.2px}.stkr .d1{font-size:24px}.stke{font-size:12.5px}}
+@media(max-width:480px){.stkr{font-size:16px}.stkr i{font-size:10.5px;letter-spacing:-.4px}.stkr em{font-size:12px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stkr .d1{font-size:24px}.stke{font-size:12.5px}}
 .stkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 8px 8px;font-size:13px}
 .stkb button{font:bold 13px Tahoma,Verdana,sans-serif;padding:8px 10px;border:2px outset #fff;background:#c0c0c0;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}
 .stkb button:active{border-style:inset}
@@ -150,7 +152,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <section id="stake">
 <h2>Snow stakes</h2>
 <div class="card">
-<div class="stk"><div class="stkr" id="stkr"></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stke" id="stke" role="status" hidden></div></div></div>
+<div class="stk"><div class="shv" id="shv">Shovel check: looking at town…</div><div class="stkr" id="stkr"></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stke" id="stke" role="status" hidden></div></div></div>
 <div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><span id="stkm">Swipe the snow to clear it.</span></div>
 <div class="cap"><span id="stkn">New snow, SNOTEL</span><a id="stkl" href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a></div>
 </div>
@@ -158,12 +160,12 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <script>
 {
 /* snow stake: measured SNOTEL depth, drawn as a snowpack you can swipe away */
-const ST=[["Bridger",365,"Brackett Creek","7,370'"],["Hyalite",754,"Shower Falls","8,060'"],["Big Sky",590,"Lone Mountain","8,820'"],["Cooke City",480,"Fisher Creek","9,110'"],["Emigrant",635,"Monument Peak","8,740'"]];
+const ST=[["Bozeman","boz","in town","4,900'"],["Bridger",365,"Brackett Creek","7,370'"],["Hyalite",754,"Shower Falls","8,060'"],["Big Sky",590,"Lone Mountain","8,820'"],["Cooke City",480,"Fisher Creek","9,110'"],["Emigrant",635,"Monument Peak","8,740'"]];
 const $=i=>document.getElementById(i),cv=$("stkv"),g=cv.getContext("2d"),PX=2,H=160,BASE=6,HEAD=40;
 const CO=["#ffffff","#bff4ff","#ffc4ec","#a3bfe8"],LAB=["Last 24 hours","Last 48 hours","Last 7 days","Season so far"];
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const F={0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
-let feel=null,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
+let shov=false,tk=0,feel=null,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
 const ppi=()=>(H-BASE-HEAD)/top;
 function num(s,x,y,c){g.fillStyle=c;for(const ch of String(s)){for(let i=0;i<15;i++)if(F[ch][i]==="1")g.fillRect(x+i%3,y+(i/3|0),1,1);x+=4}}
 function sizeUp(){
@@ -182,7 +184,7 @@ function sizeUp(){
  const f1=x=>54+9*Math.sin(x*.021+.6)+4*Math.sin(x*.05),f2=x=>69+8*Math.sin(x*.027+3)+2*Math.sin(x*.08),f3=x=>87+6*Math.sin(x*.023+5);
  hill(f1,"#42609c","#6484bc");for(let x=2;x<W;x+=3+(x*7)%5)pine(x,f1(x)+3,5+(x*3)%4,"#2a4480","#6f8fc4");
  hill(f2,"#4c69a4","#7896ca");for(let x=5;x<W;x+=6+(x*5)%9)pine(x,f2(x)+3,11+(x*3)%6,"#1f4a50","#dfe9f7");
- const cx=Math.round(W*.56),cy=Math.round(f3(cx))-1;
+ const cx=Math.round(W*.5),cy=Math.round(f3(cx))-1;
  hill(f3,"#5673ae","#8facd8");
  b.fillStyle="#5a3a20";b.fillRect(cx-8,cy-8,17,10);b.fillStyle="#3c2614";for(let y=-7;y<2;y+=3)b.fillRect(cx-8,cy+y,17,1);
  b.fillStyle="#ffd84a";b.fillRect(cx-5,cy-5,4,4);b.fillStyle="#2a1a0c";b.fillRect(cx+3,cy-5,3,7);
@@ -222,15 +224,19 @@ function draw(){
   const w=Math.min(t,Math.round(K[2][x]+o));
   if(w>0)for(let y=1;y<w;y++){const deep=1-y/Math.max(1,K[2][x]);if((x*7+y*13+(x*y)%5)%11<deep*7){g.fillStyle="#86a6d8";g.fillRect(x,G-y,1,1)}}
   g.fillStyle="#fff";g.fillRect(x,G-t,1,Math.min(2,t))}
+ if(shov&&!egg&&!sweep&&loaded){const s=spr("shovel"),x=Math.round(W/ST.length*.62),y=G-Math.max(0,h[Math.min(W-1,x+2)])-s.height+9-Math.round(Math.abs(Math.sin(tk*.09))*4);put("shovel",x,y,.12);const lv=h[Math.min(W-1,x+2)]+7;for(let i=x-1;i<x+16;i++){const q=Math.round(h[i]||0);if(q>2&&q<lv){g.fillStyle="#fff";g.fillRect(i,G-q,1,Math.min(q,9))}}}
  if(egg)drawEgg();
  g.fillStyle="#4a3a28";g.fillRect(0,G,W,BASE);
  g.globalAlpha=.22;g.fillStyle="#806000";for(const sx of SX)for(let x=sx;x<sx+10;x++)g.fillRect(x,G-h[x],1,h[x]);g.globalAlpha=1;
+ if(sweep)drawCrew();
  for(const b of bits){g.fillStyle=b.c||"#fff";g.fillRect(b.x|0,b.y|0,b.s||2,b.s||2)}
 }
 function step(){
+ tk++;
  for(const f of fl){f.y+=f.v;f.x+=Math.sin(f.y*.05+f.p)*.25;if(f.x<0)f.x+=W;if(f.x>=W)f.x-=W;if(f.y>H-BASE-h[f.x|0]){f.y=-2;f.x=Math.random()*W}}
  bits=bits.filter(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.16;b.vx*=.98;return b.x>-3&&b.x<W+3&&b.y<H-BASE});
-  if(egg){egg.t++;const end=today[1]==="wake"&&today[0]==="bear"?230:420;if(egg.t>=end){unhatch();fill=Math.max(.8,peak()/45)}return}
+ if(sweep){runCrew();return}
+ if(egg){egg.t++;const end=today[1]==="wake"&&today[0]==="bear"?230:420;if(egg.t>=end){unhatch();fill=Math.max(.8,peak()/45)}return}
  idle++;const sp=fill||(idle>210?Math.max(.03,peak()/1100):0);
  if(sp){let done=true;for(let x=0;x<W;x++){if(h[x]<want[x]){h[x]=Math.min(want[x],h[x]+sp*(.5+Math.random()));done=false}else if(h[x]>want[x])h[x]=Math.max(want[x],h[x]-2)}if(done)fill=0}
  else settle();
@@ -240,7 +246,7 @@ const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const peak=()=>Math.max(1,...D);
 let said="";
 function say(){
- if(!loaded||egg)return;const left=h.reduce((a,b)=>a+b,0)/Math.max(1,want.reduce((a,b)=>a+b,0));
+ if(!loaded||egg||sweep)return;const left=h.reduce((a,b)=>a+b,0)/Math.max(1,want.reduce((a,b)=>a+b,0));
  if(left>.6)armed=true;if(armed&&!fill&&swept&&left<.07){hatch();return}
  const m=!swept||idle>200||feel==null?"Swipe the snow. There's something under there.":feel>=1?"Fresh stuff. Easy.":feel>.75?"Getting firmer down here.":feel>.4?"Packed. Keep scrubbing.":"October concrete. Almost there.";
  if(m!==said)$("stkm").textContent=said=m;
@@ -251,16 +257,75 @@ function show(){
  const mx=Math.max(...dep);top=[36,48,60,72,96,120,144,192].find(t=>t>=mx*1.3)||240;
  table();if(!loaded)return;
  cv.setAttribute("aria-label","Snow stakes, inches on the ground: "+ST.map(s=>s[0]+" "+(data[s[1]]?data[s[1]].now:"no reading")).join(", "));
- $("stkn").textContent="New snow estimated from hourly depth readings through "+ST.map(s=>data[s[1]]).filter(Boolean)[0].at+". Season starts Oct 1. Stakes show inches on the ground. Stations: "+ST.map(s=>s[2]+" "+s[3]).join(", ");
+ $("stkn").textContent="New snow estimated from hourly depth readings through "+(ST.slice(1).map(s=>data[s[1]]).filter(Boolean)[0]||{at:"today"}).at+". Bozeman is measured each morning by a volunteer gauge in town (MSU as backup), plus modeled snow since. Season starts Oct 1. Stakes show inches on the ground. Stations: "+ST.slice(1).map(s=>s[2]+" "+s[3]).join(", ");
  aim();if(still)h=want.slice();else{h=h.map(()=>0);fill=Math.max(.8,peak()/45)}
  draw();go();
 }
-function table(){$("stkr").innerHTML=ST.map(s=>`<i>${s[0]}</i>`).join("")+LAB.map((l,k)=>`<p><u style="background:${CO[k]}"></u>${l}</p>`+ST.map(s=>{const v=data[s[1]],n=v?v.n[k]:null;return `<b class="d${k+1}${n>0?" on":""}">${n==null?"–":n+'"'}</b>`}).join("")).join("")}
+function table(){$("stkr").innerHTML=ST.map(s=>`<i>${s[0]}</i>`).join("")+LAB.map((l,k)=>`<p><u style="background:${CO[k]}"></u>${l}</p>`+ST.map(s=>{const v=data[s[1]],n=v?v.n[k]:null;return `<b class="d${k+1}${n>0?" on":""}">${n==null?"–":n===0&&v.tr&&v.tr[k]?"<em>trace</em>":fmt(n)+'"'}</b>`}).join("")).join("")}
+const fmt=n=>n<10?+n.toFixed(1):Math.round(n);
 table();
 const day=o=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+o*864e5));
 /* one surprise a day, shown when the stakes are swept clean */
 const PAL={K:"#111",W:"#fff",R:"#e02020",Y:"#ffd800",B:"#2050d0",N:"#7a4a28",D:"#4a2c16",T:"#c49a6a",G:"#208040",O:"#ff7a00",E:"#a8a8b0",S:"#f0c090",M:"#ff30c0",C:"#70e0ff"};
 const SPR={
+blower:`......OOO...............
+.....OOOOO..............
+.....OSSK...............
+......SSS.......RR......
+....BBBBB......RR.......
+...BBBBBBB.....RR.......
+...BBBBBBBSKK..RRR......
+...BBBBB....KK.RRRR.....
+....BBB......KRRRRRRR...
+....KKKK....RRRRRRRRRR.E
+....KKKK....RRRRRRRRRREE
+....KK.KK...KKKKRRRRRREE
+...KK...KK..KEEKKKKEEEEE
+...KK...KK..KKKK...EEEEE`,
+plow:`.............YY............
+......OOOOOOOOOO...........
+.....OOCCCCOCCCO...........
+.....OOCCCCOCCCO...........
+.....OOCCCCOCCCOO..........
+OOOOOOOOOOOOOOOOOOOOO....Y.
+ODDDDDDOOOOOOOOOOOOOO...YY.
+OOOOOOOOOOOOOOOOOOOOY..YY..
+OOOOOOOOOOOOOOOOOOOOOKKYY..
+OOKKKKOOOOOOOOKKKKOOOKKYY..
+..KEEK........KEEK.....YYY.
+..KKKK........KKKK.....YYYY`,
+digger:`...RRRRR....
+...RRRRRR...
+...SSKS.....
+...SSSS.....
+..GGGGGG....
+.GGGGGGGG...
+.GGGGGGGGSS.
+.GGGGGG.SS..
+..GGGGG.....
+..BBBBB.....
+..BBBBB.....
+..BB.BB.....
+..BB.BB.....
+..KK.KKK....`,
+shovel:`..DDDDD
+..D...D
+..DDDDD
+....N..
+....N..
+....N..
+....N..
+....N..
+....N..
+....N..
+....N..
+....N..
+.RRRRRR
+RRRRRRR
+RRRRRRR
+RRRRRRR
+RRRRRRR
+.RRRRR.`,
 sled:`.......RRR..............
 ......RRRCC.............
 ......RRRCC.............
@@ -457,6 +522,29 @@ let egg=null,armed=true;
 function hatch(){armed=false;egg={t:0};h=h.map(()=>0);idle=0;fill=0;$("stke").textContent=today[2];$("stke").hidden=false;$("stkm").textContent=said="You found today's surprise. New one tomorrow.";if(still)draw()}
 function unhatch(){egg=null;$("stke").hidden=true}
 function put(n,x,y,rot){const s=spr(n);g.save();g.translate(Math.round(x+s.width/2),Math.round(y+s.height/2));if(rot)g.rotate(rot);g.drawImage(s,-s.width/2,-s.height/2);g.restore()}
+/* "Sweep it off": one of five crews, never the same one twice in a row */
+const CREW=[["blower",1.5,"The neighbor fired up the snowblower."],["sled",4,"BRAAAP. That'll do it."],["digger",0,"Doing it the old-fashioned way."],["cat",1.7,"Groomer coming through."],["plow",2.7,"Plow truck! He's burying your driveway next."]];
+const fs=new URLSearchParams(location.search).get("sweep");let crew=Math.floor(Math.random()*5),sweep=null;
+function callCrew(){crew=fs!=null&&fs!==""?Math.abs(+fs|0)%5:(crew+1+Math.floor(Math.random()*4))%5;const s=spr(CREW[crew][0]);sweep={x:-s.width-6,t:0,f:0};fill=0;idle=0;$("stkm").textContent=said=CREW[crew][2]}
+const chunk=(x,y,vx,vy,s)=>{if(bits.length<900)bits.push({x,y,vx,vy,s:s||2,c:CO[Math.floor(Math.random()*4)]})};
+function runCrew(){
+ const[n,v]=CREW[crew],s=spr(n),G=H-BASE;sweep.t++;idle=0;let front;
+ if(n==="digger"){const c=sweep.t%13;if(c<5)sweep.x+=(W+s.width+20)/11/5;front=sweep.x+s.width+10;if(c===6){const a=Math.max(0,sweep.f|0),b=Math.min(W,front|0);for(let k=0;k<60;k++)chunk(a+Math.random()*Math.max(4,b-a),G-Math.random()*30,-2.5-Math.random()*2.5,-3-Math.random()*3,3)}if(c<6)front=sweep.f}
+ else{sweep.x+=v*Math.max(1,W/260);front=sweep.x+s.width-3}
+ const a=Math.max(0,Math.floor(sweep.f)),b=Math.min(W,Math.ceil(front));
+ for(let x=a;x<b;x++){const q=h[x];if(q<1)continue;h[x]=0;
+  if(n==="digger")continue;
+  for(let k=0;k<q/9;k++){const y=G-Math.random()*q;
+   n==="sled"?chunk(x,y,-1-Math.random()*4,-1-Math.random()*4):n==="blower"?chunk(sweep.x+33,G-26,1.2+Math.random()*2.6,-3.2-Math.random()*1.8):n==="plow"?chunk(x+2,y,2+Math.random()*3.5,-1-Math.random()*3.4,3):chunk(x+2,y,1.2+Math.random()*2,-Math.random()*2.2)}}
+ sweep.f=Math.max(sweep.f,front);
+ if(sweep.x>W+4){sweep=null;hatch()}
+}
+function drawCrew(){
+ const n=CREW[crew][0],s=spr(n),G=H-BASE,t=sweep.t,x=sweep.x;
+ if(n==="digger"){const c=t%13,a=c<5?-1:c<9?-1-(c-4)*.42:-2.7+(c-8)*.4,p=spr("shovel");put(n,x,G-s.height+1-(c>5&&c<9?2:0));g.save();g.translate(Math.round(x+18),G-14);g.rotate(a);g.drawImage(p,-p.width/2,-8);g.restore();return}
+ put(n,x,G-s.height+1+(t%4<2?0:1)-(n==="sled"?5:0),n==="sled"?-.12-Math.abs(Math.sin(t*.2))*.12:0);
+ if((n==="plow"||n==="cat")&&t%8<4){g.fillStyle="#fff";g.fillRect(Math.round(x+(n==="plow"?26:26)),G-s.height-1,4,2)}
+}
 const roost=(x,n,up)=>{for(let k=0;k<n;k++)if(bits.length<700)bits.push({x,y:H-BASE-3-Math.random()*5,vx:-1-Math.random()*3,vy:-Math.random()*up-.5,c:"#fff"})};
 function drawEgg(){
  const[n,how]=today,s=spr(n),t=still?150:egg.t,G=H-BASE,sw=s.width,sh=s.height,mid=(W-sw)/2;
@@ -477,20 +565,43 @@ function drawEgg(){
 /* swiping */
 let p=null;const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 cv.addEventListener("pointerdown",e=>{p=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener("pointermove",e=>{if(!p||egg)return;for(const q of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const n=pos(q);carve(p[0],n[0],(p[1]+n[1])/2,Math.max(-9,Math.min(9,n[0]-p[0])));p=n}if(still){draw();say()}});
+cv.addEventListener("pointermove",e=>{if(!p||egg||sweep)return;for(const q of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const n=pos(q);carve(p[0],n[0],(p[1]+n[1])/2,Math.max(-9,Math.min(9,n[0]-p[0])));p=n}if(still){draw();say()}});
 for(const k of["pointerup","pointercancel"])cv.addEventListener(k,()=>p=null);
-$("stks").onclick=()=>{if(!loaded||egg)return;if(still){swept=1;hatch();return}let x=-12;armed=true;const run=()=>{const n=x+W/22;carve(x,n,H-BASE,7,true);x=n;if(x<W+12)requestAnimationFrame(run)};run()};
-$("stkd").onclick=()=>{if(egg)unhatch();armed=true;swept=0;if(still){h=want.slice();draw()}else{fill=Math.max(.8,peak()/45);go()}};
+$("stks").onclick=()=>{if(!loaded||sweep)return;if(egg)unhatch();swept=1;if(still){hatch();return}if(h.reduce((a,b)=>a+b,0)<W*3)h=want.slice();callCrew();go()};
+$("stkd").onclick=()=>{sweep=null;if(egg)unhatch();armed=true;swept=0;if(still){h=want.slice();draw()}else{fill=Math.max(.8,peak()/45);go()}};
 sizeUp();draw();
 new ResizeObserver(()=>{sizeUp();if(still)h=want.slice();draw()}).observe(cv);
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)go()}).observe(cv);
 document.addEventListener("visibilitychange",go);
 /* data: hourly depth for the last 8 days, daily depth back to Oct 1 */
-const API="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+ST.map(s=>s[1]+":MT:SNTL").join(",")+"&elements=SNWD",yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0);
+const API="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+ST.slice(1).map(s=>s[1]+":MT:SNTL").join(",")+"&elements=SNWD",yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0);
 const pull=q=>fetch(API+q).then(r=>{if(!r.ok)throw 0;return r.json()}),vals=s=>((s.data[0]||{}).values||[]).filter(v=>v.value!=null&&v.value>=0&&v.value<300);
 /* add up the climbs in depth, skipping wobbles under 2 inches */
 const climbs=v=>{let lo=v[0],hi=null,s=0;for(const x of v){if(hi==null){if(x<lo)lo=x;else if(x-lo>=2)hi=x}else if(x>hi)hi=x;else if(hi-x>=2){s+=hi-lo;lo=x;hi=null}}return hi==null?s:s+hi-lo};
-Promise.all([pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)}`),pull(`&duration=DAILY&beginDate=${yr}-10-01&endDate=${day(0)}`).catch(()=>[])]).then(([hr,dy])=>{
+/* town: gauge readings cover the 24 hours up to about 7am, the model fills any gap and the hours since */
+const nowT=new Date().toLocaleString("sv-SE",{timeZone:"America/Denver"}).replace(" ","T").slice(0,16);
+const town=()=>Promise.all([
+ fetch("https://data.rcc-acis.org/MultiStnData",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"params="+encodeURIComponent(JSON.stringify({sids:"US1MTGN0011,241044",sdate:yr+"-10-01",edate:day(0),elems:[{name:"snow"},{name:"snwd"}],meta:["sids"]}))}).then(r=>r.json()).then(j=>j.data).catch(()=>[]),
+ fetch("https://api.open-meteo.com/v1/forecast?latitude=45.679&longitude=-111.038&hourly=snowfall&precipitation_unit=inch&timezone=America%2FDenver&models=ncep_nbm_conus&past_days=9&forecast_days=3").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.hourly).catch(()=>null)
+]).then(([S,M])=>{
+ if(!S.length&&!M)return;
+ S.sort((a,b)=>/US1MTGN/.test(b.meta.sids.join())-/US1MTGN/.test(a.meta.sids.join()));
+ const days=[];for(let i=0,d;(d=new Date(Date.parse(yr+"-10-01T12:00Z")+i*864e5).toISOString().slice(0,10))<=day(0);i++)days.push(d);
+ const val=v=>v==null||/^M/.test(v)?null:/^T/.test(v)?"T":isFinite(parseFloat(v))?parseFloat(v):null,read=(i,k)=>{for(const s of S){const v=val((s.data[i]||[])[k]);if(v!=null)return v}return null};
+ const mod=(a,b)=>M?M.time.reduce((q,x,i)=>x>a&&x<=b?q+(M.snowfall[i]||0):q,0):0,N=days.length,seven=i=>(days[i]||yr+"-09-30")+"T07:00";
+ const since=mod(seven(N-1),nowT),sum=k=>{let q=since,tr=false;for(let i=Math.max(0,N-k);i<N;i++){const v=read(i,0);if(v==="T")tr=true;else if(v!=null)q+=v;else if(i>N-9)q+=mod(seven(i-1),seven(i)<nowT?seven(i):nowT)}q=Math.round(q*10)/10;return[q,tr]};
+ let now=0;for(let i=N-1;i>=Math.max(0,N-4);i--){const v=read(i,1);if(v!=null){now=v==="T"?0:v;break}}
+ const w=[1,2,7,N].map(sum),ask=new URLSearchParams(location.search).get("town");if(ask)w.forEach(x=>x[0]+=+ask||0);
+ const hr=nowT.slice(0,13)+":00",end=new Date(Date.parse(nowT.slice(0,13)+":00Z")+864e5).toISOString().slice(0,16);
+ data.boz={now:Math.round(Math.max(now,w[0][0])),n:w.map(x=>x[0]),tr:w.map(x=>x[1]),next:Math.round(mod(hr,end)*10)/10};
+}).catch(()=>{});
+function shovel(){
+ const b=data.boz,e=$("shv");if(!b){e.textContent="Shovel check: couldn't get a reading for town.";return}
+ const n=b.n[0],more=b.next>=.5?` About ${fmt(b.next)}" more expected in the next 24 hours.`:"";shov=n>=1;e.classList.toggle("yes",shov);
+ e.textContent=(n>=4?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town. Lift with your legs.`:shov?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town.`:n>=.1?`Fresh snow in town: ${fmt(n)}". A broom will do it.`:b.tr[0]?"No shovel needed. Just a trace in town.":"No shovel needed. Nothing new in town.")+more;
+ if(shov){TK.shovel="YOU NEED A SHOVEL: "+fmt(n)+'" FRESH IN TOWN';tick()}
+}
+Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)}`),pull(`&duration=DAILY&beginDate=${yr}-10-01&endDate=${day(0)}`).catch(()=>[])]).then(([,hr,dy])=>{
  for(const s of hr){
   const V=vals(s).map(v=>({t:Date.parse(v.date.replace(" ","T")+":00-08:00"),v:v.value}));if(!V.length)continue;
   /* middle of 5 readings, so one bad sensor ping doesn't count as a storm */
@@ -501,8 +612,8 @@ Promise.all([pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)}`),pul
   if(q){const w=vals(q).filter(v=>v.date.slice(0,10)<=cut).map(v=>v.value);if(w.length>1)n[3]=Math.round(n[2]+w.slice(1).reduce((a,x,i)=>a+Math.max(0,x-w[i]),0))}
   data[parseInt(s.stationTriplet)]={now:Math.round(L.m),n,at:new Date(L.t).toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",hour:"numeric"})};
  }
- show();
-}).catch(()=>{show();$("stkm").textContent="Couldn't reach SNOTEL right now."});
+ shovel();show();
+}).catch(()=>{shovel();show();$("stkm").textContent="Couldn't reach SNOTEL right now."});
 }
 </script>
 
