@@ -1,0 +1,23 @@
+name: Update grooming
+on:
+  schedule:
+    - cron: "23 0,2,4,12,14,16,18,20,22 * * *" # every 2 hours, about 5am to 9pm Mountain
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-events
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/update-grooming.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add grooming.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update grooming"
+          git pull --rebase
+          git push
