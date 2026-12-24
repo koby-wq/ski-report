@@ -46,7 +46,12 @@ async function main() {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver" }).format(new Date());
     if (sch && day === today && days[day] !== "open") days[day] = sch.status;
     for (const k of Object.keys(days).sort().slice(0, -30)) delete days[k];
-    await writeFile(OUT, JSON.stringify({ checked: new Date().toISOString(), ...d, days }) + "\n");
+    // keep anything Bridger writes about the Ridge itself, by day
+    const ridge = { ...(old?.ridge || {}) }, live = d.alerts.filter(a => !a.ends || new Date(a.ends) > new Date());
+    const said = [d.message, ...live.map(a => a.text)].flatMap(x => x.split(/(?<=[.!?])\s+/)).filter(x => /\bridge\b/i.test(x)).join(" ").slice(0, 300);
+    if (said && day === today) ridge[day] = said;
+    for (const k of Object.keys(ridge).sort().slice(0, -30)) delete ridge[k];
+    await writeFile(OUT, JSON.stringify({ checked: new Date().toISOString(), ...d, days, ridge }) + "\n");
     console.log("Bridger ok, posted", d.posted, "alerts", d.alerts.length, "lifts", d.lifts.map(l => l.name + " " + l.status).join(", "));
   } catch (e) { console.log(`::warning::Bridger not updated, keeping the last good copy: ${e.message}`); if (!old) process.exitCode = 1; }
 }
