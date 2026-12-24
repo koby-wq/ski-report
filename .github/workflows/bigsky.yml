@@ -1,0 +1,38 @@
+name: Update Big Sky
+# Same idea as Update Bridger: GitHub skips a lot of scheduled runs, so each run stays up and
+# refreshes every half hour for about 5 hours. The next one waits in line and takes over.
+on:
+  schedule:
+    - cron: "19,49 0-3,12-23 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/update-bigsky.mjs, .github/workflows/bigsky.yml]
+permissions:
+  contents: write
+concurrency:
+  group: bigsky-loop
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          save() {
+            [ -f bigsky.json ] || return 0
+            git add bigsky.json
+            git diff --cached --quiet || git commit -qm "Update Big Sky"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && return 0; git rebase --abort 2>/dev/null || true; sleep 10; done
+            echo "::warning::could not push this time"
+          }
+          for n in $(seq 0 9); do
+            node scripts/update-bigsky.mjs || true
+            save
+            h=$(TZ=America/Denver date +%-H)
+            if [ "$h" -lt 5 ] || [ "$h" -ge 19 ]; then echo "Done for the night"; break; fi
+            if [ "$n" -lt 9 ]; then sleep 1800; fi
+          done
