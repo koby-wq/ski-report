@@ -354,7 +354,9 @@ const peak=()=>Math.max(1,...D);
 let said="";
 function say(){
  if(!loaded||egg||sweep||game)return;const left=h.reduce((a,b)=>a+b,0)/Math.max(1,want.reduce((a,b)=>a+b,0));
- if(left>.6)armed=true;if(armed&&!fill&&swept&&left<.09){hatch();return}
+ if(left>.6)armed=true;
+ /* clean means this week's snow is gone. The thin strip of old snow along the bottom doesn't count, and leftover crumbs are fine */
+ const up=a=>a.reduce((n,v)=>n+Math.max(0,v-OLD-2),0),wk=up(want);if(armed&&!fill&&swept&&(wk>W*2?up(h)<wk*.13:left<.35)){hatch();return}
  const m=swept&&idle<=200?"":"Swipe the snow. There's something under there.";
  if(m!==said)$("stkm").textContent=said=m;
 }
