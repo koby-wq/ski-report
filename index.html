@@ -1857,13 +1857,15 @@ const paint=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,144,168);g.setTrans
 function loop(n){raf=0;if(!open||document.hidden)return;if(n-last>45){last=n;t++;paint()}raf=requestAnimationFrame(loop)}
 let seen={};try{const s=JSON.parse(localStorage.getItem("cast"));if(s&&s.d===day())seen=s.k}catch(e){}
 const mark=k=>{if(test)return;if(window.sticker)sticker("l"+k.split("-")[0]);seen[k]=1;try{localStorage.setItem("cast",JSON.stringify({d:day(),k:seen}))}catch(e){}};
+/* anyone already seen today counts as met */
+if(window.sticker)Object.keys(seen).forEach(k=>sticker("l"+k.split("-")[0]));
 const box=$("cst");
 /* the button at the bottom never goes away. It opens everyone you've met, and whoever is around today can be tapped to talk */
 const LO=window.LOCALS||{},met=k=>!!(window.metLocal&&metLocal(k)),label=()=>{$("csc").textContent=`Locals you've met ${Object.keys(LO).filter(met).length}/${Object.keys(LO).length}`};
 function meet(o){
  const P=$("csp");P.hidden=!o;$("csc").setAttribute("aria-expanded",o);label();if(!o)return;
  const here=k=>list.findIndex(x=>x.id===k||k==="doug"&&x.id==="doug2"),ks=Object.keys(LO).sort((a,b)=>(here(b)>=0)-(here(a)>=0)||met(b)-met(a));
- P.innerHTML=`<h3>Locals you've met<button type="button" aria-label="Close">X</button></h3><p>${list.length?"Yellow means they're around today. Tap one to hear what they've got to say.":"Nobody's around right now."}</p><div class="bkg">${ks.map(k=>{const h=here(k),m=met(k);return h>=0?`<button type="button" data-n="${h}"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>${m?"Here today":"New! Tap to meet"}</small></button>`:m?`<div class="got"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>Not around today</small></div>`:"<div><span>?</span>Right weather needed</div>"}).join("")}</div>`;
+ P.innerHTML=`<h3>Locals you've met<button type="button" aria-label="Close">X</button></h3><p>${list.length?"Yellow means they're around today. Tap one to hear what they've got to say.":ready?"Nobody's around right now.":"Checking who's around today..."}</p><div class="bkg">${ks.map(k=>{const h=here(k),m=met(k);return h>=0?`<button type="button" data-n="${h}"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>${m?"Here today":"New! Tap to meet"}</small></button>`:m?`<div class="got"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>Not around today</small></div>`:"<div><span>?</span>Right weather needed</div>"}).join("")}</div>`;
  P.querySelectorAll("canvas").forEach(c=>{const q=c.getContext("2d");q.imageSmoothingEnabled=false;localArt(q,c.dataset.k,96,72)});
  P.querySelector("h3 button").onclick=()=>{meet(false);$("csc").focus()};P.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>show(+b.dataset.n));P.scrollTop=0;
 }
@@ -1876,7 +1878,7 @@ function show(n){
  if(!still&&!raf)raf=requestAnimationFrame(loop);
 }
 function shut(){open=false;cur=null;box.classList.add("off");label()}
-$("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("csc").onclick=()=>{const o=$("csp").hidden;if(o&&open)shut();meet(o)};
+$("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("csc").onclick=()=>{if(ready)shown=true;const o=$("csp").hidden;if(o&&open)shut();meet(o)};
 document.addEventListener("visibilitychange",()=>{if(open&&!still&&!raf)raf=requestAnimationFrame(loop)});
 /* ---------- start once every source has answered, or after 10 seconds with whatever is in ---------- */
 const DEMO={bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
@@ -1890,7 +1892,9 @@ window.castGo=()=>{
  list=build(test||CD);if(!$("csp").hidden)meet(true);
  if(open){const j=list.findIndex(x=>x.id===cur.id);if(j<0)shut();else{i=j;cur=list[j];$("cstx").textContent=cur.t;$("csnx").textContent=j+1<list.length?`Next (${j+1} of ${list.length})`:"Got it"}return}
  const n=list.findIndex(x=>test||!seen[x.k]);
- if(n>=0&&(!shown||!test)){shown=true;show(n)}else shut();
+ if(n>=0&&(!shown||!test)){shown=true;show(n)}
+ /* met everyone who's around today? open the Locals panel instead, once per visit */
+ else{shut();if(!shown&&list.length){shown=true;meet(true)}}
 };
 setTimeout(()=>{if(!ready){ready=true;castGo()}},1e4);castGo();
 }
