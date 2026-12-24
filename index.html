@@ -99,6 +99,12 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .clk{background:#000;color:#39ff14;border:2px inset #fff;margin:8px 8px 0;padding:6px 10px;font:bold 16px "Courier New",monospace;text-align:center}
 .ver{background:#000;color:#fff;border:2px inset #fff;margin:8px 8px 0;padding:7px 10px;font-size:13.5px}.ver b{color:#39ff14;font-family:"Courier New",monospace}
 .ngp h3{margin:0;padding:8px 14px;background:#000080;color:#fff;font:bold 14px Tahoma,Verdana,sans-serif}.ngp h3 small{display:block;font-weight:400;font-size:12.5px}.ngp iframe{margin-bottom:10px}
+.st .g1 th{height:24px;padding:0;font-size:12.5px;text-align:left}.st .g1 th span{position:sticky;left:128px;padding:0 8px}.st .g2 th{top:24px}
+.st thead .te{background:#ffd9c2;color:#000}.st thead .wi{background:#cfeccf;color:#000}.st thead .sn{background:#c5dcff;color:#000}.st thead .hu{background:#e3d3f5;color:#000}.st thead .g1 .te{background:#b8501c;color:#fff}.st thead .g1 .wi{background:#1f7a3a;color:#fff}.st thead .g1 .sn{background:#1f4fa8;color:#fff}.st thead .g1 .hu{background:#6a3d9a;color:#fff}
+.st tbody td.te{background:#fff3ec}.st tbody td.wi{background:#eef8ee}.st tbody td.sn{background:#eaf2ff}.st tbody td.hu{background:#f5effc}.st .ed{border-left:2px solid #555}
+.st tbody td.t0,.stkey .t0{background:#12308c;color:#fff}.st tbody td.t1,.stkey .t1{background:#5b8fdc;color:#000}.st tbody td.t2,.stkey .t2{background:#bfe0ff;color:#000}.st tbody td.t3,.stkey .t3{background:#ffa53d;color:#000}.st tbody td.t4,.stkey .t4{background:#d92020;color:#fff}
+.st tbody td.w0,.stkey .w0{background:#9fdc9f;color:#000}.st tbody td.w1,.stkey .w1{background:#ffef7a;color:#000}.st tbody td.w2,.stkey .w2{background:#ffa53d;color:#000}.st tbody td.w3,.stkey .w3{background:#d92020;color:#fff}
+#wxsum{font:13.5px/1.55 Tahoma,Verdana,sans-serif;padding:7px 10px}#wxsum p{margin:0}#wxranges:empty{display:none}.stkey{flex-wrap:wrap;font-size:12px;gap:6px 14px}.stkey .ky{color:#000;display:flex;flex-wrap:wrap;gap:3px;align-items:center}.stkey i{font-style:normal;padding:1px 6px;border:1px solid #777}
 .stmsg{margin:0;padding:10px 12px;font-size:13.5px}
 .st{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:13px/1.25 Tahoma,Verdana,sans-serif}
 .st th,.st td{padding:6px 9px;border-right:1px solid #c0c0c0;border-bottom:1px solid #c0c0c0;text-align:right;white-space:nowrap;background:#fff}
@@ -764,7 +770,7 @@ function drawEgg(){
 let bag={k:{},hi:0};try{const s=JSON.parse(localStorage.getItem("stickers"));if(s&&s.k)bag=s}catch(e){}
 const keep=()=>{try{localStorage.setItem("stickers",JSON.stringify(bag))}catch(e){}};
 const EN=["Sled dude","Bigfoot","Grumpy bear","Denim cowboy","Corduroy moose","Stuck sled","Skijoring","Jackalope","Yard sale","Fluffy cow","Snowcat","Lost wagon","Ice fisherman","Snow snake"];
-const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Laika",scott:"Smoondog"};
+const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Laika",scott:"Smoondog",corn:"Cornelius Dogg",dusty:"Dusty Bowles"};
 const ALL=EN.length+Object.keys(LN).length+6;
 const count=()=>Object.keys(bag.k).length;
 const bookBtn=()=>{$("stkb").textContent=`Sticker book ${count()}/${ALL}`};
@@ -1207,8 +1213,8 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
 <div class="wxp" id="stations" hidden>
 <div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
 <details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">Weather info page ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
-<details class="card more" id="fulltable"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Station readings table"><p class="stmsg">Loading station table…</p></div>
-<div class="cap"><span>Swipe sideways, station names stay put</span></div>
+<details class="card more" id="fulltable" open><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Station readings table"><p class="stmsg">Loading station table…</p></div>
+<div class="cap stkey"><span>Swipe sideways. Station names stay put.</span><span class="ky"><b>Temp °F</b> <i class="t0">5 or less</i><i class="t1">6 to 15</i><i class="t2">16 to 30</i><i class="t3">over 30</i><i class="t4">over 40</i></span><span class="ky"><b>Wind mph</b> <i class="w0">under 15</i><i class="w1">15 to 24</i><i class="w2">25 to 39</i><i class="w3">40 and up</i></span></div>
 </details>
 </div>
 </section>
@@ -2101,36 +2107,30 @@ const paint=(t,stale)=>{
  /* while the sheet refreshes, the winds line shows this copy with its own time on it. Nothing else treats it as current. */
  CD.stnOld=stale?{st,at:(d=>isNaN(d)?asof:d.toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}))(new Date(asof))}:null;
  cast("stn",stale?null:st);
- const COLS=[[2,"Now\n°F"],[3,"High\n24hr"],[4,"Low\n24hr"],[6,"Wind\nmph"],[7,"Wind\ndir"],[14,"Max\ngust"],[8,"Avg\nwind"],[9,"Avg dir\ndeg"],[10,"Wind run\nmiles"],[15,"New snow\n24hr in"],[16,"New SWE\nin"],[17,"Snow\ndensity"],[18,"Depth\nin"],[19,"RH\n%"],[5,"Hrs below\n32°F"]];
+ /* column, heading, section, coloring */
+ const COLS=[[2,"Now\n°F","te","t"],[3,"High\n24hr","te","t"],[4,"Low\n24hr","te","t"],[5,"Hrs below\n32°F","te"],[6,"Wind\nmph","wi","w"],[7,"Wind\ndir","wi"],[14,"Max\ngust","wi","w"],[8,"Avg\nwind","wi","w"],[9,"Avg dir\ndeg","wi"],[10,"Wind run\nmiles","wi"],[15,"New snow\n24hr in","sn"],[16,"New SWE\nin","sn"],[17,"Snow\ndensity","sn"],[18,"Depth\nin","sn"],[19,"RH\n%","hu"]];
+ const GRP=[["te","Temperature"],["wi","Wind"],["sn","Snow"],["hu","Air"]],
+  tint=(k,v)=>{const n=num(v);if(!k||n==null)return"";if(k==="t")return n<-60||n>120?"":n>40?" t4":n>30?" t3":n>15?" t2":n>5?" t1":" t0";return n<0||n>150?"":n>=40?" w3":n>=25?" w2":n>=15?" w1":" w0"},
+  edge=i=>i&&COLS[i][2]!==COLS[i-1][2]?" ed":"";
  const cell=v=>{v=String(v??"").replace(/"/g,"").trim();return !v||/^(#|NO |NAN)|^-(6999|9999)/i.test(v)?"–":esc(v)};
  const body=rows.slice(2).filter(r=>(r[0]||"").trim()).map(r=>{
   if(r.slice(1).every(x=>!String(x).trim()))return `<tr class="gp"><th class="nm" scope="rowgroup">${esc(r[0].trim())}</th><td colspan="${COLS.length}"></td></tr>`;
   const off=num(r[3])===0&&num(r[4])===0;
-  return `<tr><th class="nm" scope="row">${esc(r[0].trim())}<small>${num(r[1])?Math.round(num(r[1])).toLocaleString()+"'":""}</small></th>${COLS.map(c=>`<td>${off?"–":cell(r[c[0]])}</td>`).join("")}</tr>`}).join("");
- document.getElementById("sttable").innerHTML=(stale?MSG(`${stale} Last good reading: ${esc(asof)}.`):"")+`<table class="st"><thead><tr><th class="nm" scope="col">Station</th>${COLS.map(c=>`<th scope="col">${c[1]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+  return `<tr><th class="nm" scope="row">${esc(r[0].trim())}<small>${num(r[1])?Math.round(num(r[1])).toLocaleString()+"'":""}</small></th>${COLS.map((c,i)=>{const v=off?"–":cell(r[c[0]]);return`<td class="${c[2]}${edge(i)}${v==="–"?"":tint(c[3],v)}">${v}</td>`}).join("")}</tr>`}).join("");
+ document.getElementById("sttable").innerHTML=(stale?MSG(`${stale} Last good reading: ${esc(asof)}.`):"")+`<table class="st"><thead><tr class="g1"><th class="nm" rowspan="2" scope="col">Station</th>${GRP.map(q=>`<th class="${q[0]}" scope="colgroup" colspan="${COLS.filter(c=>c[2]===q[0]).length}"><span>${q[1]}</span></th>`).join("")}</tr><tr class="g2">${COLS.map((c,i)=>`<th class="${c[2]}${edge(i)}" scope="col">${c[1]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
  const top=(k,n,f=(a,b)=>b[k]-a[k])=>st.filter(s=>s[k]!=null).sort(f).slice(0,n);
  const snowy=top("snow",3).filter(s=>s.snow>0),gusty=top("gust",3),cold=top("cur",1,(a,b)=>a.cur-b.cur)[0],deep=top("depth",2);
- const L=s=>`${esc(s.name)} (${esc(s.range)}, ${s.elev?Math.round(s.elev).toLocaleString()+"'":""})`;
- const lines=stale?[`<p><b>${stale}</b> Showing the last good reading, from ${esc(asof)}.</p>`]:[];
- lines.push(snowy.length?`<p><b>New snow, 24 hr:</b> ${snowy.map(s=>`${L(s)} <span class="hi">${s.snow}"</span>`).join(", ")}.</p>`:st.some(s=>s.snow!=null)?`<p><b>New snow, 24 hr:</b> none reported at stations with snow sensors.</p>`:`<p><b>New snow, 24 hr:</b> no snow sensors are reporting right now.</p>`);
- if(gusty.length)lines.push(`<p><b>Strongest gusts:</b> ${gusty.map(s=>`${L(s)} <span class="hi">${Math.round(s.gust)} mph</span>`).join(", ")}.</p>`);
- if(cold)lines.push(`<p><b>Coldest right now:</b> ${L(cold)} at ${Math.round(cold.cur)}°F.</p>`);
- if(deep.length)lines.push(`<p><b>Deepest snowpack:</b> ${deep.map(s=>`${L(s)} ${Math.round(s.depth)}"`).join(", ")}.</p>`);
+  const lines=stale?[`<p><b>${stale}</b> Showing the last good reading, from ${esc(asof)}.</p>`]:[];
+ const N=s=>`${esc(s.name)} (${esc(s.range)})`,F=[];
+ F.push(snowy.length?`<b>Most new snow:</b> <span class="hi">${snowy[0].snow}"</span> ${N(snowy[0])}`:st.some(s=>s.snow!=null)?"<b>New snow:</b> none in 24 hours":"<b>New snow:</b> no sensors reporting");
+ if(gusty.length)F.push(`<b>Top gust:</b> <span class="hi">${Math.round(gusty[0].gust)} mph</span> ${N(gusty[0])}`);
+ if(cold)F.push(`<b>Coldest now:</b> ${Math.round(cold.cur)}° ${N(cold)}`);
+ if(deep.length)F.push(`<b>Deepest:</b> ${Math.round(deep[0].depth)}" ${N(deep[0])}`);
+ lines.push(`<p>${F.join("<br>")}</p>`);
  document.getElementById("wxsum").innerHTML=lines.join("");
  if(gusty.length&&!stale)TK.gust="TOP GUSTS, LAST 24 HR: "+gusty.map(x=>x.name.toUpperCase()+" "+Math.round(x.gust)+" MPH").join(" / ");else delete TK.gust;
  if(!snowy.length&&!stale&&st.some(s=>s.snow!=null))TK.snow24="NO NEW SNOW IN 24 HR";tick();
  if(snowy.length){TK.snow24="24HR NEW SNOW: "+snowy.map(x=>x.name.toUpperCase()+" "+x.snow+'"').join(" / ");tick();}
- const ranges=[...new Set(st.map(s=>s.range))];
- document.getElementById("wxranges").innerHTML=ranges.map(R=>{
-  const g=st.filter(s=>s.range===R),t=g.filter(s=>s.cur!=null),gu=g.filter(s=>s.gust!=null).sort((a,b)=>b.gust-a.gust)[0],
-   sn=g.filter(s=>s.snow!=null).sort((a,b)=>b.snow-a.snow)[0],dp=g.filter(s=>s.depth!=null).sort((a,b)=>b.depth-a.depth)[0];
-  const bits=[];
-  if(t.length){const lo=Math.min(...t.map(s=>s.cur)),hi=Math.max(...t.map(s=>s.cur));bits.push(`Temps now ${Math.round(lo)}° to ${Math.round(hi)}°F.`)}
-  if(gu)bits.push(`Top gust ${Math.round(gu.gust)} mph at ${esc(gu.name)}.`);
-  if(sn)bits.push(sn.snow>0?`${sn.snow}" new at ${esc(sn.name)}.`:"No new snow measured.");
-  if(dp)bits.push(`${Math.round(dp.depth)}" on the ground at ${esc(dp.name)}.`);
-  return bits.length?`<div class="rg"><b class="t">${esc(R)}</b><p>${bits.join(" ")}</p></div>`:"";
- }).join("");
  document.getElementById("wxasof").textContent=`Straight from the sensors as of ${asof}. Some may be offline or glitchy.`;
 };
 load();
@@ -2205,6 +2205,8 @@ function build(d){
  const bad=[];if(bb&&bb.gust>=50)bad.push(`gusts to ${Math.round(bb.gust)} mph`);if(fl!=null&&fl<=-10)bad.push(`it feels like ${fl}°`);if(bb&&bb.hi>=40)bad.push(`a high of ${Math.round(bb.hi)}°`);if(br&&br[2]<1)bad.push("no new snow all week");
  const cs="Made-up character. Snow is measured at Brackett Creek. Weather is a forecast.";
  if(br&&br[0]>=5)add("cole","ok",pick([`Duuude. *hugs you for way too long* The mountain provides. ${inch(br[0])} of fresh at Bridger in the last 24 hours.`,`Whoa, man. ${inch(br[0])} at Bridger in 24 hours. I haven't worn shoes since Tuesday, but I felt it in my feet.`,`${inch(br[0])} at Bridger in 24 hours, brother. The cold smoke doesn't belong to us. We just, like, inhale it.`])+(bad.length?` Heads up though, ${and(bad)}. Layer your vibes.`:" Be kind in the lift line, let the snow ski YOU, and I'll trade you a grilled cheese for some wax."),cs,BB);
+ /* crusty local: slow days at Bridger. He and Cole trade off, so those days don't get more crowded */
+ else if(br&&br[0]<1&&br[1]<3&&br[2]<6&&(test||Math.floor(Date.parse(day()+"T12:00Z")/864e5)%2===0))add("dusty","d",pick([`*sighs into a tall can* You call this winter? ${br[2]<.1?"Nothing":inch(br[2])} all week. In '84 it snowed so much we lost a Volkswagen in the parking lot. Found it in June. Still ran.`,`${br[2]<.1?"Zero inches":inch(br[2])} this week. Pfff. Back in the 80s we'd get that between breakfast and the first beer. Which was also breakfast.`,`Used to be you'd ski Bridger on a Tuesday and it was you, me and a dog named Kevin. Chest deep! On 210s! In JEANS! Now look at it: ${br[2]<.1?"no new snow":inch(br[2])} all week.`,`In '82 the snow was up to the chairlift. You didn't get off at the top, you just sat there and the mountain came to you. This week? ${br[2]<.1?"Squat":inch(br[2])}. You people ruined it.`,`See that ridge? I hiked it before it had a "bootpack." We called it "walking." It snowed every day from Halloween to Easter, and rent was ninety bucks. Now it's ${br[2]<.1?"nothing":inch(br[2])} in a week.`]),"Made-up character with a made-up memory. Only this week's number is real, measured at Brackett Creek.",BB);
  else if(bad.length)add("cole","bad",pick(["Bridger's kind of in retrograde today, friend:","So I asked the Ridge how it was feeling, man, and it got real quiet and said:","The mountain is working through some stuff today, and I'm holding space for that:"])+` ${and(bad)}. I'm gonna stay in the van, make some chai and wax my skis with intention.`,cs,BB);
  /* Big Sky boss: only when it really dumps */
  if(bh&&(bh[0]>=5||bh[1]>=8))add("boss","ok",pick([`*on two phones* ${bh[0]>=5?inch(bh[0])+" in 24 hours":inch(bh[1])+" in two days"} at Big Sky! Do you know what I see when I look at that? Money. Beautiful, fluffy, premium-tier money.`,`We don't say "snow" anymore. We say "vertical guest experience." And we just got ${bh[0]>=5?inch(bh[0])+" of it in 24 hours":inch(bh[1])+" of it in two days"} at Big Sky.`,`${bh[0]>=5?inch(bh[0])+" in 24 hours":inch(bh[1])+" in two days"} at Big Sky, and I'd like to sell every inch of it to you personally. Per inch.`])+` Come ski it! There's room for you AND your credit card. Buy a ticket. Buy a burger. Buy a chair next to the burger. *winks at a condo*`+(bl>=3?` Stay in bounds, though. Backcountry danger is ${W[bl]}, and I can't sell lunch to someone in a snowbank.`:""),"Made-up character, not the resort's real GM. Snow is measured on Lone Mountain.",["https://www.bigskyresort.com/","Give him money ↗"]);
@@ -2220,13 +2222,20 @@ function build(d){
  const bl2=X.filter(q=>/Bridger|Big Sky/.test(q.name)&&q.cloud!=null&&q.cloud<25&&q.gust<25&&q.feel>=5)[0];
  if(bl2)add("bird","b",`${pick(["Good MORNING! I've been up since four!","Broooo. Shades ON. Playlist ON."])} It's a BLUEBIRD DAY! Clear skies and light wind at ${bl2.name}. One lap, then a patio, then a different patio. Put sunscreen under your nose. You'll forget. Everybody forgets.`,"Made-up bird. Weather is a forecast.",["#cams","Check the cams \u2193"]);
  if(sn.length>=3&&sn.every(([,n])=>n[2]<2))add("noah","n",pick(["Nobody's had two inches all week, so I'm doing the snow dance. It's been four hours. I've pulled both hamstrings and the neighbors have called twice. Join me.","No real snow anywhere this week. I burned my old skis, washed my car, and slept in inside-out pajamas with a spoon under my pillow. I'm 43. Your turn.","Under two inches everywhere this week. Somebody bought new powder skis, didn't they? WHO WAS IT? You've doomed us all."]),"Made-up character. Snow is measured at the stakes.",["#snowfall","See the forecast \u2193"]);
+ /* corn dog: March to mid June, when the snow froze last night, thaws today, and has been doing that for a while. No fresh snow, not much cloud, not windy */
+ const cz={"Bridger Bowl":["Bridger","Bridgers"],Hyalite:["Hyalite","Hyalite"],"Big Sky":["Big Sky","Big Sky"],"Emigrant Peak":["Emigrant Peak",""],"Cooke City":["Cooke City","Cooke City"]},md=day().slice(5);
+ const corn=(test||md>="03-01"&&md<="06-15")?X.filter(q=>{
+  if(!cz[q.name]||!q.D)return false;const T=q.D.temperature_2m_max,N=q.D.temperature_2m_min,F=q.D.snowfall_sum,i=q.t,ft=j=>T[j]>=36&&N[j]<=31;
+  return N[i]<=30&&T[i]>=38&&T[i]<=62&&(q.cloud==null||q.cloud<55)&&q.gust<35&&ft(i-1)&&ft(i-2)&&(F[i]||0)+(F[i-1]||0)+(F[i-2]||0)<1}):[];
+ if(corn.length){const pl=corn.map(q=>cz[q.name][0]),lo=Math.round(Math.min(...corn.map(q=>q.D.temperature_2m_min[q.t]))),hi=Math.round(Math.max(...corn.map(q=>q.hi))),cr=Math.max(0,...corn.map(q=>cz[q.name][1]?lv(cz[q.name][1]):0));
+  add("corn","c"+corn.length,pick([`HOT DOG, IT'S CORN SEASON! I'm battered, I'm on a stick, and I have never been happier!`,`*drips a little mustard* You smell that? That's CORN, baby. Well, some of it's me.`,`I've waited ALL WINTER to be relevant! CORN! CORN! CORN!`,`Aw, shucks. No, really. SHUCKS. It's looking corny out there!`])+` ${and(pl)} might have it today: ${corn.length>1?`lows down to ${lo}° and highs up to ${hi}°`:`a low of ${lo}° and a high of ${hi}°`}, and it's been freezing and thawing for days. Sunny east slopes soften first, then south, then west. Too early and it's a cheese grater. Boots sinking in? You're late, so get off the steeps before the wet slides start.${cr?` Avalanche danger is up to ${W[cr]} there today.`:""}`,"Made-up corn dog. A guess from forecast temps, not a snow report. Check GNFAC before you go.",GN)}
  /* Smoondog: 3 inches in the Bridgers and FLMR always got two feet */
  if(S.bri&&S.bri[0]>=3)add("scott","s",pick([`Bridger got ${inch(S.bri[0])}? That's cute. FLMR got TWO FEET. I'd show you the video, but my phone died. It always dies up there.`,`Oh, you skied the ${inch(S.bri[0])} at Bridger? *laughs way too long* Shoulda been at FLMR. Two feet. Nobody there. Don't tell anyone. I've told eleven people.`,`${inch(S.bri[0])} in the Bridgers means FLMR got two feet. It's just math. I don't make the rules, I just get the goods.`,`I can't say where I was today. *leans in* It was FLMR. Bridger got ${inch(S.bri[0])}. We got two feet. You didn't hear it from me. It was me.`]),"Made-up character. Only the Bridger number is real. FLMR did not report two feet.",["#stake","See the stakes \u2191"]);
  /* the dog is a rare find, about 1 visit in 20. She goes first and knows nothing */
  if(DOG)L.unshift({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#cams","Go look at something useful \u2193"]});
  return L;
 }
-const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Smoondog, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
+const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Smoondog, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl",corn:"Cornelius Dogg, corn dog",dusty:"Dusty Bowles, crusty local"};
 /* ---------- drawing: 48 x 56 fat pixels ---------- */
 const R=(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(a[i],a[i+1],a[i+2],a[i+3])};
 const SK="#f0b98c",K="#111";
@@ -2301,6 +2310,22 @@ const ART={
 };
 ART.doug2=ART.doug;
 /* Smoondog: trucker hat, clean shaven, showing you exactly how deep it was */
+/* corn dog: on a stick, mustard zigzag, sunglasses, tiny skis */
+ART.corn=(t,k)=>{const b=Math.round(Math.abs(Math.sin(t*.14))*3);g.translate(0,-b);
+  R("#d8b070",22,42,4,12);R("#b08848",25,42,1,12);
+  R("#8a4a14",13,6,22,34,15,3,18,40,18,1,12,44);R("#c87a28",15,6,18,33,17,3,14,39);R("#e09a44",17,6,3,30);R("#a85e1c",30,8,2,28,22,38,6,2);
+  R("#ffd800",17,27,4,3,20,29,4,3,23,31,4,3,26,29,4,3,28,27,3,3,17,35,4,2,21,36,6,2,26,35,4,2);
+  R("#111",14,12,20,2,15,12,8,6,25,12,8,6);R("#ff7a00",16,13,3,2,26,13,3,2);R("#7a2020",19,21,10,k&&t%10<5?5:2);R("#fff",20,21,8,1);if(k&&t%10<5)R("#ff7a8a",22,24,4,2);
+  R("#c87a28",6,24,8,3,34,k?16:24,8,3,40,k?10:24,3,k?8:3);R("#fff",3,22,5,6,40,k?6:22,5,6);
+  g.translate(0,b);R("#2f6fd0",10,54,28,2,38,52,3,2)};
+/* crusty local: one-piece from 1984, gray mustache, neon headband, tall can, very long skinny skis */
+ART.dusty=(t,k)=>{const n=k?Math.round(Math.sin(t*.12)):0,f=k&&t%60<30?1:0;
+  R("#e0c020",36,1,2,53,40,3,2,51);R("#d02020",36,12,2,5,40,14,2,5,36,30,2,4,40,32,2,4);R("#888",35,34,8,3);
+  R("#1a5a8a",13,45,8,9,23,45,8,9);R("#333",11,53,10,3,23,53,10,3);R("#1a5a8a",11,26,22,20);R("#f0a020",11,30,22,3);R("#d04030",11,33,22,3);R("#7a2050",11,36,22,2);R("#ddd",21,26,1,19);R("#b8b8b8",24,40,6,4);R("#fff",25,41,4,1);
+  g.save();g.translate(n,0);R("#c98a64",14,9,16,18);R("#b06a4a",15,17,3,3,26,17,3,3,20,18,4,4);R("#9a9a9a",11,8,4,15,29,8,4,15,13,4,18,5);R("#c0c0c0",13,4,18,2);R("#ff40a0",13,9,18,3);R("#40e0d0",13,10,18,1);
+  R("#111",17,15,3,2,24,15,3,2);R("#888",16,13,5,1,23,13,5,1);R("#a8a8a8",15,21,14,3,14,23,4,4,26,23,4,4);R("#6a2020",20,24,4,k&&t%10<5?3:1);g.restore();
+  R("#1a5a8a",6,27,6,10);R("#c98a64",6,36,5,4);R("#d0b020",4,33,5,8);R("#fff",4,35,5,2);
+  R("#1a5a8a",32,27,5,9);R("#c98a64",34,f?22:32,4,4)};
 ART.scott=(t,k)=>{const j=t%60<30?0:1;
  R("#e8f0fa",0,40,48,16);R("#c4d4ea",0,40,48,2);
  R("#3a4a2a",13,40,8,8,25,40,8,8);R("#c8a020",11,25,24,17);R("#8a6a10",22,25,2,17,11,40,24,2);R("#e8c850",14,29,5,5);
@@ -2350,6 +2375,8 @@ document.addEventListener("visibilitychange",()=>{if(open&&!still&&!raf)raf=requ
 const DEMO={dog:{avy:[],b:0,snow:{}},scott:{avy:[],b:0,snow:{bri:[3.2,4,6]}},bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
  good:{avy:[["Bridgers",2],["Hyalite",2],["Big Sky",2],["Cooke City",2]],b:3,snow:{bri:[8,11,15],hya:[7,10,14],big:[9,12,17],cke:[9,12,18]}},
  fun:{avy:[],b:0,snow:{bri:[0,0,1],hya:[0,1,1],big:[0,0,1],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:28,feel:15,cloud:5},{name:"Cooke City",snow:0,gust:58,hi:5,feel:-22,cloud:60}],groom:[{n:"Sourdough",at:"2026-12-23T15:34",trail:"Below Bridge",h:3}]},
+ corn:{avy:[["Bridgers",2],["Big Sky",2],["Cooke City",2]],b:2,snow:{},wx:["Bridger Bowl","Big Sky","Cooke City"].map((name,i)=>({name,snow:0,gust:12,hi:48+i,feel:40,cloud:10,t:3,D:{temperature_2m_max:[45,46,47,48+i],temperature_2m_min:[24,25,23,22+i],snowfall_sum:[0,0,0,0]}}))},
+ dusty:{avy:[],b:0,snow:{bri:[0,0.2,1.4]},wx:[]},
  low:{avy:[["Bridgers",1],["Hyalite",1],["Big Sky",1],["Cooke City",1]],b:1,snow:{bri:[0,0,0],hya:[0,0,0],big:[0,0,0],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:43,feel:30}]}};
 const test=DEMO[new URLSearchParams(location.search).get("cast")];
 if(test){test.chg=test.avy.map(([n,a])=>({n,a,b:test.b}));test.prob=test.avy.map(([n])=>({n,id:test.b>2?4:3,p:test.b>2?"Persistent Slab":"Wind Slab"}));test.avy=test.avy.map(([n,l])=>({n,l,cur:true}))}
