@@ -50,7 +50,7 @@ header p{color:#fff;font-family:"Courier New",monospace;opacity:1}
 @keyframes mq{to{transform:translateX(-100%)}}
 nav{background:#c0c0c0;border-bottom:2px outset #fff;padding:6px 8px;gap:4px}
 nav a,.chips button{border-radius:0;background:#c0c0c0;color:#000;border:2px outset #fff;font:bold 13px Tahoma,Verdana,sans-serif;padding:5px 9px;box-shadow:1px 1px 0 #000}
-nav a.avnav{background:#ffff00;color:#d00000}#avygame{scroll-margin-top:56px}
+#avygame{scroll-margin-top:56px}
 nav a:active,.chips button[aria-pressed=true]{border-style:inset;background:#a8a8a8;color:#000;box-shadow:none}
 main{padding:0 8px 40px}
 h2{display:inline-block;margin:0;padding:3px 10px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 15px Tahoma,Verdana,sans-serif;border:2px outset #fff;border-bottom:0}
@@ -92,8 +92,17 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
 #spots small{display:block;font:bold 12px "Courier New",monospace;margin-top:3px}
 @media(max-width:480px){nav{padding:6px 4px;gap:3px;justify-content:space-between}nav a{padding:7px 4px;font-size:11.5px}}
-.stars{color:#e00000;font-size:18px;letter-spacing:1px;line-height:1;vertical-align:-1px}.stars i{color:#c8c8c8;font-style:normal}.chg .ugh{color:#d00000}.chg p{margin:0;padding:7px 0;border-top:1px dotted #999}.chg p:first-child{border:0;padding-top:0}.chg p:last-child{padding-bottom:0}.chg b:first-child{color:#000080}
+.jmp{position:fixed;left:50%;top:54px;transform:translateX(-50%);white-space:nowrap;z-index:5;background:#ffff00;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:9px 11px;cursor:pointer}.jmp[hidden]{display:none}.jmp:active{border-style:inset}.rate{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:5px}.rate button{font-size:25px;line-height:1;width:38px;height:40px;padding:0;border:0;background:none;color:#b4b4b4;cursor:pointer;text-shadow:1px 1px 0 #fff}.rate button.on{color:#e09000}.rate button:hover{color:#ffb000}.stars{color:#e00000;font-size:18px;letter-spacing:1px;line-height:1;vertical-align:-1px}.stars i{color:#c8c8c8;font-style:normal}.chg .ugh{color:#d00000}.chg p{margin:0;padding:7px 0;border-top:1px dotted #999}.chg p:first-child{border:0;padding-top:0}.chg p:last-child{padding-bottom:0}.chg b:first-child{color:#000080}
 .pow{background:#ff00ff;color:#ff0;border:4px ridge #ff0;margin:0;padding:10px 12px;text-align:center;font:bold 20px/1.25 Verdana,Tahoma,sans-serif;text-shadow:2px 2px 0 #000;cursor:pointer}.pow[hidden]{display:none}.pow small{display:block;font-size:13px;color:#fff}
+.nug{position:fixed;left:8px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:6;display:flex;width:min(300px,calc(100vw - 16px));background:#ffffe1;border:3px outset #fff;box-shadow:3px 3px 0 #000;animation:nugin .35s ease-out}.nug[hidden]{display:none}.nug button{background:none;border:0;color:#000;font:13px/1.35 Tahoma,Verdana,sans-serif;text-align:left;padding:9px 10px;cursor:pointer}.nug b{display:block;color:#d00000}#nugx{margin-left:auto;font-size:20px;min-width:44px;text-align:center}@keyframes nugin{from{transform:translateY(60px);opacity:0}}@media(max-width:600px){.nug{bottom:calc(78px + env(safe-area-inset-bottom))}}@media print{.nug{display:none}}
+.big{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,30,.86);overflow:auto}.big[hidden]{display:none}
+.big::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 8%,rgba(255,30,30,.75),transparent 46%),radial-gradient(circle at 88% 92%,rgba(255,30,30,.55),transparent 46%);animation:bgl 1.1s ease-in-out infinite alternate}.big::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 88% 8%,rgba(40,130,255,.8),transparent 46%),radial-gradient(circle at 12% 92%,rgba(40,130,255,.6),transparent 46%);animation:bgl 1.1s ease-in-out -1.1s infinite alternate}@keyframes bgl{from{opacity:.05}to{opacity:1}}
+.bigb{position:relative;z-index:1;margin:auto;width:min(420px,100%);background:#000080;color:#fff;border:6px ridge #ff0;box-shadow:0 0 34px #2f8cff,6px 6px 0 #000;padding:12px 14px 14px;text-align:center;font:bold 16px/1.35 Verdana,Tahoma,sans-serif;animation:bigin .5s cubic-bezier(.2,.9,.3,1.4)}@keyframes bigin{from{transform:scale(.3) rotate(-6deg)}}
+.lamps{display:flex;justify-content:space-between}.lamps i{width:15px;height:15px;border-radius:50%;background:#ffe600;border:1px solid #000;animation:lamp 1.1s steps(1) infinite}.lamps i:nth-child(even){animation-delay:-.55s}@keyframes lamp{0%{background:#ffe600;box-shadow:0 0 12px #ffe600}50%{background:#5a4a00;box-shadow:none}}
+.big h2::before{display:none}.bigt{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 2px}.big h2{margin:0;padding:0;background:none;border:0;color:#ff0;font:bold clamp(30px,9.5vw,44px)/1 Verdana,Tahoma,sans-serif;text-shadow:3px 3px 0 #f0f;display:block}.sir{flex:none;width:30px;height:28px;border-radius:15px 15px 3px 3px;border-bottom:7px solid #333;background:#ff2020;animation:sir 1.1s steps(1) infinite}.sir.two{animation-delay:-.55s}@keyframes sir{0%{background:#ff2a2a;box-shadow:0 0 22px 5px #ff2a2a}50%{background:#7a0c0c;box-shadow:none}}
+.big p{margin:8px 0;font-size:14px}.bigr{display:flex;align-items:baseline;justify-content:space-between;background:#000;border:2px inset #888;padding:3px 12px;margin:6px 0;font-size:21px}.bigr b{font-size:44px;line-height:1.1;color:#7fe3ff;text-shadow:0 0 12px #2f8cff}.big .biga{background:#fff;color:#000;padding:7px 9px;font-weight:400}.big button{display:block;width:100%;margin:12px 0;padding:14px 8px;background:#ff0;color:#d00000;border:4px outset #fff;font:bold 20px Verdana,Tahoma,sans-serif;cursor:pointer}
+.big.avy{background:rgba(20,0,0,.94)}.big.avy::before{background:radial-gradient(circle at 50% 0,rgba(255,20,20,.8),transparent 62%)}.big.avy::after{background:radial-gradient(circle at 50% 100%,rgba(255,20,20,.6),transparent 62%);animation-delay:0s}.big.avy .bigb{background:#fff;color:#000;border:8px solid #e00000;box-shadow:0 0 0 4px #000}
+.big.avy h2{background:#e00000;color:#fff;text-shadow:none;margin:-12px -14px 10px;padding:14px 8px;font-size:clamp(25px,7.6vw,35px);line-height:1.12}.big.avy .bigr{align-items:center;background:#ececec;border:1px solid #000;font-size:18px;text-align:left}.big.avy .bigr b{font-size:19px;text-shadow:none;color:#000;padding:4px 0}.big.avy .bigr small{display:block;font-size:12px}.big.avy .l4,.big.avy .l5{background:#e8202a;color:#fff}.big.avy .l5{background:#000}.big.avy .l4 b,.big.avy .l5 b{color:#fff;font-size:24px}.big.avy .l3{background:#f7941e}.big.avy .l2{background:#fff200}.big.avy .l1{background:#6dbe5a}.big.avy .biga{font-size:16px;padding:4px 0}.big.avy a{display:block;margin:10px 0;padding:14px 8px;background:#000080;color:#fff;border:4px outset #ccc;text-decoration:none;font-size:17px}.big.avy button{background:#c0c0c0;color:#000;font-size:16px;padding:11px;margin:8px 0}.big.avy p:last-child{font-weight:400;font-size:12px;margin-bottom:0}@media print{.big{display:none}}
 .pow.go{animation:pow 1s steps(1) 8}@keyframes pow{50%{background:#0000ff;color:#fff}}
 .mq.wild{background:#ff00ff;color:#ff0;font-size:20px;padding:7px 0}
 .clk{background:#000;color:#39ff14;border:2px inset #fff;margin:8px 8px 0;padding:6px 10px;font:bold 16px "Courier New",monospace;text-align:center}
@@ -104,7 +113,8 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .st tbody td.te{background:#fff3ec}.st tbody td.wi{background:#eef8ee}.st tbody td.sn{background:#eaf2ff}.st tbody td.hu{background:#f5effc}.st .ed{border-left:2px solid #555}
 .st tbody td.t0,.stkey .t0{background:#12308c;color:#fff}.st tbody td.t1,.stkey .t1{background:#5b8fdc;color:#000}.st tbody td.t2,.stkey .t2{background:#bfe0ff;color:#000}.st tbody td.t3,.stkey .t3{background:#ffa53d;color:#000}.st tbody td.t4,.stkey .t4{background:#d92020;color:#fff}
 .st tbody td.w0,.stkey .w0{background:#9fdc9f;color:#000}.st tbody td.w1,.stkey .w1{background:#ffef7a;color:#000}.st tbody td.w2,.stkey .w2{background:#ffa53d;color:#000}.st tbody td.w3,.stkey .w3{background:#d92020;color:#fff}
-#wxsum{font:13.5px/1.55 Tahoma,Verdana,sans-serif;padding:7px 10px}#wxsum p{margin:0}#wxranges:empty{display:none}.stkey{flex-wrap:wrap;font-size:12px;gap:6px 14px}.stkey .ky{color:#000;display:flex;flex-wrap:wrap;gap:3px;align-items:center}.stkey i{font-style:normal;padding:1px 6px;border:1px solid #777}
+.st tbody td.s0,.stkey .s0{background:#dcebff;color:#000}.st tbody td.s1,.stkey .s1{background:#9cc8ff;color:#000}.st tbody td.s2,.stkey .s2{background:#3d8bf0;color:#000}.st tbody td.s3,.stkey .s3{background:#1741b0;color:#fff}.st tbody td.s4,.stkey .s4{background:#5a0fa0;color:#fff}.st tbody td.s1,.st tbody td.s2{font-weight:700}.st tbody td.s3,.st tbody td.s4{font-weight:700;font-size:1.25em}
+#wxsum{font:13.5px/1.55 Tahoma,Verdana,sans-serif;padding:7px 10px}#wxsum p{margin:0}#wxranges:empty{display:none}.stkey{display:flex;padding:6px 0;flex-wrap:wrap;font-size:12px;gap:6px 14px}.stkey .ky{color:#000;display:flex;flex-wrap:wrap;gap:3px;align-items:center}.stkey i{font-style:normal;padding:1px 6px;border:1px solid #777}
 .stmsg{margin:0;padding:10px 12px;font-size:13.5px}
 .st{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:13px/1.25 Tahoma,Verdana,sans-serif}
 .st th,.st td{padding:6px 9px;border-right:1px solid #c0c0c0;border-bottom:1px solid #c0c0c0;text-align:right;white-space:nowrap;background:#fff}
@@ -114,7 +124,6 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .st .nm small{display:block;font-weight:400;color:#444;font-size:11.5px}
 .st .gp td,.st .gp th{background:#000080;color:#fff;border-right-color:#000080}
 .wxt{padding:8px}#fulltable{scroll-margin-top:60px}.wxt button{flex:1 1 auto}.wxt button small{display:block;font-weight:400;font-size:11.5px;line-height:1.25;margin-top:2px}
-.jmp{position:fixed;left:50%;top:54px;transform:translateX(-50%);white-space:nowrap;z-index:5;background:#ffff00;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:9px 11px;cursor:pointer}.jmp[hidden]{display:none}.jmp:active{border-style:inset}
 .gp0,.gp1,.gp2,.gpx{display:inline-block;min-width:88px;text-align:center;font:bold 11.5px Tahoma,Verdana,sans-serif;padding:1px 5px;border:1px solid #000;margin:2px 6px 2px 0;color:#000}.gp0{background:#00ff00}.gp1{background:#ffff00}.gp2{background:#ff9900}.gpx{background:#d0d0d0;color:#444}
 .hubtn a .gp0,.hubtn a .gp1,.hubtn a .gp2,.hubtn a .gpx{min-width:0;margin:0 0 0 6px}
 </style>
@@ -135,7 +144,7 @@ const cost=own=>Object.keys(COST).reduce((n,k)=>n+(own[k]?COST[k]:0),0);
 window.SAVE={
  dev:()=>{let d=null;try{d=localStorage.getItem("dev")}catch(e){}if(!d||!/^\w{4,12}$/.test(d)){d=Math.random().toString(36).slice(2,10).padEnd(6,"0");put("dev",d)}return d},
  left:g=>Math.max(0,Object.values(g.e).reduce((a,b)=>a+b,0)-cost(g.own)),
- link:()=>{const g=J("avgear",{}),s=J("stickers",{});return location.origin+location.pathname+"#me="+btoa(JSON.stringify({g:{e:g.e,own:g.own,off:g.off,day:g.day,str:g.str,paid:g.paid},k:Object.keys(O(s.k)),hi:s.hi,b:+(localStorage.getItem("avbest15")||0)})).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+ link:()=>{const g=J("avgear",{}),s=J("stickers",{});return location.origin+location.pathname+"#me="+btoa(JSON.stringify({g:{e:g.e,own:g.own,off:g.off,day:g.day,str:g.str,paid:g.paid},k:Object.keys(O(s.k)),hi:s.hi,b:+(localStorage.getItem("avbest15")||0),r:Object.fromEntries(Object.entries(J("rate",{})).sort((a,b)=>a[0].slice(-10)<b[0].slice(-10)?1:-1).slice(0,40))})).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 };
 /* saves from before save links existed */
 const g0=J("avgear",null);if(g0&&g0.own&&!g0.e){g0.e={[SAVE.dev()]:num(g0.p)+cost(g0.own)};put("avgear",g0)}
@@ -148,16 +157,17 @@ const take=()=>{
   const d=dt(q.day),n=num(q.str,9999);if(d>a.day){a.day=d;a.str=n}else if(d&&d===a.day)a.str=Math.max(a.str,n);
   if(dt(q.paid)>a.paid)a.paid=dt(q.paid);a.p=SAVE.left(a);put("avgear",a);
   const b=J("stickers",{k:{},hi:0});b.k=O(b.k);(Array.isArray(s.k)?s.k:[]).forEach(k=>{if(/^[egl][a-z0-9]{1,8}$/.test(k))b.k[k]=1});b.hi=Math.max(num(b.hi),num(s.hi));put("stickers",b);
-  put("avbest15",String(Math.max(num(localStorage.getItem("avbest15")),num(s.b))));SAVE.got=true
+  put("avbest15",String(Math.max(num(localStorage.getItem("avbest15")),num(s.b))));const rr=O(J("rate",{}));for(const[k,v]of Object.entries(O(s.r)).slice(0,200))if(/^(bri|big)\|\d{4}-\d\d-\d\d$/.test(k)&&!rr[k]&&v&&[1,2,3,4,5].includes(v.s)&&[1,2,3,4,5].includes(v.b)&&Array.isArray(v.x)&&v.x.length===5&&v.x.every(n=>Number.isFinite(n)&&n>=0&&n<=2))rr[k]={s:v.s,b:v.b,x:v.x};put("rate",rr);SAVE.got=true
  }catch(e){SAVE.bad=true}
  history.replaceState(null,"",location.pathname+location.search);return true};
 take();addEventListener("hashchange",()=>{if(/^#me=/.test(location.hash))location.reload()});
 }
 </script>
-<script>window.CD={};window.cast=(k,v)=>{CD[k]=v;try{window.snowHist&&snowHist();window.blueLight&&blueLight();window.flakes&&flakes();window.winds&&winds();window.resorts&&resorts();window.castGo&&castGo()}catch(e){console.error(e)}};window.TK={};window.tick=function(){const o=["powder","now",TK.gust?"gust":"wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
+<script>window.CD={};window.cast=(k,v)=>{CD[k]=v;try{window.snowHist&&snowHist();window.blueLight&&blueLight();window.flakes&&flakes();window.winds&&winds();window.resorts&&resorts();window.avyBig&&avyBig();window.castGo&&castGo()}catch(e){console.error(e)}};window.TK={};window.tick=function(){const o=["powder","now",TK.gust?"gust":"wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
+<div class="big" id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden></div>
 <div class="pow" id="pow" role="status" hidden></div>
 <nav>
-<a href="#stake">Stake</a><a href="#changes">Summary</a><a href="#avygame" id="avnav" class="avnav">Avy game</a><a href="#wxall">Weather</a><a href="#fulltable">Station table</a><a href="#cams">Cams</a><a href="#nordic">Nordic</a>
+<a href="#stake">Stake</a><a href="#changes">Summary</a><a href="#wxall">Weather</a><a href="#fulltable">Station table</a><a href="#cams">Cams</a><a href="#nordic">Nordic</a><a href="#avygame">Avy game</a>
 </nav>
 <main>
 
@@ -297,7 +307,7 @@ function alive(){
  g.globalAlpha=.5;for(let k=0;k<9;k++){const x=(tk*(1+k%3*.4)+k*61)%(W+40)-20;R("#dfe9f7",x,H-BASE-3-(k*7)%26-Math.sin(tk*.05+k)*2,5+k%4*2,1)}g.globalAlpha=1;
 }
 /* a little nudge: an ermine pokes out of the snow and asks you to dig. He waits while a local is talking, slows down after a few tries, and comes back whenever the snow does */
-let nud=null,nT=0,nN=0;const busy=()=>{const a=$("cst"),b=$("csp");return!!(a&&!a.classList.contains("off")||b&&!b.hidden)};
+let nud=null,nT=0,nN=0;const busy=()=>{if(!$("big").hidden)return true;const a=$("cst"),b=$("csp");return!!(a&&!a.classList.contains("off")||b&&!b.hidden)};
 function nudge(){
  if(swept&&idle>210&&!fill&&h.reduce((a,b)=>a+b,0)>want.reduce((a,b)=>a+b,0)*.95)swept=0;
  const ok=loaded&&!swept&&!game&&!egg&&!sweep&&!fill&&$("bk").hidden&&!busy();
@@ -770,7 +780,7 @@ function drawEgg(){
 let bag={k:{},hi:0};try{const s=JSON.parse(localStorage.getItem("stickers"));if(s&&s.k)bag=s}catch(e){}
 const keep=()=>{try{localStorage.setItem("stickers",JSON.stringify(bag))}catch(e){}};
 const EN=["Sled dude","Bigfoot","Grumpy bear","Denim cowboy","Corduroy moose","Stuck sled","Skijoring","Jackalope","Yard sale","Fluffy cow","Snowcat","Lost wagon","Ice fisherman","Snow snake"];
-const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Laika",scott:"Smoondog",corn:"Cornelius Dogg",dusty:"Dusty Bowles"};
+const LN={nbr:"Earl E. Riser",tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Laika",scott:"Smoondog",corn:"Cornelius Dogg",dusty:"Dusty Bowles"};
 const ALL=EN.length+Object.keys(LN).length+6;
 const count=()=>Object.keys(bag.k).length;
 const bookBtn=()=>{$("stkb").textContent=`Sticker book ${count()}/${ALL}`};
@@ -1066,6 +1076,33 @@ function shovel(){
  e.textContent=(n>=4?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town. Lift with your legs.`:shov?`YOU NEED A SHOVEL. ${fmt(n)}" of fresh snow in town.`:n>=.1?`Fresh snow in town: ${fmt(n)}". A broom will do it.`:"")+more;e.hidden=!e.textContent;
  if(shov){TK.shovel="YOU NEED A SHOVEL: "+fmt(n)+'" FRESH IN TOWN';tick()}
 }
+/* full-screen takeovers wait in line. Avalanche danger always goes before snow */
+const TKO=[];let tko=null;
+function takeover(o){if(o.first&&tko&&!tko.first){TKO.unshift(o,tko);nextTko();return}if(o.first)TKO.unshift(o);else TKO.push(o);if(!tko)nextTko()}
+function nextTko(){
+ const e=$("big");tko=TKO.shift()||null;if(!tko){e.hidden=true;e.className="big";document.documentElement.style.overflow="";window.castGo&&castGo();return}
+ e.className="big "+tko.cls;e.innerHTML=tko.html();e.hidden=false;e.scrollTop=0;document.documentElement.style.overflow="hidden";$("bigx").focus({preventScroll:true})}
+$("big").addEventListener("click",k=>{if(k.target.id==="bigx")nextTko()});
+addEventListener("keydown",k=>{if(!tko)return;if(k.key==="Escape"){nextTko();return}if(k.key==="Tab"){const F=[...$("big").querySelectorAll("a,button")],i=F.indexOf(document.activeElement);k.preventDefault();F[(i+(k.shiftKey?-1:1)+F.length)%F.length].focus()}});
+/* fill in ratings that load after the screen is already up */
+setInterval(()=>{if(tko&&tko.live){const b=$("bigl"),h=tko.live();if(b&&b.innerHTML!==h)b.innerHTML=h}},1500);
+/* HIGH or EXTREME in any of the four areas, from today's GNFAC report. Shows once a day, and again if it gets worse. ?avy=4 previews it */
+const AW=["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"];
+window.avyBig=()=>{
+ const t=Math.min(5,+new URLSearchParams(location.search).get("avy")||0),Z=()=>t?[["Bridgers",3,3],["Hyalite",t,3],["Big Sky",t,t],["Cooke City",t,3]]:(CD.avy||[]).filter(a=>a.cur&&a.l).map(a=>[a.n,a.l,((CD.chg||[]).find(q=>q.n===a.n)||{}).b||0]);
+ const A=Z(),mx=Math.max(0,...A.map(a=>a[1]));if(mx<4||t&&avyBig.did)return;avyBig.did=1;
+ const sig=day(0)+"|"+A.filter(a=>a[1]>=4).map(a=>a[0]+a[1]).sort().join();
+ if(!t){try{const o=(localStorage.getItem("avyb")||"").split("|"),was=o[0]===day(0)?o[1].split(","):[];if(A.every(a=>a[1]<4||was.includes(a[0]+a[1])))return;localStorage.setItem("avyb",sig)}catch(e){}}
+ const rows=()=>Z().sort((a,b)=>b[1]-a[1]).map(a=>`<div class="bigr l${a[1]}"><span>${a[0]}${a[2]&&a[1]>a[2]&&a[1]>=4?`<small>UP from ${AW[a[2]]}</small>`:""}</span><b>${AW[a[1]]}</b></div>`).join("");
+ takeover({cls:"avy",first:1,live:rows,html:()=>`<div class="bigb"><h2 id="bigh">${t?"TEST: ":""}${AW[mx]} AVALANCHE DANGER</h2><div id="bigl">${rows()}</div><p class="biga">${mx>4?"Extraordinarily dangerous conditions. <b>Avoid all avalanche terrain.</b>":"Very dangerous conditions. <b>Travel in avalanche terrain is not recommended.</b>"} That includes the runouts below steep slopes.</p><a href="https://www.mtavalanche.com/avalanche-forecast" target="_blank" rel="noopener">READ THE FULL FORECAST \u2197</a><button type="button" id="bigx">I UNDERSTAND</button><p>${t?"Fake ratings. Not today's danger.":"Highest rating in each area, from today's Gallatin National Forest Avalanche Center forecast."}</p></div>`})};
+/* THE BIG ONE: 4 inches in town, or 6 at Hyalite or Bridger, takes over the whole screen the first time you open the page that day.
+   The lights pulse about once a second, well under the rate that can trigger seizures. ?big=9 previews it */
+function bigSnow(){
+ const t=+new URLSearchParams(location.search).get("big")||0,v=k=>data[k]&&+data[k].n[0]||0,L=(t?[["Bridger",t],["Hyalite",t+2],["Bozeman",t>=9?5:0]]:[["Bridger",v("365")],["Hyalite",v("754")],["Bozeman",v("boz")]]).filter(q=>q[1]>=(q[0]==="Bozeman"?4:6)).sort((a,b)=>b[1]-a[1]);
+ if(!L.length)return;if(!t){try{if(localStorage.getItem("bigs")===day(0))return;localStorage.setItem("bigs",day(0))}catch(e){}}
+ const mt=L.some(q=>q[0]!=="Bozeman"),tn=L.some(q=>q[0]==="Bozeman"),av=()=>{const A=(CD.avy||[]).filter(a=>a.cur&&/Bridgers|Hyalite/.test(a.n)&&a.l),m=Math.max(0,...A.map(a=>a.l));return m?`Avalanche danger is <b>${["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"][m]}</b> today${A.some(a=>a.l!==m)?" at its worst":""}. ${m>=4?"Stay off avalanche terrain. Ski the resort.":"Read the report before you leave the resort."}`:"Read the avalanche report before you leave the resort."};
+ takeover({cls:"",live:mt?av:null,html:()=>`<div class="bigb"><div class="lamps" aria-hidden="true">${"<i></i>".repeat(9)}</div><div class="bigt"><span class="sir" aria-hidden="true"></span><h2 id="bigh">${t?"TEST: ":""}IT DUMPED!</h2><span class="sir two" aria-hidden="true"></span></div><p>New snow in the last 24 hours</p>${L.map(q=>`<div class="bigr"><span>${q[0]}</span><b>${fmt(q[1])}"</b></div>`).join("")}${mt?`<p class="biga" id="bigl">${av()}</p>`:""}${tn?`<p>${mt?"And shovel":"Shovel"} your sidewalk before you go anywhere.</p>`:""}<button type="button" id="bigx">${mt?"I'M GOING SKIING":"I'M GETTING THE SHOVEL"}</button><div class="lamps" aria-hidden="true">${"<i></i>".repeat(9)}</div></div>`});
+}
 /* powder alarm: 6 inches or more in 24 hours at any stake. ?powder=9 previews it. */
 function powder(){
  const test=+new URLSearchParams(location.search).get("powder")||0,P=ST.map(s=>[s[0],data[s[1]]?data[s[1]].n[0]:0]).filter(p=>p[1]>=6).sort((a,b)=>b[1]-a[1]);if(test>=6)P.unshift(["TEST RUN",test]);if(!P.length)return;
@@ -1098,8 +1135,8 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
   const log=fell(V.filter(v=>v.t>=L.t-168*36e5),n[2]);
   data[parseInt(s.stationTriplet)]={log,now:Math.round(L.m),n,at:new Date(L.t).toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",hour:"numeric"})};
  }
- shovel();show();snowChanged(ST,data);powder();cast("hist",HIST);
-}).catch(()=>{shovel();show();snowChanged(ST,data);powder();$("stkm").textContent="Couldn't reach SNOTEL right now."});
+ shovel();show();bigSnow();snowChanged(ST,data);powder();cast("hist",HIST);
+}).catch(()=>{shovel();show();bigSnow();snowChanged(ST,data);powder();$("stkm").textContent="Couldn't reach SNOTEL right now."});
 }
 </script>
 
@@ -1108,6 +1145,18 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <div class="card">
 <div class="hu chg"><p id="chs"><b>New snow:</b> checking…</p><p id="cha"><b>Avalanche:</b> checking…</p><p id="cht"><b>Temps:</b> checking…</p><p id="chw"><b>Winds:</b> checking…</p><p id="chg"><b>Nordic grooming:</b> checking…</p><p id="chbri"><b>Bridger Bowl:</b> checking…</p><p id="chbig"><b>Big Sky Resort:</b> checking…</p></div>
 <details class="src"><summary>Sources</summary><p><b>Bridger Bowl and Big Sky Resort:</b> an automatic guess from nearby SNOTEL snow readings and today's forecast. Stars are stingy on purpose: 4 takes 6 inches in 24 hours and 5 takes 10. They drop one for slush or a feels-like of 0° or colder, and one more for gusts of 50 mph or more. The Ridge pill is a guess from the lifts that reach the bootpack (Bridger and Pierre's Knob), Schlasman's, GNFAC danger, wind, new snow and anything Bridger writes about the Ridge. It is not a gate status. Nobody skied it first, and it doesn't know about lift or terrain closures.</p><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Winds:</b> weather stations on the station table, one exposed spot per area.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Nordic grooming:</b> the last pass at each area, from Nordic Pulse. Green is today, yellow is yesterday, orange is older. The trail count covers the 24 hours up to that last pass. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
+</div>
+</section>
+
+<section id="alerts">
+<h2>What's going on</h2>
+<div class="card">
+<div class="hu" id="hunws"><h3>Weather alerts</h3><p>Checking the National Weather Service…</p></div>
+<div class="hu" id="huavy"><h3>Avalanche danger</h3><p>Checking the avalanche center…</p></div>
+<div class="hu" id="hucc" hidden></div>
+<div class="hu" id="hubb"><h3>Bridger Bowl closures and delays</h3><div id="bbt"><p>Checking Bridger's snow report…</p></div><div class="hubtn"><a href="https://bridgerbowl.com/weather">Full snow report ↗</a><a href="tel:+14065862389">Snow phone</a><a href="https://www.instagram.com/bridgerbowl/">Instagram ↗</a><a href="https://www.facebook.com/Bridger-Bowl-219783875638">Facebook ↗</a></div></div>
+<div class="hu" id="huev"><h3>Coming up</h3></div>
+<details class="src"><summary>Sources</summary><p><b>Weather alerts:</b> National Weather Service, live, checked at each forecast point.</p><p><b>Avalanche danger:</b> Gallatin National Forest Avalanche Center (GNFAC), read through avalanche.org. Rechecked every 10 minutes while the page is open.</p><p><b>Bridger Bowl:</b> alerts, message and lift status from Bridger's own snow report. A saved copy updates about every half hour in the morning and hourly in the afternoon.</p><p><b>Events:</b> Crosscut, BSF and Bridger Bowl calendars.</p><p id="evchk">Event dates checked Dec 22.</p><p class="sl"><a href="https://www.weather.gov/tfx/">NWS Great Falls ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></p></details>
 </div>
 </section>
 <script>
@@ -1133,7 +1182,22 @@ const ridge=()=>{
  return`<br><span style="display:block;margin-top:7px">${B("The Ridge")} <span class="pill ${o[1]}" style="margin:0 0 0 4px">${o[0]}</span></span>${now?`${B("Bridger says:")} ${esc(now)}<br>`:""}${B("Hike up:")} ${[br,pk].filter(Boolean).map(lift).join(", ")}. ${hike.length?"The bootpack gates at the top are patrol's call.":"You need one of those running to reach the gates."}<br>${sc?`${B("Ride up:")} Schlasman's is ${B(esc(sc.status))}.${up(sc)?"":last?` Last seen open ${nice(last)}.`:K.length?` Not seen open since tracking began ${nice(K[0])}.`:""}<br>`:""}${w.length?`${B("Why it could be closed:")} ${and(w)}.<br>`:""}${past?`${B("Last Ridge note")} (${nice(past)}): ${esc(S[past])}<br>`:""}<small>${b.checked?`Lifts as of ${new Date(b.checked).toLocaleTimeString("en-US",{timeZone:"America/Denver",hour:"numeric",minute:"2-digit"})}. `:""}Bridger doesn't post gate status online, so these are odds. Ask patrol or call the <a href="tel:+14065862389">snow phone</a>. Transceiver required.</small>`;
 };
 const wdr=l=>`<span class="pill ${["","p0","p1","p2","p3","p5"][l]}" style="margin:0">${["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"][l]}</span>`;
+/* RATE IT YOURSELF. Each rating is saved with that day's conditions. The page compares your stars to its own guess and learns
+   the gap (a small ridge regression: overall, per resort, new snow, cold, wind), so a few ratings nudge it and a lot of them steer it.
+   There's no server, so it learns from whoever uses this device. Today's own rating never moves today's stars. */
+const RATE={
+ get(){try{const o=JSON.parse(localStorage.getItem("rate"));return o&&typeof o==="object"?o:{}}catch(e){return{}}},
+ put(k,v){const o=this.get();o[k]=v;const K=Object.keys(o).sort((a,b)=>a.slice(-10)<b.slice(-10)?-1:1);while(K.length>200)delete o[K.shift()];try{localStorage.setItem("rate",JSON.stringify(o))}catch(e){}},
+ past(){const d=dd(0);return Object.entries(this.get()).filter(([k,v])=>k.slice(-10)<d&&v&&v.x&&v.x.length===5).map(q=>q[1])},
+ learn(x){
+  const P=this.past(),n=5,L=2,A=[...Array(n)].map((_,i)=>[...Array(n+1)].map((_,j)=>i===j?L:0));if(!P.length)return 0;
+  for(const v of P)for(let i=0;i<n;i++){for(let j=0;j<n;j++)A[i][j]+=v.x[i]*v.x[j];A[i][n]+=v.x[i]*(v.s-v.b)}
+  for(let i=0;i<n;i++)for(let k=0;k<n;k++)if(k!==i){const f=A[k][i]/A[i][i];for(let j=i;j<=n;j++)A[k][j]-=f*A[i][j]}
+  return x.reduce((s,q,i)=>s+q*A[i][n]/A[i][i],0)}};
+const starRow=(k,name,mine)=>`<span class="rate" data-k="${k}"><span>${mine?"Your rating today:":"Skied it today? Rate it:"}</span><span role="group" aria-label="Rate ${name} today">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${i<=mine?"on":""}" aria-pressed="${i===mine}" aria-label="${i} star${i>1?"s":""}">\u2605</button>`).join("")}</span></span>`;
 /* one-sentence guess at the skiing: measured snow from the stakes plus today's forecast */
+const RNOW={};
+for(const id of["chbri","chbig"])$(id).addEventListener("click",e=>{const b=e.target.closest(".rate button");if(!b)return;const k=b.closest(".rate").dataset.k,s=+b.dataset.s,q=RNOW[k];if(!q)return;RATE.put(k+"|"+dd(0),{s,b:q.b,x:q.x});resorts();const f=$(id).querySelector(`.rate [data-s="${s}"]`);if(f)f.focus({preventScroll:true})});
 window.resorts=()=>{
  if(!("snow" in CD&&"wx" in CD))return;
  for(const[id,k,w,name]of[["chbri","bri","Bridger","Bridger Bowl"],["chbig","big","Big Sky","Big Sky Resort"]]){
@@ -1143,13 +1207,15 @@ window.resorts=()=>{
   const m=[],bb=k==="bri"&&CD.bb&&CD.bb.surface[0],wk=k==="bri"&&CD.bbw?CD.bbw.reduce((q,v)=>q+v.snow,0):0;if(bb&&n&&n[1]<4)s=`Probably ${esc(bb.toLowerCase())}, going by Bridger's own report${wk>=1?`, with ${i(wk)} in the last week`:""}`;if(x){if(x.gust>=35)m.push(`gusts to ${R(x.gust)} mph`);if(x.feel<=5)m.push(`a feels-like of ${R(x.feel)}°`);if(x.snow>=1)m.push(`${i(x.snow)} more forecast today`);if(warm&&n&&n[1]>=4)m.push("snow getting heavy as it warms up");if(!m.length)m.push(x.cloud!=null&&x.cloud<45?"good light":`a high of ${R(x.hi)}°`)}
   /* stars are stingy on purpose, so 4 or 5 means it is firing. Fresh snow first, then the week. Minus one for cold (feels like 0 or below) or slush, and one more for a gale */
   const wkT=Math.max(wk,n?n[2]:0),st=n?Math.max(1,(n[0]>=10?5:n[0]>=6?4:n[0]>=3||n[1]>=6||wkT>=12?3:wkT>=4?2:1)-(warm||(x&&x.feel<=0)?1:0)-(x&&x.gust>=50?1:0)):0;
-  const cold=x&&x.feel<=0,wind=x&&x.gust>=35,tail=(st?` <span class="stars" role="img" aria-label="${st} out of 5 stars">${"\u2605".repeat(st)}<i>${"\u2605".repeat(5-st)}</i></span>`:"")+(cold||wind?` ${cold?"\u{1F976}":""}${wind?"\u{1F4A8}":""} <b class="ugh">${cold&&wind?"Cold and windy, so it'll be unpleasant.":cold?"Cold enough to be unpleasant.":"Windy enough to be unpleasant."}</b>`:"");
-  $(id).innerHTML=`<b>${name}:</b>${tail}<br>${s||"No snow reading right now"}${m.length?(s?", plus ":", but expect ")+and(m):""}.${k==="bri"?ridge():""}`;
+  const cold=x&&x.feel<=0,wind=x&&x.gust>=35,fx=[1,k==="big"?1:0,n?Math.min(12,n[0])/6:0,cold?1:0,wind?1:0],nR=RATE.past().length,sh=st?Math.max(1,Math.min(5,Math.round(st+RATE.learn(fx)))):0,mine=+((RATE.get()[k+"|"+dd(0)]||{}).s||0);RNOW[k]=st?{b:st,x:fx}:null;
+  const note=!st?"":mine&&!nR?"<small>Thanks! It starts using your ratings tomorrow.</small>":sh!==st?`<small>Moved from ${st} to ${sh} star${sh>1?"s":""} based on your ${nR} past rating${nR>1?"s":""}.</small>`:nR?`<small>Learning from your ${nR} past rating${nR>1?"s":""}.</small>`:"";
+  const tail=(st?` <span class="stars" role="img" aria-label="${sh} out of 5 stars">${"\u2605".repeat(sh)}<i>${"\u2605".repeat(5-sh)}</i></span>`:"")+(cold||wind?` ${cold?"\u{1F976}":""}${wind?"\u{1F4A8}":""} <b class="ugh">${cold&&wind?"Cold and windy, so it'll be unpleasant.":cold?"Cold enough to be unpleasant.":"Windy enough to be unpleasant."}</b>`:"");
+  $(id).innerHTML=`<b>${name}:</b>${tail}<br>${s||"No snow reading right now"}${m.length?(s?", plus ":", but expect ")+and(m):""}.${st?starRow(k,name,mine)+note:""}${k==="bri"?ridge():""}`;
  }
 };
 /* new snow: handed over by the snow stakes once they load */
 window.snowChanged=(S,D)=>{
- cast("snow",Object.fromEntries([["bri",365],["hya",754],["big",590],["cke",480]].filter(([,i])=>D[i]).map(([k,i])=>[k,D[i].n])));
+ CD.town=D.boz?+D.boz.n[0]||0:0;cast("snow",Object.fromEntries([["bri",365],["hya",754],["big",590],["cke",480]].filter(([,i])=>D[i]).map(([k,i])=>[k,D[i].n])));
  const have=S.filter(s=>D[s[1]]),miss=S.filter(s=>!D[s[1]]).map(s=>s[0]),up=have.filter(s=>D[s[1]].n[0]>=.1).sort((a,b)=>D[b[1]].n[0]-D[a[1]].n[0]);
  $("chs").innerHTML="<b>New snow:</b> "+(!have.length?"couldn't reach the stations right now.":up.length?and(up.map(s=>`${s[0]} <span class="hi">${+D[s[1]].n[0].toFixed(1)}"</span>`))+(up.length<have.length?". Nothing measurable elsewhere.":"."):"nothing measurable in the last 24 hours.")+(have.length&&miss.length?` No reading from ${and(miss)}.`:"");
 };
@@ -1214,7 +1280,8 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
 <div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
 <details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">Weather info page ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
 <details class="card more" id="fulltable" open><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Station readings table"><p class="stmsg">Loading station table…</p></div>
-<div class="cap stkey"><span>Swipe sideways. Station names stay put.</span><span class="ky"><b>Temp °F</b> <i class="t0">5 or less</i><i class="t1">6 to 15</i><i class="t2">16 to 30</i><i class="t3">over 30</i><i class="t4">over 40</i></span><span class="ky"><b>Wind mph</b> <i class="w0">under 15</i><i class="w1">15 to 24</i><i class="w2">25 to 39</i><i class="w3">40 and up</i></span></div>
+<div class="cap"><span>Swipe sideways. Station names stay put.</span></div>
+<details class="src ckey"><summary>Color key</summary><div class="stkey"><span class="ky"><b>Temp °F</b> <i class="t0">5 or less</i><i class="t1">6 to 15</i><i class="t2">16 to 30</i><i class="t3">over 30</i><i class="t4">over 40</i></span><span class="ky"><b>Wind mph</b> <i class="w0">under 15</i><i class="w1">15 to 24</i><i class="w2">25 to 39</i><i class="w3">40 and up</i></span><span class="ky"><b>New snow</b> <i class="s0">under 1"</i><i class="s1">1" to 3"</i><i class="s2">3" to 6"</i><i class="s3">6" to 12"</i><i class="s4">12" and up</i></span></div></details>
 </details>
 </div>
 </section>
@@ -1235,27 +1302,6 @@ addEventListener("load",()=>open(location.hash.slice(1)));
 <div class="legend" style="flex-wrap:wrap"><span><i style="background:#606060"></i>Last 3 days, measured</span><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
 <div id="snowcharts"><div class="snowrow">Loading…</div></div>
 <details class="src"><summary>Sources</summary><p><b>Last 3 days:</b> Bridger Bowl uses the resort's own daily snow report. Hyalite, Big Sky, Cooke City and Emigrant use the nearest SNOTEL station. Bozeman uses the town gauge, read about 7am for the 24 hours before. A light gray bar means no reading was available, so it's a model estimate.</p><p><b>Today and ahead:</b> NOAA National Blend of Models, delivered by Open-Meteo. Bars are inches by day, on the same scale for every area. These are the same points as the weather table.</p><p class="sl"><a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA NBM ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></p></details>
-</div>
-</section>
-<button type="button" class="jmp" id="jmp" hidden>Jump to snow forecast ↓</button>
-<script>
-{
-/* shows only while you're partway down the weather section */
-const b=document.getElementById("jmp"),w=document.getElementById("wxall"),s=document.getElementById("snowfall");let q=0;
-const f=()=>{q=0;b.hidden=!(w.getBoundingClientRect().top<20&&s.getBoundingClientRect().top>innerHeight*.85)},go=()=>{if(!q)q=requestAnimationFrame(f)};
-addEventListener("scroll",go,{passive:true});addEventListener("resize",go);b.onclick=()=>s.scrollIntoView();
-}
-</script>
-
-<section id="alerts">
-<h2>Heads up</h2>
-<div class="card">
-<div class="hu" id="hunws"><h3>Weather alerts</h3><p>Checking the National Weather Service…</p></div>
-<div class="hu" id="huavy"><h3>Avalanche danger</h3><p>Checking the avalanche center…</p></div>
-<div class="hu hot" id="hucc" hidden></div>
-<div class="hu" id="hubb"><h3>Bridger Bowl closures and delays</h3><div id="bbt"><p>Checking Bridger's snow report…</p></div><div class="hubtn"><a href="https://bridgerbowl.com/weather">Full snow report ↗</a><a href="tel:+14065862389">Snow phone</a><a href="https://www.instagram.com/bridgerbowl/">Instagram ↗</a><a href="https://www.facebook.com/Bridger-Bowl-219783875638">Facebook ↗</a></div></div>
-<div class="hu" id="huev"><h3>Coming up</h3></div>
-<details class="src"><summary>Sources</summary><p><b>Weather alerts:</b> National Weather Service, live, checked at each forecast point.</p><p><b>Avalanche danger:</b> Gallatin National Forest Avalanche Center (GNFAC), read through avalanche.org. Rechecked every 10 minutes while the page is open.</p><p><b>Bridger Bowl:</b> alerts, message and lift status from Bridger's own snow report. A saved copy updates about every half hour in the morning and hourly in the afternoon.</p><p><b>Events:</b> Crosscut, BSF and Bridger Bowl calendars.</p><p id="evchk">Event dates checked Dec 22.</p><p class="sl"><a href="https://www.weather.gov/tfx/">NWS Great Falls ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></p></details>
 </div>
 </section>
 
@@ -1317,17 +1363,31 @@ let s=0;try{s=+localStorage.getItem("nordic3")||0}catch(e){}show(NG[s]?s:0);
 }
 </script>
 </section>
-<section id="links">
-<h2>Other sources for more info</h2>
-<p class="note" style="margin:8px 2px">These are separate sites with their own forecasts and data. Good places to dig deeper.</p>
-<div class="links">
-<a href="https://opensnow.com/user/favorites/locations/snow-summary"><b>OpenSnow</b><small>Snow forecasts</small></a>
-<a href="https://snowspot.app/"><b>Snowspot</b><small>Snowfall and forecast tracking</small></a>
-<a href="https://www.mtmountaineering.org/weather-information"><b>Montana Mountaineering Association</b><small>Weather station tables</small></a>
-<a href="https://app.ruralmontanaskiteam.com/?range=hyalite"><b>Rural Montana Ski Team</b><small>Hyalite</small></a>
-<a href="https://www.mtavalanche.com/avalanche-forecast"><b>Avalanche report</b><small>GNFAC</small></a>
-</div>
-</section>
+<div class="nug" id="nug" hidden><button type="button" id="nugo"><b>Think you'd make it down?</b> Try today's problem in the avy game ↓</button><button type="button" id="nugx" aria-label="Close">×</button></div>
+<script>
+{
+/* a small nudge toward the game while you're reading the avalanche section. Once a day, gone when you scroll on, and it waits while a local is talking */
+const n=document.getElementById("nug"),w=document.getElementById("huavy"),K=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver"}).format(new Date());
+let done=false,seen=0;try{done=localStorage.getItem("nug")===K()}catch(e){}
+const end=()=>{done=true;n.hidden=true;clearInterval(iv);try{localStorage.setItem("nug",K())}catch(e){}};
+const f=()=>{if(done)return;const c=document.getElementById("cst"),p=document.getElementById("csp"),b=document.getElementById("big"),r=w.getBoundingClientRect(),
+ on=r.top<innerHeight*.7&&r.bottom>60,busy=c&&!c.classList.contains("off")||p&&!p.hidden||b&&!b.hidden;
+ if(!on){if(!n.hidden)end();else seen=0;return}
+ if(busy){n.hidden=true;return}
+ if(n.hidden&&++seen>=4)n.hidden=false};
+const iv=setInterval(f,500);
+document.getElementById("nugx").onclick=end;document.getElementById("nugo").onclick=()=>{end();const g=document.getElementById("avygame");if(g)g.scrollIntoView()};
+}
+</script>
+<button type="button" class="jmp" id="jmp" hidden>Skip to avy game ↓</button>
+<script>
+{
+/* shows only while you're scrolling through the Nordic section */
+const b=document.getElementById("jmp"),w=document.getElementById("nordic"),G=()=>document.getElementById("avygame");let q=0;
+const f=()=>{q=0;const s=G();if(!s)return;const r=w.getBoundingClientRect();b.hidden=!(r.top<innerHeight*.35&&r.bottom>innerHeight*.35&&s.getBoundingClientRect().top>innerHeight*.6)},go=()=>{if(!q)q=requestAnimationFrame(f)};
+addEventListener("scroll",go,{passive:true});addEventListener("resize",go);b.onclick=()=>G().scrollIntoView();
+}
+</script>
 <section id="avygame">
 <style>
 .avg{padding:8px;color:#000}.avg canvas{display:block;width:100%;max-width:440px;margin:0 auto;background:#eaf2fc;border:2px inset #fff;cursor:pointer;image-rendering:pixelated}.avg canvas.play{touch-action:none;cursor:ew-resize}
@@ -1522,9 +1582,8 @@ function toShop(){
   walk=setTimeout(()=>{if(G!==run||G.mode!=="big"||document.hidden)return;n.forEach(q=>shown[q[0]]=1);$("avsd").open=true;$("avsd").scrollIntoView({behavior:"smooth",block:"start"});const c=$("avshop").querySelector(".can");if(c)c.classList.add("hop")},5500)},4500)}
 function shop(){
  const now=day(new Date()),paid=gear.paid===now,s=streak(),next=gear.day===now?s:s+1;
- $("avshop").innerHTML=`<p>You have <b>${pastry(gear.p)}</b>${s?` and a <b>${s}-day streak</b>`:""}.</p><p class="day">${paid?`Today's bonus is yours. Come back tomorrow for +${bonus(s+1)}.`:`Daily bonus: make it home today for +${bonus(next)} pastries.`}</p>${CAN().length?`<p class="day go">You can get ${CAN().slice(-3).map(q=>`<b>${q[1]}</b>`).join(" or ")}${CAN().length>3?`, and ${CAN().length-3} more`:""}! Tap a yellow card.</p>`:""}<p>Grab pastries on the way down. You only keep them if you make it home, and they double if you never touch a steep slope.</p><p><b>None of this gear protects you from an avalanche.</b> Real gear doesn't make a steep slope safe either.</p><div class="avsg">${GEAR.map(([k,n,c,d])=>{const o=gear.own[k],can=!o&&gear.p>=c;return`<button type="button" data-k="${k}" class="${o?(gear.off[k]?"":"on"):can?"can":""}" ${o?`aria-pressed="${!gear.off[k]}"`:can?"":'aria-disabled="true"'}><canvas data-i="${k}" width="112" height="80" aria-hidden="true"></canvas><b>${n}</b>${d}<i>${o?(gear.off[k]?"Yours. Tap to wear":"Wearing it"):can?`Buy for ${c}`:`${c} pastries`}</i></button>`}).join("")}</div><div class="avsy"><button type="button" id="avsv">Send my save to another device</button><p id="avsm" role="status">${SAVE.got?"<b>Got it! Your saves are combined on this device.</b>":SAVE.bad?"<b>That save link didn't work. Nothing changed. Try sending a new one.</b>":"Pastries, gear, stickers and locals all go. Open the link on your other device and the two get combined."}</p></div>`;
- icons();$("avss").textContent=`Gear shop: ${pastry(gear.p)}${paid?"":`, +${bonus(next)} waiting today`}`;if(SAVE.got||SAVE.bad)$("avsd").open=true;
- const b=$("avnav");if(b)b.textContent=paid?"Avy game":`Avy game +${bonus(next)}`}
+ $("avshop").innerHTML=`<p>You have <b>${pastry(gear.p)}</b>${s?` and a <b>${s}-day streak</b>`:""}.</p><p class="day">${paid?`Today's bonus is yours. Come back tomorrow for +${bonus(s+1)}.`:`Daily bonus: make it home today for +${bonus(next)} pastries.`}</p>${CAN().length?`<p class="day go">You can get ${CAN().slice(-3).map(q=>`<b>${q[1]}</b>`).join(" or ")}${CAN().length>3?`, and ${CAN().length-3} more`:""}! Tap a yellow card.</p>`:""}<p>Grab pastries on the way down. You only keep them if you make it home, and they double if you never touch a steep slope.</p><p><b>None of this gear protects you from an avalanche.</b> Real gear doesn't make a steep slope safe either.</p><div class="avsg">${GEAR.map(([k,n,c,d])=>{const o=gear.own[k],can=!o&&gear.p>=c;return`<button type="button" data-k="${k}" class="${o?(gear.off[k]?"":"on"):can?"can":""}" ${o?`aria-pressed="${!gear.off[k]}"`:can?"":'aria-disabled="true"'}><canvas data-i="${k}" width="112" height="80" aria-hidden="true"></canvas><b>${n}</b>${d}<i>${o?(gear.off[k]?"Yours. Tap to wear":"Wearing it"):can?`Buy for ${c}`:`${c} pastries`}</i></button>`}).join("")}</div><div class="avsy"><button type="button" id="avsv">Send my save to another device</button><p id="avsm" role="status">${SAVE.got?"<b>Got it! Your saves are combined on this device.</b>":SAVE.bad?"<b>That save link didn't work. Nothing changed. Try sending a new one.</b>":"Pastries, gear, stickers, locals and your star ratings all go. Open the link on your other device and the two get combined."}</p></div>`;
+ icons();$("avss").textContent=`Gear shop: ${pastry(gear.p)}${paid?"":`, +${bonus(next)} waiting today`}`;if(SAVE.got||SAVE.bad)$("avsd").open=true;}
 async function send(){
  const u=SAVE.link(),m=$("avsm"),ph=matchMedia("(pointer:coarse)").matches;
  if(ph&&navigator.share){try{await navigator.share({title:"My ski report save",url:u});return}catch(e){if(e.name==="AbortError")return}}
@@ -1787,6 +1846,17 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;go()
 shop();idle();paint();load();
 }
 </script>
+</section>
+<section id="links">
+<h2>Other sources for more info</h2>
+<p class="note" style="margin:8px 2px">These are separate sites with their own forecasts and data. Good places to dig deeper.</p>
+<div class="links">
+<a href="https://opensnow.com/user/favorites/locations/snow-summary"><b>OpenSnow</b><small>Snow forecasts</small></a>
+<a href="https://snowspot.app/"><b>Snowspot</b><small>Snowfall and forecast tracking</small></a>
+<a href="https://www.mtmountaineering.org/weather-information"><b>Montana Mountaineering Association</b><small>Weather station tables</small></a>
+<a href="https://app.ruralmontanaskiteam.com/?range=hyalite"><b>Rural Montana Ski Team</b><small>Hyalite</small></a>
+<a href="https://www.mtavalanche.com/avalanche-forecast"><b>Avalanche report</b><small>GNFAC</small></a>
+</div>
 </section>
 <div class="uc"></div>
 </main>
@@ -2108,15 +2178,17 @@ const paint=(t,stale)=>{
  CD.stnOld=stale?{st,at:(d=>isNaN(d)?asof:d.toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}))(new Date(asof))}:null;
  cast("stn",stale?null:st);
  /* column, heading, section, coloring */
- const COLS=[[2,"Now\n°F","te","t"],[3,"High\n24hr","te","t"],[4,"Low\n24hr","te","t"],[5,"Hrs below\n32°F","te"],[6,"Wind\nmph","wi","w"],[7,"Wind\ndir","wi"],[14,"Max\ngust","wi","w"],[8,"Avg\nwind","wi","w"],[9,"Avg dir\ndeg","wi"],[10,"Wind run\nmiles","wi"],[15,"New snow\n24hr in","sn"],[16,"New SWE\nin","sn"],[17,"Snow\ndensity","sn"],[18,"Depth\nin","sn"],[19,"RH\n%","hu"]];
+ const COLS=[[2,"Now\n°F","te","t"],[3,"High\n24hr","te","t"],[4,"Low\n24hr","te","t"],[5,"Hrs below\n32°F","te"],[6,"Wind\nmph","wi","w"],[7,"Wind\ndirection","wi"],[14,"Max gust\n24hr mph","wi","w"],[8,"Avg\nwind","wi","w"],[9,"Avg wind\ndirection","wi","d"],[10,"Wind run\n24hr miles","wi"],[15,"New snow\n24hr in","sn","s"],[16,"New SWE\nin","sn"],[17,"Snow\ndensity","sn"],[18,"Depth\nin","sn"],[19,"RH\n%","hu"]];
  const GRP=[["te","Temperature"],["wi","Wind"],["sn","Snow"],["hu","Air"]],
-  tint=(k,v)=>{const n=num(v);if(!k||n==null)return"";if(k==="t")return n<-60||n>120?"":n>40?" t4":n>30?" t3":n>15?" t2":n>5?" t1":" t0";return n<0||n>150?"":n>=40?" w3":n>=25?" w2":n>=15?" w1":" w0"},
+  tint=(k,v)=>{const n=num(v);if(!k||k==="d"||n==null)return"";if(k==="s")return n<=0||n>60?"":n>=12?" s4":n>=6?" s3":n>=3?" s2":n>=1?" s1":" s0";if(k==="t")return n<-60||n>120?"":n>40?" t4":n>30?" t3":n>15?" t2":n>5?" t1":" t0";return n<0||n>150?"":n>=40?" w3":n>=25?" w2":n>=15?" w1":" w0"},
   edge=i=>i&&COLS[i][2]!==COLS[i-1][2]?" ed":"";
  const cell=v=>{v=String(v??"").replace(/"/g,"").trim();return !v||/^(#|NO |NAN)|^-(6999|9999)/i.test(v)?"–":esc(v)};
+ /* the sheet gives average direction as bare degrees: 225 becomes "SW (225)", like the Wind direction column */
+ const compass=v=>/^\d+(\.\d+)?$/.test(v)&&+v<=360?`${["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(+v/22.5)%16]} (${Math.round(+v)})`:v;
  const body=rows.slice(2).filter(r=>(r[0]||"").trim()).map(r=>{
   if(r.slice(1).every(x=>!String(x).trim()))return `<tr class="gp"><th class="nm" scope="rowgroup">${esc(r[0].trim())}</th><td colspan="${COLS.length}"></td></tr>`;
   const off=num(r[3])===0&&num(r[4])===0;
-  return `<tr><th class="nm" scope="row">${esc(r[0].trim())}<small>${num(r[1])?Math.round(num(r[1])).toLocaleString()+"'":""}</small></th>${COLS.map((c,i)=>{const v=off?"–":cell(r[c[0]]);return`<td class="${c[2]}${edge(i)}${v==="–"?"":tint(c[3],v)}">${v}</td>`}).join("")}</tr>`}).join("");
+  return `<tr><th class="nm" scope="row">${esc(r[0].trim())}<small>${num(r[1])?Math.round(num(r[1])).toLocaleString()+"'":""}</small></th>${COLS.map((c,i)=>{const v=off?"–":c[3]==="d"?compass(cell(r[c[0]])):cell(r[c[0]]);return`<td class="${c[2]}${edge(i)}${v==="–"?"":tint(c[3],v)}">${v}</td>`}).join("")}</tr>`}).join("");
  document.getElementById("sttable").innerHTML=(stale?MSG(`${stale} Last good reading: ${esc(asof)}.`):"")+`<table class="st"><thead><tr class="g1"><th class="nm" rowspan="2" scope="col">Station</th>${GRP.map(q=>`<th class="${q[0]}" scope="colgroup" colspan="${COLS.filter(c=>c[2]===q[0]).length}"><span>${q[1]}</span></th>`).join("")}</tr><tr class="g2">${COLS.map((c,i)=>`<th class="${c[2]}${edge(i)}" scope="col">${c[1]}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
  const top=(k,n,f=(a,b)=>b[k]-a[k])=>st.filter(s=>s[k]!=null).sort(f).slice(0,n);
  const snowy=top("snow",3).filter(s=>s.snow>0),gusty=top("gust",3),cold=top("cur",1,(a,b)=>a.cur-b.cur)[0],deep=top("depth",2);
@@ -2172,9 +2244,13 @@ const DOGQ=new URLSearchParams(location.search).get("cast")==="dog",DOG=DOGQ||Ma
 const DOGTO=[["#nordic"],["#wxall","stations"],["#avygame"],["#snowfall"],["#alerts"],["#cams"],["#wxall","weather"],["#changes"],["#stake"],["#links"],["#wxall","today"]];
 let dogN=Math.random()*DOGTO.length|0;try{const s=localStorage.getItem("dogto");if(s!==null&&+s>=0)dogN=+s%DOGTO.length}catch(e){}
 const dogGo=()=>{let q;for(let j=0;j<DOGTO.length;j++){q=DOGTO[dogN];dogN=(dogN+1)%DOGTO.length;const e=document.querySelector(q[0]);if(e&&e.getClientRects().length)break}try{localStorage.setItem("dogto",dogN)}catch(e){}return q};
+/* a steady coin flip for the day, so the same faces don't show up every morning */
+const luck=s=>{let n=2166136261;for(const c of s+day()+s)n=Math.imul(n^c.charCodeAt(0),16777619)>>>0;return((n^n>>>15)>>>0)%1000/1000};
 /* ---------- who shows up, and why ---------- */
 function build(d){
  const L=[],A=(d.avy||[]).filter(q=>q.cur&&q.l),lv=n=>(A.find(q=>q.n===n)||{l:0}).l,S=d.snow||{},wx=n=>(d.wx||[]).find(q=>q.name.startsWith(n)),add=(id,k,t,s,l)=>L.push({id,k:id+"-"+k,t,s,l});
+ /* two inches in town and he's on your porch */
+ if(d.town>=2)add("nbr","n",pick([`*pounding on your door in a bathrobe* HEY! There's ${inch(d.town)} on your sidewalk! I've been done since 5:15! I did mine, I did the widow's, and I did NOT do yours! You know why? PRINCIPLE!`,`I can SEE you in there! On your PHONE! We got ${inch(d.town)} and the mailman's out here doing the splits! GET THE SHOVEL!`,`That's not a sidewalk, that's a LAWSUIT! ${inch(d.town)} of snow and you're reading the SKI report? The mountain will still be there! My HIP won't!`,`Forty-one years on this street and I never saw a sidewalk that sorry! ${inch(d.town)}! And clear the WHOLE width, not one of those little goat paths!`]),"Made-up neighbor. Snow is measured in Bozeman over the last 24 hours. Your real one is probably thinking it.",["#stake","Practice on the stakes \u2191"]);
  const mx=Math.max(0,...A.map(q=>q.l)),at=l=>A.filter(q=>q.l>=l).map(q=>q.n);
  /* roads: official alerts first, then the forecast */
  const why=[],al=(d.nws||[]).filter(a=>/winter storm|blizzard|ice storm|freezing|snow squall|winter weather|high wind/i.test(a.ev)&&!/watch/i.test(a.ev));
@@ -2199,8 +2275,8 @@ function build(d){
  if(cl>=4||(cl===3&&cg))add("rusty","bad"+cl,(cg?`Yeah buddy, ${inch(ck[1])} in two days. Know what else we got? `:"*revs for no reason* HUH? Hang on. *revs again* OK. ")+`${W[cl]} danger in Cooke City. I don't care if you got the big turbo and the matchin' jacket, I ain't diggin' your sled OR you out of a runout. No highmarkin', one rider on the slope at a time, and park it somewhere smart.`,AVS,GN);
  else if(cg)add("rusty","ok",`BRAAAP! Cooke City is GOIN' OFF, bud. ${inch(ck[0])} in 24 hours, ${inch(ck[1])} in two days. Breakfast is jerky and two-stroke fumes. Fill the tank, tighten your track and get up here. `+(cl?`Danger's ${W[cl]} today, so wear the beacon and turn it ON, bud.`:"No rating from today yet, so check GNFAC before you pin it."),"Made-up character. Snow is measured at Fisher Creek. Ratings are from GNFAC.",GN);
  const bh=S.big,bl=lv("Big Sky");
- if(bl>=3)add("bee","bad"+bl,pick([`Hiii besties. SO buzzed to post this lap, but Beehive Basin is SKETCHY today. Danger around Big Sky is ${W[bl]}. The hive voted. It was 40,000 to one, and the one was Kyle.`,`Story time! I got up at 4, made the matcha, put on the cute layers, and it's a no from the queen. Danger around Big Sky is ${W[bl]} today.`])+" Buzz off the steep stuff and don't poke the hive. We're doing brunch.",AVS,GN);
- else if(bl&&bh&&(bh[1]>=4||bh[2]>=10))add("bee","ok",`Hiii besties! Skin track's BUZZING and Beehive Basin is the bee's knees! ${bh[1]>=4?inch(bh[1])+" in two days":inch(bh[2])+" this week"} near Big Sky, and danger is ${W[bl]}. ${bl===2?"MODERATE means slides are still possible, so bee smart.":"LOW isn't zero, so bee smart."} Beacon, shovel, probe, buddy. Link in bio.`,"Made-up bee. Snow is measured on Lone Mountain. Ratings are from GNFAC.",GN);
+ const buzz=test||luck("bee")<.25;if(buzz&&bl>=4)add("bee","bad"+bl,pick([`Hiii besties. SO buzzed to post this lap, but Beehive Basin is SKETCHY today. Danger around Big Sky is ${W[bl]}. The hive voted. It was 40,000 to one, and the one was Kyle.`,`Story time! I got up at 4, made the matcha, put on the cute layers, and it's a no from the queen. Danger around Big Sky is ${W[bl]} today.`])+" Buzz off the steep stuff and don't poke the hive. We're doing brunch.",AVS,GN);
+ else if(buzz&&bl&&bl<3&&bh&&bh[1]>=8)add("bee","ok",`Hiii besties! Skin track's BUZZING and Beehive Basin is the bee's knees! ${bh[1]>=4?inch(bh[1])+" in two days":inch(bh[2])+" this week"} near Big Sky, and danger is ${W[bl]}. ${bl===2?"MODERATE means slides are still possible, so bee smart.":"LOW isn't zero, so bee smart."} Beacon, shovel, probe, buddy. Link in bio.`,"Made-up bee. Snow is measured on Lone Mountain. Ratings are from GNFAC.",GN);
  const br=S.bri,BB=["https://bridgerbowl.com/weather","Bridger report ↗"],fl=bb&&bb.feel!=null?Math.round(bb.feel):null;
  const bad=[];if(bb&&bb.gust>=50)bad.push(`gusts to ${Math.round(bb.gust)} mph`);if(fl!=null&&fl<=-10)bad.push(`it feels like ${fl}°`);if(bb&&bb.hi>=40)bad.push(`a high of ${Math.round(bb.hi)}°`);if(br&&br[2]<1)bad.push("no new snow all week");
  const cs="Made-up character. Snow is measured at Brackett Creek. Weather is a forecast.";
@@ -2235,12 +2311,20 @@ function build(d){
  if(DOG)L.unshift({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#cams","Go look at something useful \u2193"]});
  return L;
 }
-const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Smoondog, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl",corn:"Cornelius Dogg, corn dog",dusty:"Dusty Bowles, crusty local"};
+const NAME={nbr:"Earl E. Riser, your neighbor",cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Smoondog, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl",corn:"Cornelius Dogg, corn dog",dusty:"Dusty Bowles, crusty local"};
 /* ---------- drawing: 48 x 56 fat pixels ---------- */
 const R=(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(a[i],a[i+1],a[i+2],a[i+3])};
 const SK="#f0b98c",K="#111";
 const face=(x,y,t,talk,eye)=>{const bl=t%70<4;R(eye||K,x+3,y+5,2,bl?1:3,x+10,y+5,2,bl?1:3);R("#a03030",x+5,y+11,5,talk&&t%10<5?3:1)};
 const ART={
+ /* bathrobe, slippers, eyebrows, shovel */
+ nbr(t,k){const a=k?Math.round(Math.sin(t*.5)*3):0,h=k&&t%8<4?1:0;
+  R("#f0b98c",15,47,4,6,25,47,4,6);R("#7a4a28",12,52,9,4,23,52,9,4);R("#e8d8b0",13,52,6,1,24,52,6,1);
+  R("#9a2230",10,27,24,21);R("#6a1420",10,33,24,1,10,40,24,1,15,27,1,21,28,27,1,21);R("#fff",19,27,6,5);R("#f0b98c",20,27,4,3);R("#c84050",18,27,2,12,24,27,2,12);R("#3a0a12",10,37,24,2,21,39,2,6);
+  g.save();g.translate(0,-h);R("#f0b98c",14,9,16,18);R("#e89a80",14,18,3,3,27,18,3,3);R("#e8e8e8",11,13,4,8,29,13,4,8,12,11,3,3,29,11,3,3);R("#fff",17,8,1,2,21,7,1,2,25,8,1,2);
+  R("#111",18,16,2,2,24,16,2,2);R("#f4f4f4",15,13,7,2,22,13,7,2,16,15,3,1,25,15,3,1,14,12,2,2,28,12,2,2);R("#d88a6a",20,17,4,4);R("#f4f4f4",17,21,10,2);R("#5a1414",19,23,6,k&&t%10<6?4:1);if(k&&t%10<6)R("#fff",20,23,4,1);g.restore();
+  R("#9a2230",5,28,6,9);R("#f0b98c",5,37,5,4);g.save();g.translate(0,a);R("#9a2230",33,22,6,9);R("#f0b98c",37,18,5,5);R("#8a5a2a",39,4,2,40);R("#c0c8d0",34,42,12,10);R("#8a94a0",34,42,12,2,39,44,2,8);R("#fff",35,50,10,2);g.restore();
+  if(k&&t%14<8)R("#d00000",3,8,2,6,3,16,2,2,7,10,2,5,7,17,2,2)},
  cole(t,k){const s=Math.round(Math.sin(t*.07)*2);g.translate(s,0);
   R("#e2b04a",12,8,22,28);R("#3858b0",15,46,7,10,24,46,7,10);R("#7a4a20",14,54,8,2,24,54,8,2);
   ["#ff3b6b","#ff9a1f","#ffe600","#36c44a","#2f8cff","#9a3cff"].forEach((c,i)=>R(c,12,28+i*3,22,3));R("#fff",21,34,4,4);R("#ff9a1f",22,35,2,2);
@@ -2350,6 +2434,27 @@ const mark=k=>{if(test)return;if(window.sticker)sticker("l"+k.split("-")[0]);see
 /* anyone already seen today counts as met */
 if(window.sticker)Object.keys(seen).forEach(k=>sticker("l"+k.split("-")[0]));
 delete seen["dog-r"];
+/* only two people pop up on their own each day. Everyone else who's around waits in the Locals panel. Laika is a bonus */
+const MAXPOP=2;let pops=[],queue=[];try{const s=JSON.parse(localStorage.getItem("pops"));if(s&&s.d===day())pops=s.p}catch(e){}
+const AVY=x=>["mom","doug","doug2","bee"].includes(x.id)||x.k.startsWith("rusty-bad");
+function lineup(){
+ if(test)return list.map(x=>x.id);
+ const out=list.filter(x=>x.id==="dog").map(x=>x.id),R0=x=>x.id==="nbr"?-3:x.id==="doug"&&/^doug-a\d*[45]/.test(x.k)?-2:x.k==="tow-al"?-1:luck(x.id);let av=pops.some(k=>k[0]==="!"),n=pops.length;
+ /* serious days go first: HIGH danger, then a winter storm alert. After that it's luck, with one avalanche talk at most */
+ for(const x of list.filter(x=>x.id!=="dog"&&!seen[x.k]&&!pops.includes(x.id)&&!pops.includes("!"+x.id)).sort((a,b)=>R0(a)-R0(b))){if(n>=MAXPOP)break;if(AVY(x)){if(av)continue;av=true}out.push(x.id);n++}
+ return out}
+const popped=x=>{if(test||x.id==="dog")return;pops.push((AVY(x)?"!":"")+x.id);try{localStorage.setItem("pops",JSON.stringify({d:day(),p:pops}))}catch(e){}};
+/* each person waits by the part of the page they care about and speaks up when you scroll there. HIGH danger and storm alerts don't wait */
+const SPOT={nbr:"stake",doug:"alerts",mom:"alerts",doug2:"alerts",bee:"alerts",rusty:"avygame",tow:"wxall",polly:"wxall",gus:"cams",bird:"cams",noah:"snowfall",cord:"nordic",cole:"changes",corn:"changes",dusty:"changes",scott:"stake",work:"stake",boss:"stake"};
+const urgent=x=>x.id==="nbr"||x.id==="doug"&&/^doug-a\d*[45]/.test(x.k)||x.k==="tow-al";
+const inView=id=>{const e=$(SPOT[id]);if(!e||!e.getClientRects().length)return true;const b=e.getBoundingClientRect(),v=innerHeight;return b.top<v*.55&&b.bottom>v*.3};
+const playing=()=>!!document.querySelector("canvas.play");
+const nextUp=()=>{
+ if(!test&&playing()||!$("big").hidden)return false;
+ for(const id of queue){const j=list.findIndex(x=>x.id===id);if(j<0||!(test||id==="dog"||urgent(list[j])||inView(id)))continue;queue=queue.filter(q=>q!==id);popped(list[j]);show(j);return true}
+ return false};
+let calmT=0;addEventListener("scroll",()=>{clearTimeout(calmT);calmT=setTimeout(()=>{if(ready&&queue.length&&!open&&$("csp").hidden)nextUp()},450)},{passive:true});
+const nextLabel=()=>{const n=queue.filter(id=>{const x=list.find(x=>x.id===id);return x&&(test||urgent(x))}).length;return n?`Next (${n} more)`:"Got it"};
 const box=$("cst");
 /* the button at the bottom never goes away. It opens everyone you've met, and whoever is around today can be tapped to talk */
 const LO=window.LOCALS||{},met=k=>!!(window.metLocal&&metLocal(k)),label=()=>{$("csc").textContent=`Locals you've met ${Object.keys(LO).filter(met).length}/${Object.keys(LO).length}`};
@@ -2358,21 +2463,21 @@ function meet(o){
  const here=k=>list.findIndex(x=>x.id===k||k==="doug"&&x.id==="doug2"),ks=Object.keys(LO).sort((a,b)=>(here(b)>=0)-(here(a)>=0)||met(b)-met(a));
  P.innerHTML=`<h3>Locals you've met<button type="button" aria-label="Close">X</button></h3><p>${list.length?"Yellow means they're around today. Tap one to hear what they've got to say.":ready?"Nobody's around right now.":"Checking who's around today..."}</p><div class="bkg">${ks.map(k=>{const h=here(k),m=met(k);return h>=0?`<button type="button" data-n="${h}"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>${m?"Here today":"New! Tap to meet"}</small></button>`:m?`<div class="got"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>Not around today</small></div>`:`<div><span>?</span>${k==="dog"?"Very rare":"Right weather needed"}</div>`}).join("")}</div>`;
  P.querySelectorAll("canvas").forEach(c=>{const q=c.getContext("2d");q.imageSmoothingEnabled=false;localArt(q,c.dataset.k,96,72)});
- P.querySelector("h3 button").onclick=()=>{meet(false);$("csc").focus()};P.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>show(+b.dataset.n));P.scrollTop=0;
+ P.querySelector("h3 button").onclick=()=>{meet(false);$("csc").focus()};P.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const x=list[+b.dataset.n];queue=queue.filter(q=>q!==x.id);show(+b.dataset.n)});P.scrollTop=0;
 }
 label();
 function show(n){
  i=n;cur=list[n];let dg=null;if(cur.id==="dog"){cur.t=bark();dg=dogGo();const e=document.querySelector(dg[0]);cur.l=[dg[0],"Go look at something useful "+(e&&e.getBoundingClientRect().top<0?"\u2191":"\u2193")]}t=still?20:0;open=true;meet(false);
  $("csn").textContent=(test?"PREVIEW: ":"")+NAME[cur.id];$("cstx").textContent=cur.t;$("css").textContent=test?"Fake numbers. Not today's conditions.":cur.s;$("csl").href=cur.l[0];$("csl").textContent=cur.l[1];$("csl").onclick=cur.l[0][0]==="#"?()=>{if(dg&&dg[1]){const b=document.querySelector(`#wxt [data-p="${dg[1]}"]`);if(b)b.click()}shut()}:null;
- $("csnx").textContent=n+1<list.length?`Next (${n+1} of ${list.length})`:"Got it";
+ $("csnx").textContent=nextLabel();
  box.classList.toggle("fly",cur.id==="bee");box.classList.add("off");paint();void box.offsetWidth;box.classList.toggle("now",still);box.classList.remove("off");mark(cur.k);label();
  if(!still&&!raf)raf=requestAnimationFrame(loop);
 }
 function shut(){open=false;cur=null;box.classList.add("off");label()}
-$("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("csc").onclick=()=>{if(ready)shown=true;const o=$("csp").hidden;if(o&&open)shut();meet(o)};
+$("csx").onclick=()=>{if(test)queue=[];shut()};$("csnx").onclick=()=>{if(!nextUp())shut()};$("csc").onclick=()=>{if(ready)shown=true;const o=$("csp").hidden;if(o&&open)shut();meet(o)};
 document.addEventListener("visibilitychange",()=>{if(open&&!still&&!raf)raf=requestAnimationFrame(loop)});
 /* ---------- start once every source has answered, or after 10 seconds with whatever is in ---------- */
-const DEMO={dog:{avy:[],b:0,snow:{}},scott:{avy:[],b:0,snow:{bri:[3.2,4,6]}},bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
+const DEMO={neighbor:{avy:[],b:0,snow:{},town:3},dog:{avy:[],b:0,snow:{}},scott:{avy:[],b:0,snow:{bri:[3.2,4,6]}},bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
  good:{avy:[["Bridgers",2],["Hyalite",2],["Big Sky",2],["Cooke City",2]],b:3,snow:{bri:[8,11,15],hya:[7,10,14],big:[9,12,17],cke:[9,12,18]}},
  fun:{avy:[],b:0,snow:{bri:[0,0,1],hya:[0,1,1],big:[0,0,1],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:28,feel:15,cloud:5},{name:"Cooke City",snow:0,gust:58,hi:5,feel:-22,cloud:60}],groom:[{n:"Sourdough",at:"2026-12-23T15:34",trail:"Below Bridge",h:3}]},
  corn:{avy:[["Bridgers",2],["Big Sky",2],["Cooke City",2]],b:2,snow:{},wx:["Bridger Bowl","Big Sky","Cooke City"].map((name,i)=>({name,snow:0,gust:12,hi:48+i,feel:40,cloud:10,t:3,D:{temperature_2m_max:[45,46,47,48+i],temperature_2m_min:[24,25,23,22+i],snowfall_sum:[0,0,0,0]}}))},
@@ -2383,11 +2488,11 @@ if(test){test.chg=test.avy.map(([n,a])=>({n,a,b:test.b}));test.prob=test.avy.map
 window.castGo=()=>{
  if(!ready&&!["avy","chg","snow","wx","nws","groom","prob"].every(k=>k in CD))return;ready=true;
  list=build(test||CD);if(!$("csp").hidden)meet(true);
- if(open){const j=list.findIndex(x=>x.id===cur.id);if(j<0)shut();else{i=j;cur=list[j];$("cstx").textContent=cur.t;$("csnx").textContent=j+1<list.length?`Next (${j+1} of ${list.length})`:"Got it"}return}
- const n=list.findIndex(x=>test||!seen[x.k]);
- if(n>=0&&(!shown||!test)){shown=true;show(n)}
+ if(open){const j=list.findIndex(x=>x.id===cur.id);if(j<0)shut();else{i=j;cur=list[j];$("cstx").textContent=cur.t;$("csnx").textContent=nextLabel()}return}
+ if(!shown||!open&&!pops.length)queue=lineup();
+ if(!open&&$("csp").hidden&&queue.length){shown=true;nextUp()}
  /* met everyone who's around today? open the Locals panel instead, once per visit */
- else{shut();if(!shown&&list.length){shown=true;meet(true)}}
+ else{shut();if(!shown&&list.length&&$("big").hidden){shown=true;meet(true)}}
 };
 setTimeout(()=>{if(!ready){ready=true;castGo()}},1e4);castGo();
 }
