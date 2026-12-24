@@ -1578,6 +1578,76 @@ shop();idle();paint();load();
 <div class="uc"></div>
 </main>
 <footer>Tap Sources in any section to see where the numbers come from.</footer>
+<!-- BRIDGERS -->
+<style>
+/* THE BRIDGERS: the page background, looking up the range from town. Drawn in fat pixels, follows the real sun over Bozeman */
+#brg{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;image-rendering:pixelated;pointer-events:none}
+main>section>.note,footer{background:#ffffe1;color:#000;border:2px outset #fff;padding:6px 9px;box-shadow:2px 2px 0 #000}body>footer{width:fit-content;max-width:calc(100% - 20px);margin:0 auto 70px;padding:6px 9px;text-shadow:none}
+@media(max-width:999px){main{padding-top:104px}}
+@media print{#brg{display:none}}
+</style>
+<canvas id="brg" aria-hidden="true"></canvas>
+<script>
+{
+/* preview any time of day with ?sky=17.2 (hours, Bozeman time) */
+const cv=document.getElementById("brg"),g=cv.getContext("2d"),Q=new URLSearchParams(location.search).get("sky");
+const mt=()=>{const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date()).forEach(q=>p[q.type]=+q.value);return p};
+/* how high the sun is, in degrees, and whether it's past midday */
+function sun(){
+ let n=Date.now();if(Q!==null&&!isNaN(+Q)){const p=mt();n+=(+Q-(p.hour+p.minute/60))*36e5}
+ const r=Math.PI/180,d=n/864e5+2440587.5-2451545,M=(357.529+.98560028*d)*r,q=280.459+.98564736*d,L=(q+1.915*Math.sin(M)+.02*Math.sin(2*M))*r,e=23.439*r,
+ ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dc=Math.asin(Math.sin(e)*Math.sin(L)),h=((18.697374558+24.06570982441908*d)*15-111.04)*r-ra,la=45.68*r;
+ return{el:Math.asin(Math.sin(la)*Math.sin(dc)+Math.cos(la)*Math.cos(dc)*Math.cos(h))/r,pm:Math.sin(h)>0}}
+const hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+/* sun angle, then sky top, sky low, lit snow, shaded snow, timber, foothills */
+const K=(...a)=>[a[0],a.slice(1).map(hx)];
+const NIGHT=K(-14,"#060a28","#16225c","#5a6cab","#34437f","#0e1638","#141d40"),NOON=K(14,"#2f7fd0","#a9daf5","#ffffff","#a9c3e6","#2c5548","#b39a68"),
+PM=[NIGHT,K(-7,"#1b1a56","#b0487e","#8a78b8","#4c4a8a","#17193c","#26234a"),K(-2,"#3d3a8c","#ff8a6a","#ff9fb4","#8a5f9e","#2a2848","#54405a"),K(2.5,"#4a62b4","#ffb27a","#ff9a86","#96699c","#36384a","#8a6450"),K(7,"#3f7cc4","#ffdf9e","#ffe2b8","#a59cc0","#33504a","#ae8c5c"),NOON],
+/* mornings light the far side first, so the town side stays blue until the sun clears the ridge */
+AM=[NIGHT,K(-7,"#1a2060","#a85a78","#5c6aa4","#3c4784","#121a3c","#1c2348"),K(-1,"#3f5ea8","#ffb070","#7f8fc4","#5566a4","#1e2c48","#3c3c58"),K(5,"#4a8ad0","#ffe2ac","#c4d2ee","#8098cc","#2a4650","#8a7a60"),NOON];
+const pal=({el,pm})=>{const P=pm?PM:AM;if(el<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(el<=P[i][0]){const t=(el-P[i-1][0])/(P[i][0]-P[i-1][0]);return P[i][1].map((c,j)=>mix(P[i-1][1][j],c,t))}return P[P.length-1][1]};
+const rnd=(x,y=0)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},ease=t=>t*t*(3-2*t),
+no=(x,s)=>{const i=Math.floor(x),t=ease(x-i);return rnd(i,s)*(1-t)+rnd(i+1,s)*t},no2=(x,y,s)=>{const j=Math.floor(y),t=ease(y-j);return no(x,s+j*7)*(1-t)+no(x,s+j*7+7)*t};
+/* the skyline, left (north) to right (south): Sacagawea, Hardscrabble, Ross, the Ridge, Bridger Peak, Saddle, Baldy, the M */
+const PK=[[-.05,.5],[.05,.72],[.1,.62],[.16,.98],[.2,.8],[.25,.86],[.31,.66],[.37,.8],[.43,.7],[.5,.76],[.57,.88],[.63,.72],[.68,.9],[.71,.76],[.74,.88],[.8,1],[.87,.7],[.94,.42],[1.06,.2]];
+const sky=x=>{let i=1;while(i<PK.length-1&&x>PK[i][0])i++;const a=PK[i-1],b=PK[i],t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*t};
+const M=["#.....#","##...##","###.###","#.###.#","#..#..#","#.....#","#.....#"];
+let sig="";
+function draw(){
+ const vw=innerWidth,vh=cv.clientHeight||innerHeight,wide=vw>=1000,z=wide?4:2,w=Math.ceil(vw/z),h=Math.ceil(vh/z),s=sun(),top=document.querySelector("main").offsetTop,k=[w,h,Math.round(s.el*4),s.pm,wide?0:top].join();
+ if(k===sig)return;sig=k;cv.width=w;cv.height=h;
+ const P=pal(s),im=g.createImageData(w,h),D=im.data,px=(x,y,c)=>{if(x<0||y<0||x>=w||y>=h)return;const i=(y*w+x)*4;D[i]=c[0];D[i+1]=c[1];D[i+2]=c[2];D[i+3]=255};
+ /* wide screens: peaks fill the sides. Phones: they sit in the window under the buttons */
+ const base=wide?h*.8|0:(top+98)/z|0,tall=wide?h*.35:36,gap=(vw-744)/2/z,
+ /* on wide screens the column hides the middle, so squeeze the north end into the left side and Baldy and the M into the right */
+ at=x=>!wide?x/w:x<gap?x/gap*.36:x>w-gap?.6+(x-(w-gap))/gap*.4:.36+(x-gap)/(w-2*gap)*.3;
+ const hz=base-tall*.25;
+ for(let y=0;y<h;y++){const t=Math.max(0,Math.min(1,y/hz)),q=ease(t)*9,b=Math.floor(q),f=q-b;for(let x=0;x<w;x++)px(x,y,mix(P[0],P[1],Math.min(1,(b+(f>((x+y)%2?.75:.35)?1:0))/9)))}
+ const dark=Math.max(0,Math.min(1,(-4-s.el)/8));
+ if(dark>0)for(let i=0;i<w*h/260;i++){const x=rnd(i,1)*w|0,y=rnd(i,2)*hz*.95|0;const j=(y*w+x)*4;px(x,y,mix([D[j],D[j+1],D[j+2]],[255,255,235],dark*(.35+.65*rnd(i,3))))}
+ const u=wide?1:.55;
+ for(let x=0;x<w;x++){const a=at(x),X=x/u,jag=(no(X*.16,11)-.5)*.13+(no(X*.45,12)-.5)*.07,H=(sky(a)+jag)*tall,ty=Math.round(base-H);
+  for(let y=ty;y<h;y++){const d=(y-ty)/u,el=(base-y)/tall,
+   gl=no2(X*.13+d*.05,d*.035,21)-no2(X*.13+1.1+d*.05,d*.035,21)+(no2(X*.4,d*.2,25)-.5)*.35,
+   tree=(.5-el)*1.7+(no2(X*.1,d*.09,31)-.5)*1.1,rock=d<2?0:no2(X*.55,d*.3,41)>.83&&el>.42;
+   px(x,y,tree>rnd(x,y)*.55+.25?mix(P[4],P[3],rnd(x,y+9)>.86?.45:0):rock?mix(P[4],P[3],.45):gl>0?P[2]:P[3])}}
+ /* foothill with the M on it, then pines */
+ const mx=Math.round(wide?w-gap*.42:w*.84),hw=wide?Math.max(34,gap*.5):w*.17,hh=wide?tall*.44:17,hb=wide?base+h*.04:base+3;
+ for(let x=0;x<w;x++){const q=(x-mx)/hw,H=hh*Math.exp(-q*q*1.5)+(no(x*.12/u,51)-.5)*3*u+(wide?0:-2),ty=Math.round(hb-H);for(let y=ty;y<h;y++){const n=no2(x*.2/u,(y-ty)*.25/u,55);px(x,y,n>.62?mix(P[5],P[2],.55):n<.27?mix(P[5],P[4],.6):P[5])}}
+ const ms=wide?Math.max(2,Math.round(hh/20)):1,my=Math.round(hb-hh*.8);
+ for(let y=-1;y<=7*ms;y++)for(let x=-1;x<=7*ms;x++)px(mx-3*ms+x,my+y,mix(P[5],P[4],.55));
+ M.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==="#")for(let i=0;i<ms;i++)for(let j=0;j<ms;j++)px(mx-3*ms+x*ms+i,my+y*ms+j,mix(P[2],[255,255,255],.55))}));
+ const pine=mix(P[4],[0,0,0],.35),ps=wide?1:.5;
+ for(let i=0,x=-4;x<w+6;i++,x+=(5+rnd(i,61)*8)*ps){const ph=Math.round((13+rnd(i,62)*17)*ps),py=Math.round((wide?h*.9:base+8)+rnd(i,63)*7*ps);for(let y=0;y<ph;y++){const r=Math.floor((y%5)*.55*ps+y*.2);for(let q=-r;q<=r;q++)px((x|0)+q,py-ph+y,y%5===0&&q<=0?mix(P[3],pine,.25):pine)}}
+ for(let x=0;x<w;x++)for(let y=Math.round(wide?h*.9:base+7);y<h;y++){const n=y-(wide?h*.9:base+7)-no(x*.05,71)*4;if(n>0)px(x,y,n<2?P[2]:mix(P[3],P[2],(x+y)%2?.35:.5))}
+ /* a few porch lights once it's dark */
+ if(dark>.2)for(let i=0;i<w/9;i++)px(rnd(i,81)*w|0,Math.round((wide?h*.885:base+6)+rnd(i,82)*5),[255,214,110]);
+ g.putImageData(im,0,0)}
+draw();addEventListener("resize",draw);addEventListener("load",draw);setInterval(()=>{if(!document.hidden)draw()},6e4);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
+}
+</script>
+<!-- /BRIDGERS -->
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1890,7 +1960,7 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches&&off;
 const day=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(new Date()),pick=a=>a[Math.floor(Date.parse(day()+"T12:00Z")/864e5)%a.length];
 const W=["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"],GN=["https://www.mtavalanche.com/avalanche-forecast","GNFAC forecast ↗"],AVS="Made-up character. Ratings are from today's GNFAC forecast.";
 const esc=s=>String(s??"").replace(/[<>&]/g,""),and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1],inch=n=>+n.toFixed(1)+'"';
-const DOGQ=new URLSearchParams(location.search).get("cast")==="dog",DOG=DOGQ||Math.random()<.4,DOGF=Math.random()<.5,bark=()=>{const B=["Awooooooooo.","Woo. Woo woo. Awoo?","Borf.","Mrrrrow-woo-woo-woo-woo.","Hrrrmph. *sneeze*","Arararararararoo!","*long, dramatic sigh*","Boof. Boof boof. ...Boof.","Rrrrroooo-roo-roo. Roo.","*sniff sniff sniff* Wuff.","AWOOOO! *tilts head* Awoo.","Mlem."];return B[Math.random()*B.length|0]};
+const DOGQ=new URLSearchParams(location.search).get("cast")==="dog",DOG=DOGQ||Math.random()<.05,bark=()=>{const B=["Awooooooooo.","Woo. Woo woo. Awoo?","Borf.","Mrrrrow-woo-woo-woo-woo.","Hrrrmph. *sneeze*","Arararararararoo!","*long, dramatic sigh*","Boof. Boof boof. ...Boof.","Rrrrroooo-roo-roo. Roo.","*sniff sniff sniff* Wuff.","AWOOOO! *tilts head* Awoo.","Mlem."];return B[Math.random()*B.length|0]};
 /* Laika points at a different part of the page every time: [section, weather tab to open first] */
 const DOGTO=[["#nordic"],["#wxall","stations"],["#avygame"],["#snowfall"],["#alerts"],["#cams"],["#wxall","weather"],["#changes"],["#stake"],["#links"],["#wxall","today"]];
 let dogN=Math.random()*DOGTO.length|0;try{const s=localStorage.getItem("dogto");if(s!==null&&+s>=0)dogN=+s%DOGTO.length}catch(e){}
@@ -1945,8 +2015,8 @@ function build(d){
  if(sn.length>=3&&sn.every(([,n])=>n[2]<2))add("noah","n",pick(["Nobody's had two inches all week, so I'm doing the snow dance. It's been four hours. My knees are toast. Please join me.","No real snow anywhere this week. I burned my old skis, washed my car and left the windows down. Your turn."]),"Made-up character. Snow is measured at the stakes.",["#snowfall","See the forecast \u2193"]);
  /* Scott: 3 inches in the Bridgers and FLMR always got two feet */
  if(S.bri&&S.bri[0]>=3)add("scott","s",pick([`Bridger got ${inch(S.bri[0])}? That's cute. FLMR got TWO FEET.`,`Oh, you skied the ${inch(S.bri[0])} at Bridger? Shoulda been at FLMR. Two feet. Nobody there.`,`${inch(S.bri[0])} in the Bridgers means FLMR got two feet. It's just math.`]),"Made-up character. Only the Bridger number is real. FLMR did not report two feet.",["#stake","See the stakes \u2191"]);
- /* the dog comes and goes at random and knows nothing */
- if(DOG)L[DOGF?"unshift":"push"]({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#cams","Go look at something useful \u2193"]});
+ /* the dog is a rare find, about 1 visit in 20. She goes first and knows nothing */
+ if(DOG)L.unshift({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#cams","Go look at something useful \u2193"]});
  return L;
 }
 const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Scott, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
@@ -2054,7 +2124,7 @@ const LO=window.LOCALS||{},met=k=>!!(window.metLocal&&metLocal(k)),label=()=>{$(
 function meet(o){
  const P=$("csp");P.hidden=!o;$("csc").setAttribute("aria-expanded",o);label();if(!o)return;
  const here=k=>list.findIndex(x=>x.id===k||k==="doug"&&x.id==="doug2"),ks=Object.keys(LO).sort((a,b)=>(here(b)>=0)-(here(a)>=0)||met(b)-met(a));
- P.innerHTML=`<h3>Locals you've met<button type="button" aria-label="Close">X</button></h3><p>${list.length?"Yellow means they're around today. Tap one to hear what they've got to say.":ready?"Nobody's around right now.":"Checking who's around today..."}</p><div class="bkg">${ks.map(k=>{const h=here(k),m=met(k);return h>=0?`<button type="button" data-n="${h}"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>${m?"Here today":"New! Tap to meet"}</small></button>`:m?`<div class="got"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>Not around today</small></div>`:`<div><span>?</span>${k==="dog"?"Shows up whenever":"Right weather needed"}</div>`}).join("")}</div>`;
+ P.innerHTML=`<h3>Locals you've met<button type="button" aria-label="Close">X</button></h3><p>${list.length?"Yellow means they're around today. Tap one to hear what they've got to say.":ready?"Nobody's around right now.":"Checking who's around today..."}</p><div class="bkg">${ks.map(k=>{const h=here(k),m=met(k);return h>=0?`<button type="button" data-n="${h}"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>${m?"Here today":"New! Tap to meet"}</small></button>`:m?`<div class="got"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>Not around today</small></div>`:`<div><span>?</span>${k==="dog"?"Very rare":"Right weather needed"}</div>`}).join("")}</div>`;
  P.querySelectorAll("canvas").forEach(c=>{const q=c.getContext("2d");q.imageSmoothingEnabled=false;localArt(q,c.dataset.k,96,72)});
  P.querySelector("h3 button").onclick=()=>{meet(false);$("csc").focus()};P.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>show(+b.dataset.n));P.scrollTop=0;
 }
