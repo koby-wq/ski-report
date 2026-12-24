@@ -117,7 +117,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <script>window.TK={};window.tick=function(){const o=["powder","shovel","alert","avy","cc","event","now","wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <div class="pow" id="pow" role="status" hidden></div>
 <nav>
-<a href="#stake">Stake</a><a href="#today">Today</a><a href="#cams">Cams</a><a href="#weather">Detailed weather</a><a href="#nordic">Nordic</a>
+<a href="#stake">Stake</a><a href="#changes">DOD change</a><a href="#cams">Cams</a><a href="#weather">Detailed weather</a><a href="#nordic">Nordic</a>
 </nav>
 <main>
 
@@ -664,7 +664,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <h2>What changed since yesterday</h2>
 <div class="card">
 <div class="hu chg"><p id="chs"><b>New snow:</b> checking…</p><p id="cha"><b>Avalanche:</b> checking…</p><p id="cht"><b>Temps:</b> checking…</p><p id="chg"><b>Grooming:</b> checking…</p></div>
-<details class="src"><summary>Sources</summary><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Grooming:</b> trails groomed in the last 24 hours, from Nordic Pulse. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
+<details class="src"><summary>Sources</summary><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Grooming:</b> trails groomed in the last 24 hours, from Nordic Pulse. The town trails and Sourdough always show, with the last time they were groomed. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
 </div>
 </section>
 <script>
@@ -696,8 +696,12 @@ fetch("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets
 fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
  const now=Date.parse(new Date().toLocaleString("sv-SE",{timeZone:TZ}).replace(" ","T")+"Z"),E=Object.entries(G),old=Math.min(...E.map(([,a])=>+new Date(a.checked))),hr=t=>{const d=new Date(t+"Z");return(new Date(now).toISOString().slice(0,10)===t.slice(0,10)?"today ":"yesterday ")+d.toLocaleString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"})};
  if(Date.now()-old>20*36e5)throw 0;
- const N=E.map(([n,a])=>{const T=a.trails.filter(t=>t.at&&now-Date.parse(t.at+"Z")<864e5);return{n,k:T.length,of:a.trails.length,last:T.map(t=>t.at).sort().pop(),T}}).filter(a=>a.k).sort((a,b)=>a.last<b.last?1:-1);
- $("chg").innerHTML="<b>Fresh grooming:</b> "+(N.length?N.map(a=>`<br><b style="color:#000">${esc(a.n)}</b>, ${a.k===a.of?"everything":a.k<3?esc(and(a.T.map(t=>t.name))):a.k+" of "+a.of+" trails"}, ${hr(a.last)}`).join(""):"nothing new in the last 24 hours.")+`<br><small>Grooming checked ${new Date(old).toLocaleString("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"2-digit"})}.</small>`;
+ /* town trails and Sourdough always show, even when the last pass is older than 24 hours */
+ const PIN=["Sourdough","Lindley","Golf Course","Highland Glen / Painted Hills"],ago=t=>new Date(t+"Z").toLocaleString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+ const what=(T,of)=>T.length===of?"everything":T.length<3?esc(and(T.map(t=>t.name))):T.length+" of "+of+" trails",row=(n,s)=>`<br><b style="color:#000">${esc(n)}</b>, ${s}`;
+ const A=E.map(([n,a])=>{const T=a.trails.filter(t=>t.at),last=T.map(t=>t.at).sort().pop()||"",new24=now-Date.parse(last+"Z")<864e5,end=new24?now:Date.parse(last+"Z");return{n,last,new24,of:a.trails.length,T:T.filter(t=>end-Date.parse(t.at+"Z")<864e5)}}).sort((a,b)=>a.last<b.last?1:-1);
+ const N=A.filter(a=>a.new24),P=A.filter(a=>!a.new24&&PIN.includes(a.n));
+ $("chg").innerHTML="<b>Fresh grooming:</b> "+(N.length?"":"nothing new in the last 24 hours.")+N.map(a=>row(a.n,`${what(a.T,a.of)}, ${hr(a.last)}`)).join("")+P.map(a=>row(a.n,a.last?`last groomed ${ago(a.last)} (${what(a.T,a.of)})`:"no grooming logged yet")).join("")+`<br><small>Grooming checked ${new Date(old).toLocaleString("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"2-digit"})}.</small>`;
 }).catch(()=>{$("chg").innerHTML='<b>Fresh grooming:</b> no recent copy to compare. <a href="#nordic">See the live maps</a>.'});
 }
 </script>
