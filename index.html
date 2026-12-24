@@ -91,7 +91,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
 #spots small{display:block;font:bold 12px "Courier New",monospace;margin-top:3px}
 @media(max-width:480px){nav{padding:6px 4px;gap:3px;justify-content:space-between}nav a{padding:7px 4px;font-size:11.5px}}
-.chg p{margin:0;padding:7px 0;border-top:1px dotted #999}.chg p:first-child{border:0;padding-top:0}.chg p:last-child{padding-bottom:0}.chg b:first-child{color:#000080}
+.stars{color:#e00000;font-size:18px;letter-spacing:1px;line-height:1;vertical-align:-1px}.stars i{color:#c8c8c8;font-style:normal}.chg .ugh{color:#d00000}.chg p{margin:0;padding:7px 0;border-top:1px dotted #999}.chg p:first-child{border:0;padding-top:0}.chg p:last-child{padding-bottom:0}.chg b:first-child{color:#000080}
 .pow{background:#ff00ff;color:#ff0;border:4px ridge #ff0;margin:0;padding:10px 12px;text-align:center;font:bold 20px/1.25 Verdana,Tahoma,sans-serif;text-shadow:2px 2px 0 #000;cursor:pointer}.pow[hidden]{display:none}.pow small{display:block;font-size:13px;color:#fff}
 .pow.go{animation:pow 1s steps(1) 8}@keyframes pow{50%{background:#0000ff;color:#fff}}
 .mq.wild{background:#ff00ff;color:#ff0;font-size:20px;padding:7px 0}
@@ -677,8 +677,8 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <section id="changes">
 <h2>What changed since yesterday</h2>
 <div class="card">
-<div class="hu chg"><p id="chbri"><b>Bridger Bowl:</b> checking…</p><p id="chbig"><b>Big Sky Resort:</b> checking…</p><p id="chs"><b>New snow:</b> checking…</p><p id="cha"><b>Avalanche:</b> checking…</p><p id="cht"><b>Temps:</b> checking…</p><p id="chg"><b>Grooming:</b> checking…</p></div>
-<details class="src"><summary>Sources</summary><p><b>Bridger Bowl and Big Sky Resort:</b> an automatic guess from nearby SNOTEL snow readings and today's forecast. Nobody skied it first, and it doesn't know about lift or terrain closures.</p><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Grooming:</b> the last pass at each area, from Nordic Pulse. Green is today, yellow is yesterday, orange is older. The trail count covers the 24 hours up to that last pass. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
+<div class="hu chg"><p id="chs"><b>New snow:</b> checking…</p><p id="cha"><b>Avalanche:</b> checking…</p><p id="cht"><b>Temps:</b> checking…</p><p id="chg"><b>Grooming:</b> checking…</p><p id="chbri"><b>Bridger Bowl:</b> checking…</p><p id="chbig"><b>Big Sky Resort:</b> checking…</p></div>
+<details class="src"><summary>Sources</summary><p><b>Bridger Bowl and Big Sky Resort:</b> an automatic guess from nearby SNOTEL snow readings and today's forecast. Stars go up with fresh snow and drop for slush, gales or brutal cold. Nobody skied it first, and it doesn't know about lift or terrain closures.</p><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Grooming:</b> the last pass at each area, from Nordic Pulse. Green is today, yellow is yesterday, orange is older. The trail count covers the 24 hours up to that last pass. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
 </div>
 </section>
 <script>
@@ -693,7 +693,10 @@ window.resorts=()=>{
   if(n)s=n[0]>=8?`Probably deep, with ${i(n[0])} in the last 24 hours`:n[0]>=4?`Probably soft and fun, with ${i(n[0])} in the last 24 hours`:n[1]>=4?`Probably soft but chopped up, with ${i(n[1])} over the last two days`:warm?"Probably firm early and slushy by afternoon":n[0]>=1?`Probably firm groomers with a fresh ${i(n[0])} on top`:n[2]>=4?`Probably packed powder, with ${i(n[2])} this week but nothing new to speak of today`:n[2]>=1?`Probably firm, with only ${i(n[2])} of new snow all week`:"Probably firm and skied out, with no new snow all week";
   if(!s&&!x){$(id).innerHTML=`<b>${name}:</b> not enough data to guess right now.`;continue}
   const m=[],bb=k==="bri"&&CD.bb&&CD.bb.surface[0],wk=k==="bri"&&CD.bbw?CD.bbw.reduce((q,v)=>q+v.snow,0):0;if(bb&&n&&n[1]<4)s=`Probably ${esc(bb.toLowerCase())}, going by Bridger's own report${wk>=1?`, with ${i(wk)} in the last week`:""}`;if(x){if(x.gust>=35)m.push(`gusts to ${R(x.gust)} mph`);if(x.feel<=5)m.push(`a feels-like of ${R(x.feel)}°`);if(x.snow>=1)m.push(`${i(x.snow)} more forecast today`);if(warm&&n&&n[1]>=4)m.push("snow getting heavy as it warms up");if(!m.length)m.push(x.cloud!=null&&x.cloud<45?"good light":`a high of ${R(x.hi)}°`)}
-  $(id).innerHTML=`<b>${name}:</b> ${s||"No snow reading right now"}${m.length?(s?", plus ":", but expect ")+and(m):""}.`;
+  /* stars: fresh snow first, then the week, minus one for slush, a gale or brutal cold */
+  const wkT=Math.max(wk,n?n[2]:0),st=n?Math.max(1,(n[0]>=8?5:n[0]>=4||n[1]>=4?4:wkT>=12?4:wkT>=4?3:wkT>=1?2:1)-(warm||(x&&(x.gust>=50||x.feel<=-20))?1:0)):0;
+  const cold=x&&x.feel<=0,wind=x&&x.gust>=35,tail=(st?` <span class="stars" role="img" aria-label="${st} out of 5 stars">${"\u2605".repeat(st)}<i>${"\u2605".repeat(5-st)}</i></span>`:"")+(cold||wind?` ${cold?"\u{1F976}":""}${wind?"\u{1F4A8}":""} <b class="ugh">${cold&&wind?"Cold and windy, so it'll be unpleasant.":cold?"Cold enough to be unpleasant.":"Windy enough to be unpleasant."}</b>`:"");
+  $(id).innerHTML=`<b>${name}:</b>${tail}<br>${s||"No snow reading right now"}${m.length?(s?", plus ":", but expect ")+and(m):""}.`;
  }
 };
 /* new snow: handed over by the snow stakes once they load */
@@ -710,7 +713,8 @@ fetch(`https://api.avalanche.org/v2/public/products?avalanche_center_id=GNFAC&da
  cast("chg",now.filter(q=>q.b).map(q=>({n:q.n,a:q.a.l,b:q.b.l})));
  if(!now.length){$("cha").innerHTML="<b>Avalanche:</b> today's report isn't posted yet, so there's nothing to compare.";return}
  const cmp=now.filter(q=>q.b),mv=cmp.filter(q=>q.a.l!==q.b.l),same=cmp.filter(q=>q.a.l===q.b.l),no=Q.filter(q=>!q.a||!q.b),by={};same.forEach(q=>(by[q.a.l]=by[q.a.l]||[]).push(q.n));
- $("cha").innerHTML="<b>Avalanche:</b> "+mv.map(q=>`${q.n} went ${q.a.l>q.b.l?"UP":"down"} from ${W[q.b.l]} to <span class="pill ${["","p0","p1","p2","p3","p5"][q.a.l]}" style="margin:0">${W[q.a.l]}</span>.`).join(" ")+(same.length?` ${mv.length?"":"No change. "}${Object.entries(by).map(([l,n])=>`${and(n)} still ${W[l]}.`).join(" ")}`:"")+(no.length?` Can't compare ${and(no.map(q=>q.n))}.`:"");
+ const wd=l=>l>=3?`<span class="pill ${["","p0","p1","p2","p3","p5"][l]}" style="margin:0">${W[l]}</span>`:`<b style="color:#000">${W[l]}</b>`;
+ $("cha").innerHTML="<b>Avalanche:</b> "+mv.map(q=>`${q.n} went ${q.a.l>q.b.l?"UP":"down"} from ${wd(q.b.l)} to ${wd(q.a.l)}.`).join(" ")+(same.length?` ${mv.length?"":"No change. "}${Object.entries(by).map(([l,n])=>`${and(n)} still ${wd(+l)}.`).join(" ")}`:"")+(no.length?` Can't compare ${and(no.map(q=>q.n))}.`:"");
 }).catch(()=>{cast("chg",null);$("cha").innerHTML='<b>Avalanche:</b> couldn\'t compare ratings. <a href="https://www.mtavalanche.com/avalanche-forecast">Check GNFAC ↗</a>'});
 /* temps: measured now against the same hour yesterday */
 const TS=[["Bridger",365],["Hyalite",754],["Big Sky",590],["Cooke City",480],["Emigrant",635]];
