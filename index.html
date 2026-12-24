@@ -90,7 +90,7 @@ footer{text-align:center;color:#fff;font:12px "Courier New",monospace;padding:20
 details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verdana,sans-serif}
 .stwrap{overflow:auto;max-height:min(560px,75vh);background:#fff;color:#000;border:2px inset #fff;-webkit-overflow-scrolling:touch}
 #spots small{display:block;font:bold 12px "Courier New",monospace;margin-top:3px}
-@media(max-width:480px){nav{padding:6px 5px;gap:3px}nav a{padding:6px 5px}}
+@media(max-width:480px){nav{padding:6px 4px;gap:3px;justify-content:space-between}nav a{padding:7px 4px;font-size:11.5px}}
 .chg p{margin:0;padding:7px 0;border-top:1px dotted #999}.chg p:first-child{border:0;padding-top:0}.chg p:last-child{padding-bottom:0}.chg b:first-child{color:#000080}
 .pow{background:#ff00ff;color:#ff0;border:4px ridge #ff0;margin:0;padding:10px 12px;text-align:center;font:bold 20px/1.25 Verdana,Tahoma,sans-serif;text-shadow:2px 2px 0 #000;cursor:pointer}.pow[hidden]{display:none}.pow small{display:block;font-size:13px;color:#fff}
 .pow.go{animation:pow 1s steps(1) 8}@keyframes pow{50%{background:#0000ff;color:#fff}}
@@ -106,6 +106,9 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .st thead .nm{z-index:3}
 .st .nm small{display:block;font-weight:400;color:#444;font-size:11.5px}
 .st .gp td,.st .gp th{background:#000080;color:#fff;border-right-color:#000080}
+.wxt{padding:8px}#fulltable{scroll-margin-top:60px}.wxt button{flex:1 1 40%}@media(min-width:600px){.wxt button{flex:1}}
+.gp0,.gp1,.gp2,.gpx{display:inline-block;min-width:58px;text-align:center;font:bold 11.5px Tahoma,Verdana,sans-serif;padding:1px 5px;border:1px solid #000;margin:2px 6px 2px 0;color:#000}.gp0{background:#00ff00}.gp1{background:#ffff00}.gp2{background:#ff9900}.gpx{background:#d0d0d0;color:#444}
+.hubtn a .gp0,.hubtn a .gp1,.hubtn a .gp2,.hubtn a .gpx{min-width:0;margin:0 0 0 6px}
 </style>
 </head>
 <body>
@@ -114,10 +117,10 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <p id="now">Live from each source</p>
 </header>
 <div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
-<script>window.TK={};window.tick=function(){const o=["powder","shovel","alert","avy","cc","event","now","wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
+<script>window.CD={};window.cast=(k,v)=>{CD[k]=v;try{window.resorts&&resorts();window.castGo&&castGo()}catch(e){console.error(e)}};window.TK={};window.tick=function(){const o=["powder","now",TK.gust?"gust":"wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <div class="pow" id="pow" role="status" hidden></div>
 <nav>
-<a href="#stake">Stake</a><a href="#changes">DOD change</a><a href="#cams">Cams</a><a href="#weather">Detailed weather</a><a href="#nordic">Nordic</a>
+<a href="#stake">Stake</a><a href="#changes">DOD change</a><a href="#wxall">Weather</a><a href="#fulltable">Station table</a><a href="#cams">Cams</a><a href="#nordic">Nordic</a>
 </nav>
 <main>
 
@@ -663,16 +666,28 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <section id="changes">
 <h2>What changed since yesterday</h2>
 <div class="card">
-<div class="hu chg"><p id="chs"><b>New snow:</b> checking…</p><p id="cha"><b>Avalanche:</b> checking…</p><p id="cht"><b>Temps:</b> checking…</p><p id="chg"><b>Grooming:</b> checking…</p></div>
-<details class="src"><summary>Sources</summary><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Grooming:</b> trails groomed in the last 24 hours, from Nordic Pulse. The town trails and Sourdough always show, with the last time they were groomed. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
+<div class="hu chg"><p id="chbri"><b>Bridger Bowl:</b> checking…</p><p id="chbig"><b>Big Sky Resort:</b> checking…</p><p id="chs"><b>New snow:</b> checking…</p><p id="cha"><b>Avalanche:</b> checking…</p><p id="cht"><b>Temps:</b> checking…</p><p id="chg"><b>Grooming:</b> checking…</p></div>
+<details class="src"><summary>Sources</summary><p><b>Bridger Bowl and Big Sky Resort:</b> an automatic guess from nearby SNOTEL snow readings and today's forecast. Nobody skied it first, and it doesn't know about lift or terrain closures.</p><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Grooming:</b> the last pass at each area, from Nordic Pulse. Green is today, yellow is yesterday, orange is older. The trail count covers the 24 hours up to that last pass. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
 </div>
 </section>
 <script>
 {
 const $=i=>document.getElementById(i),TZ="America/Denver",esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dd=(o,d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(+d+o*864e5)),and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+/* one-sentence guess at the skiing: measured snow from the stakes plus today's forecast */
+window.resorts=()=>{
+ if(!("snow" in CD&&"wx" in CD))return;
+ for(const[id,k,w,name]of[["chbri","bri","Bridger","Bridger Bowl"],["chbig","big","Big Sky","Big Sky Resort"]]){
+  const n=(CD.snow||{})[k],x=(CD.wx||[]).find(q=>q.name.startsWith(w)),i=v=>+v.toFixed(1)+'"',R=Math.round,warm=x&&x.hi>=38;let s;
+  if(n)s=n[0]>=8?`Probably deep, with ${i(n[0])} in the last 24 hours`:n[0]>=4?`Probably soft and fun, with ${i(n[0])} in the last 24 hours`:n[1]>=4?`Probably soft but chopped up, with ${i(n[1])} over the last two days`:warm?"Probably firm early and slushy by afternoon":n[0]>=1?`Probably firm groomers with a fresh ${i(n[0])} on top`:n[2]>=4?`Probably packed powder, with ${i(n[2])} this week but nothing new to speak of today`:n[2]>=1?`Probably firm, with only ${i(n[2])} of new snow all week`:"Probably firm and skied out, with no new snow all week";
+  if(!s&&!x){$(id).innerHTML=`<b>${name}:</b> not enough data to guess right now.`;continue}
+  const m=[];if(x){if(x.gust>=35)m.push(`gusts to ${R(x.gust)} mph`);if(x.feel<=5)m.push(`a feels-like of ${R(x.feel)}°`);if(x.snow>=1)m.push(`${i(x.snow)} more forecast today`);if(warm&&n&&n[1]>=4)m.push("snow getting heavy as it warms up");if(!m.length)m.push(x.cloud!=null&&x.cloud<45?"good light":`a high of ${R(x.hi)}°`)}
+  $(id).innerHTML=`<b>${name}:</b> ${s||"No snow reading right now"}${m.length?(s?", plus ":", but expect ")+and(m):""}.`;
+ }
+};
 /* new snow: handed over by the snow stakes once they load */
 window.snowChanged=(S,D)=>{
+ cast("snow",Object.fromEntries([["bri",365],["hya",754],["big",590],["cke",480]].filter(([,i])=>D[i]).map(([k,i])=>[k,D[i].n])));
  const have=S.filter(s=>D[s[1]]),miss=S.filter(s=>!D[s[1]]).map(s=>s[0]),up=have.filter(s=>D[s[1]].n[0]>=.1).sort((a,b)=>D[b[1]].n[0]-D[a[1]].n[0]);
  $("chs").innerHTML="<b>New snow:</b> "+(!have.length?"couldn't reach the stations right now.":up.length?and(up.map(s=>`${s[0]} <span class="hi">${+D[s[1]].n[0].toFixed(1)}"</span>`))+(up.length<have.length?". Nothing measurable elsewhere.":"."):"nothing measurable in the last 24 hours.")+(have.length&&miss.length?` No reading from ${and(miss)}.`:"");
 };
@@ -681,10 +696,11 @@ const W=["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"],AZ=[["Bridger Rang
 fetch(`https://api.avalanche.org/v2/public/products?avalanche_center_id=GNFAC&date_start=${dd(-2)}&date_end=${dd(1)}`,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(L=>{
  const F=L.filter(p=>p.product_type==="forecast"&&p.danger_rating>=1&&p.danger_rating<=5&&p.published_time).map(p=>({l:p.danger_rating,z:(p.forecast_zone||[]).map(z=>z.name),t:+new Date(p.published_time+(/Z$|[+-]\d\d:?\d\d$/.test(p.published_time)?"":"Z"))})).sort((a,b)=>b.t-a.t);
  const on=(z,o)=>F.find(p=>p.z.includes(z)&&dd(0,p.t)===dd(o)),Q=AZ.map(([z,n])=>({n,a:on(z,0),b:on(z,-1)})),now=Q.filter(q=>q.a);
+ cast("chg",now.filter(q=>q.b).map(q=>({n:q.n,a:q.a.l,b:q.b.l})));
  if(!now.length){$("cha").innerHTML="<b>Avalanche:</b> today's report isn't posted yet, so there's nothing to compare.";return}
  const cmp=now.filter(q=>q.b),mv=cmp.filter(q=>q.a.l!==q.b.l),same=cmp.filter(q=>q.a.l===q.b.l),no=Q.filter(q=>!q.a||!q.b),by={};same.forEach(q=>(by[q.a.l]=by[q.a.l]||[]).push(q.n));
  $("cha").innerHTML="<b>Avalanche:</b> "+mv.map(q=>`${q.n} went ${q.a.l>q.b.l?"UP":"down"} from ${W[q.b.l]} to <span class="pill ${["","p0","p1","p2","p3","p5"][q.a.l]}" style="margin:0">${W[q.a.l]}</span>.`).join(" ")+(same.length?` ${mv.length?"":"No change. "}${Object.entries(by).map(([l,n])=>`${and(n)} still ${W[l]}.`).join(" ")}`:"")+(no.length?` Can't compare ${and(no.map(q=>q.n))}.`:"");
-}).catch(()=>{$("cha").innerHTML='<b>Avalanche:</b> couldn\'t compare ratings. <a href="https://www.mtavalanche.com/avalanche-forecast">Check GNFAC ↗</a>'});
+}).catch(()=>{cast("chg",null);$("cha").innerHTML='<b>Avalanche:</b> couldn\'t compare ratings. <a href="https://www.mtavalanche.com/avalanche-forecast">Check GNFAC ↗</a>'});
 /* temps: measured now against the same hour yesterday */
 const TS=[["Bridger",365],["Hyalite",754],["Big Sky",590],["Cooke City",480],["Emigrant",635]];
 fetch("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+TS.map(s=>s[1]+":MT:SNTL").join(",")+`&elements=TOBS&duration=HOURLY&beginDate=${dd(-2)}&endDate=${dd(1)}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{
@@ -694,15 +710,63 @@ fetch("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets
 }).catch(()=>{$("cht").innerHTML="<b>Temps:</b> couldn't compare station temps right now."});
 /* grooming: from grooming.json, saved by the Update grooming job. Times are Mountain time. */
 fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
- const now=Date.parse(new Date().toLocaleString("sv-SE",{timeZone:TZ}).replace(" ","T")+"Z"),E=Object.entries(G),old=Math.min(...E.map(([,a])=>+new Date(a.checked))),hr=t=>{const d=new Date(t+"Z");return(new Date(now).toISOString().slice(0,10)===t.slice(0,10)?"today ":"yesterday ")+d.toLocaleString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"})};
+ const now=Date.parse(new Date().toLocaleString("sv-SE",{timeZone:TZ}).replace(" ","T")+"Z"),E=Object.entries(G),old=Math.min(...E.map(([,a])=>+new Date(a.checked)));
  if(Date.now()-old>20*36e5)throw 0;
- /* town trails and Sourdough always show, even when the last pass is older than 24 hours */
- const PIN=["Sourdough","Lindley","Golf Course","Highland Glen / Painted Hills"],ago=t=>new Date(t+"Z").toLocaleString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
- const what=(T,of)=>T.length===of?"everything":T.length<3?esc(and(T.map(t=>t.name))):T.length+" of "+of+" trails",row=(n,s)=>`<br><b style="color:#000">${esc(n)}</b>, ${s}`;
- const A=E.map(([n,a])=>{const T=a.trails.filter(t=>t.at),last=T.map(t=>t.at).sort().pop()||"",new24=now-Date.parse(last+"Z")<864e5,end=new24?now:Date.parse(last+"Z");return{n,last,new24,of:a.trails.length,T:T.filter(t=>end-Date.parse(t.at+"Z")<864e5)}}).sort((a,b)=>a.last<b.last?1:-1);
- const N=A.filter(a=>a.new24),P=A.filter(a=>!a.new24&&PIN.includes(a.n));
- $("chg").innerHTML="<b>Fresh grooming:</b> "+(N.length?"":"nothing new in the last 24 hours.")+N.map(a=>row(a.n,`${what(a.T,a.of)}, ${hr(a.last)}`)).join("")+P.map(a=>row(a.n,a.last?`last groomed ${ago(a.last)} (${what(a.T,a.of)})`:"no grooming logged yet")).join("")+`<br><small>Grooming checked ${new Date(old).toLocaleString("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"2-digit"})}.</small>`;
-}).catch(()=>{$("chg").innerHTML='<b>Fresh grooming:</b> no recent copy to compare. <a href="#nordic">See the live maps</a>.'});
+ /* pills: green today, yellow yesterday, orange older, gray nothing logged */
+ const days=t=>Math.round((Date.parse(new Date(now).toISOString().slice(0,10))-Date.parse(t.slice(0,10)))/864e5),f=(t,o)=>new Date(t+"Z").toLocaleString("en-US",{timeZone:"UTC",...o});
+ const pill=t=>{if(!t)return'<span class="gpx">NONE YET</span>';const n=Math.max(0,days(t));return`<span class="gp${Math.min(n,2)}">${n?f(t,n<7?{weekday:"short"}:{month:"short",day:"numeric"}).toUpperCase():"TODAY"}</span>`};
+ const what=(T,of)=>T.length===of?"everything":T.length<3?esc(and(T.map(t=>t.name))):T.length+" of "+of+" trails";
+ const A=E.map(([n,a])=>{const T=a.trails.filter(t=>t.at),last=T.map(t=>t.at).sort().pop()||"";return{n,last,of:a.trails.length,T:T.filter(t=>Date.parse(last+"Z")-Date.parse(t.at+"Z")<864e5)}}).sort((a,b)=>a.last<b.last?1:-1);
+ const SL={"Lindley":"BSF-Sunset-Hills","Highland Glen / Painted Hills":"BSF-Highland-Glen","Golf Course":"BSF-Bridger-Creek","Sourdough":"BSF-Sourdough","Hyalite":"BSF-Hyalite","Crosscut":"Crosscut-Nordic-Ski","Lone Mountain Ranch":"Lone-Mountain-Ranch","West Yellowstone Rendezvous":"West-Yellowstone","West Yellowstone Boundary":"Boundary-Trail"};
+ const tag=()=>A.forEach(a=>document.querySelectorAll(`#nordic .hubtn a[href$="/${SL[a.n]}"]`).forEach(e=>{if(!e.querySelector("span"))e.insertAdjacentHTML("beforeend",pill(a.last))}));
+ document.readyState==="loading"?addEventListener("DOMContentLoaded",tag):tag();
+ $("chg").innerHTML="<b>Grooming, freshest first:</b>"+A.map(a=>`<br>${pill(a.last)}<b style="color:#000">${esc(a.n)}</b>, ${a.last?f(a.last,{hour:"numeric",minute:"2-digit"})+", "+what(a.T,a.of):"no grooming logged"}`).join("")+`<br><small>Grooming checked ${new Date(old).toLocaleString("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"2-digit"})}.</small>`;
+}).catch(()=>{$("chg").innerHTML='<b>Grooming:</b> no recent copy to compare. <a href="#nordic">See the live maps</a>.'});
+}
+</script>
+
+<section id="wxall">
+<h2>Weather</h2>
+<div class="card"><div class="chips wxt" id="wxt"><button type="button" data-p="today" aria-pressed="true">Today's forecast</button><button type="button" data-p="snowfall" aria-pressed="false">Snow forecast</button><button type="button" data-p="weather" aria-pressed="false">Detailed forecast</button><button type="button" data-p="stations" aria-pressed="false">Recent weather</button></div></div>
+<div class="wxp" id="today">
+<div class="card">
+<div class="clk" id="clk"></div>
+<div class="sum" id="sum">Loading forecast…</div>
+<table class="wx"><thead><tr><th>Area</th><th>Now</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
+<details class="src"><summary>Sources</summary><p><b>Temps, wind and sky:</b> Open-Meteo, which picks the best weather models for each spot. This is a forecast, including the Now column, not a thermometer reading.</p><p><b>Snow:</b> NOAA National Blend of Models.</p><p><b>Elevations:</b> USGS ground elevation at each forecast point.</p><p class="sl"><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a> <a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA NBM ↗</a></p></details>
+</div>
+</div>
+<div class="wxp" id="snowfall" hidden>
+<div class="card">
+<div class="legend"><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
+<div id="snowcharts"><div class="snowrow">Loading…</div></div>
+<details class="src"><summary>Sources</summary><p>NOAA National Blend of Models, delivered by Open-Meteo. Bars are forecast snowfall in inches by day, on the same scale for every area. These are the same points as the weather table.</p><p class="sl"><a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA NBM ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></p></details>
+</div>
+</div>
+<div class="wxp" id="weather" hidden>
+<div class="card">
+<div class="chips" id="spots"></div>
+<iframe id="windy" title="Windy forecast" style="height:640px" loading="lazy"></iframe>
+<details class="src"><summary>Sources</summary><p id="spotcap"></p><p><b>Map and hourly forecast:</b> Windy, using the European ECMWF model. The model smooths out steep terrain, so expect high peaks to run colder and windier than shown.</p><p><b>Elevations:</b> USGS ground elevation at each pin.</p><p class="sl"><a id="nws" href="#">NWS forecast for this spot ↗</a> <a href="https://www.windy.com/">Windy ↗</a></p></details>
+</div>
+<p class="note">Tap a spot to switch the forecast. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
+</div>
+<div class="wxp" id="stations" hidden>
+<div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
+<details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">Weather info page ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
+<details class="card more" id="fulltable"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Recent weather station table"><p class="stmsg">Loading station table…</p></div>
+<div class="cap"><span>Swipe sideways, station names stay put</span></div>
+</details>
+</div>
+</section>
+<script>
+{
+/* weather tabs. Links to a tab, or to the full station table inside one, open it first. */
+const tabs=[...document.querySelectorAll("#wxt button")],pane=id=>tabs.forEach(b=>{const a=b.dataset.p===id;b.setAttribute("aria-pressed",a);document.getElementById(b.dataset.p).hidden=!a});
+tabs.forEach(b=>b.onclick=()=>pane(b.dataset.p));
+const open=id=>{const e=id&&document.getElementById(id),p=e&&e.closest(".wxp");if(!p)return;pane(p.id);if(e.tagName==="DETAILS")e.open=true;requestAnimationFrame(()=>(e===p?document.getElementById("wxall"):e).scrollIntoView())};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]'),id=a&&a.getAttribute("href").slice(1),q=id&&document.getElementById(id);if(q&&q.closest(".wxp")){e.preventDefault();history.replaceState(null,"","#"+id);open(id)}});
+addEventListener("load",()=>open(location.hash.slice(1)));
 }
 </script>
 
@@ -718,52 +782,20 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
 </div>
 </section>
 
-<section id="today">
-<h2>Today's weather</h2>
-<div class="card">
-<div class="clk" id="clk"></div>
-<div class="sum" id="sum">Loading forecast…</div>
-<table class="wx"><thead><tr><th>Area</th><th>Now</th><th>High / low</th><th>Wind</th><th>Sky</th><th class="opt">Snow</th></tr></thead><tbody id="wxrows"></tbody></table>
-<details class="src"><summary>Sources</summary><p><b>Temps, wind and sky:</b> Open-Meteo, which picks the best weather models for each spot. This is a forecast, including the Now column, not a thermometer reading.</p><p><b>Snow:</b> NOAA National Blend of Models.</p><p><b>Elevations:</b> USGS ground elevation at each forecast point.</p><p class="sl"><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a> <a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA NBM ↗</a></p></details>
-</div>
-</section>
 
-<section id="snowfall">
-<h2>Snow forecast</h2>
-<div class="card">
-<div class="legend"><span><i style="background:#ff0000"></i>Today</span><span><i style="background:#0000ff"></i>Next 7 days</span></div>
-<div id="snowcharts"><div class="snowrow">Loading…</div></div>
-<details class="src"><summary>Sources</summary><p>NOAA National Blend of Models, delivered by Open-Meteo. Bars are forecast snowfall in inches by day, on the same scale for every area. These are the same points as the weather table.</p><p class="sl"><a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA NBM ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></p></details>
-</div>
-</section>
 
 <section id="cams">
 <h2>Cams</h2>
 <div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/AHARPwavQ_0?autoplay=1&mute=1&playsinline=1" title="Red Chair live cam" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <div class="cap"><span>Red Chair, top of the Bridger Lift</span></div></div>
 <div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/u44mZvwngcY?mute=1&playsinline=1" title="Sunnyside live cam" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-<div class="cap"><span>Sunnyside, Bridger Bowl</span></div><details class="src"><summary>Sources</summary><p>Both are live YouTube streams of Bridger Bowl.</p><p class="sl"><a href="https://www.youtube.com/watch?v=AHARPwavQ_0">Red Chair ↗</a> <a href="https://www.youtube.com/watch?v=u44mZvwngcY">Sunnyside ↗</a> <a href="https://bridgerbowl.com/weather/webcams">All Bridger cams ↗</a></p></details></div>
-</section>
-
-<section id="weather">
-<h2>Detailed weather</h2>
-<div class="card">
-<div class="chips" id="spots"></div>
-<iframe id="windy" title="Windy forecast" style="height:640px" loading="lazy"></iframe>
-<details class="src"><summary>Sources</summary><p id="spotcap"></p><p><b>Map and hourly forecast:</b> Windy, using the European ECMWF model. The model smooths out steep terrain, so expect high peaks to run colder and windier than shown.</p><p><b>Elevations:</b> USGS ground elevation at each pin.</p><p class="sl"><a id="nws" href="#">NWS forecast for this spot ↗</a> <a href="https://www.windy.com/">Windy ↗</a></p></details>
-</div>
-<p class="note">Tap a spot to switch the forecast. The map can be dragged, and its layer menu switches between temperature, wind, clouds and new snow.</p>
+<div class="cap"><span>Sunnyside, Bridger Bowl</span></div></div>
+<div class="card"><div class="video"><iframe src="https://camstreamer.com/embed/hcsmYlCWjirEU86zfXwaFGyX7w6GL3xJ3M3TkbZf" title="Big Sky Lone Peak Tram live cam" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="cap"><span>Lone Peak Tram, Big Sky</span></div><details class="src"><summary>Sources</summary><p>Red Chair and Sunnyside are live YouTube streams from Bridger Bowl. The Lone Peak Tram cam is Big Sky Resort's own live stream.</p><p class="sl"><a href="https://www.bigskyresort.com/current-conditions/webcams">All Big Sky cams ↗</a> <a href="https://www.youtube.com/watch?v=AHARPwavQ_0">Red Chair ↗</a> <a href="https://www.youtube.com/watch?v=u44mZvwngcY">Sunnyside ↗</a> <a href="https://bridgerbowl.com/weather/webcams">All Bridger cams ↗</a></p></details></div>
 </section>
 
 
-<section id="stations">
-<h2>Reza Weather</h2>
-<div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
-<details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">Weather info page ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
-<details class="card more"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Reza Weather station table"><p class="stmsg">Loading station table…</p></div>
-<div class="cap"><span>Swipe sideways, station names stay put</span></div>
-</details>
-</section>
+
 
 
 <section id="nordic">
@@ -772,7 +804,7 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
 <div class="chips" id="ngc"></div>
 <div id="ngv" style="margin-top:10px"></div>
 <details class="src"><summary>Sources</summary><p id="ngt"></p><p>Grooming maps, times and trail status come from Nordic Pulse, where the groomers post their own reports. Dates are when each trail was last groomed.</p><p class="sl"><a id="ngl" href="#">Official report ↗</a> <a href="https://nordic-pulse.com/">Nordic Pulse ↗</a></p></details>
-<div class="hu"><h3>Groomer reports: BSF town trails</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Painted Hills / Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Bridger-Creek">Golf Course</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a></div><h3 style="margin-top:12px">Groomer reports: farther out</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a></div></div>
+<div class="hu"><h3>Groomer reports: BSF town trails</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Painted Hills / Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Bridger-Creek">Golf Course</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a></div><h3 style="margin-top:12px">Groomer reports: farther out</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a><a href="https://nordic-pulse.com/ski-areas/US/MT/West-Yellowstone">Rendezvous (West Yellowstone)</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Boundary-Trail">Boundary (West Yellowstone)</a></div></div>
 </div>
 <script>
 {
@@ -781,7 +813,8 @@ const B="https://www.bridgerskifoundation.org/trails/grooming-report";
 const NG=[["Town trails","BSF town trails",B,[["BSF-Sunset-Hills","Lindley","Listed as Sunset Hills"],["BSF-Highland-Glen","Highland Glen and Painted Hills","Painted Hills is the south end: Kagy Loop, from the Kagy Blvd lot"],["BSF-Bridger-Creek","Golf Course","Bridger Creek"]]],
 ["Sourdough","BSF Sourdough",B,[["BSF-Sourdough"]]],
 ["Crosscut","Crosscut ski trails","https://www.crosscutmt.org/grooming-report",[["Crosscut-Nordic-Ski"]]],
-["Lone Mountain Ranch","Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/",[["Lone-Mountain-Ranch"]]]];
+["Lone Mountain Ranch","Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/",[["Lone-Mountain-Ranch"]]],
+["West Yellowstone","West Yellowstone trails","https://nordic-pulse.com/ski-areas/US/MT/region/West-Yellowstone",[["West-Yellowstone","Rendezvous Trails","West Yellowstone"],["Boundary-Trail","Boundary Trails","West Yellowstone"]]]];
 const $=i=>document.getElementById(i),box=$("ngv"),src=u=>`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`;
 box.style.cssText="margin-top:10px;position:relative;overflow:hidden";
 box.innerHTML=NG.map(g=>`<div class="ngp">${g[3].map(([u,n,s])=>`${n?`<h3>${n}<small>${s}</small></h3>`:""}<iframe title="${n||g[0]} grooming" data-u="${u}" style="height:${n?600:720}px"></iframe>`).join("")}</div>`).join("");
@@ -833,6 +866,7 @@ Promise.allSettled(SP.map(s=>getj(`https://api.weather.gov/alerts/active?point=$
  let h="<h3>Weather alerts</h3>"+L.map(a=>`<p><b><a href="https://forecast.weather.gov/MapClick.php?lat=${a.at[1]}&lon=${a.at[2]}">${esc(a.ev)}</a></b> until ${esc(when(a.end))}: ${esc(a.areas.join(", "))}</p>`).join("");
  if(miss.length)h+=`<p>Couldn't check ${miss.length===SP.length?"the National Weather Service":esc(miss.join(", "))}. <a href="https://www.weather.gov/tfx/">Look here ↗</a></p>`;
  else if(!L.length)h+="<p>No active National Weather Service alerts for these areas.</p>";
+ cast("nws",L.map(a=>({ev:a.ev,areas:a.areas})));
  $("hunws").innerHTML=h;$("hunws").classList.toggle("hot",L.length>0);
  if(L.length){TK.alert="ALERT: "+L.map(a=>a.ev.toUpperCase()+" ("+a.areas.join(", ").toUpperCase()+")").join(" / ");tick()}
 });
@@ -848,6 +882,7 @@ function avy(){
  fetch("https://api.avalanche.org/v2/public/products/map-layer/GNFAC",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
  const now=new Date(),today=dDay(now),by=Object.fromEntries((j.features||[]).map(f=>[f.properties.name,f.properties])),warn=[];
  const Q=Z.map(([k,n])=>{const a=by[k],l=a?+a.danger_level:0,s=a&&utc(a.start_date),e=a&&utc(a.end_date);return{n,l:l>=1&&l<=5?l:0,w:a?String(a.danger).toUpperCase():"",s,cur:!!s&&dDay(s)===today&&s<=now&&(!e||e>now)}});
+ cast("avy",Q.map(q=>({n:q.n,l:q.l,cur:q.cur})));
  const all=Q.every(q=>q.cur),some=Q.some(q=>q.cur),dated=Q.filter(q=>q.s).map(q=>q.s),last=dated.length?new Date(Math.max(...dated)):null,old=Q.filter(q=>!q.cur&&q.s).map(q=>q.s),oldest=old.length?new Date(Math.min(...old)):null;
  const h=Q.map(q=>{if(q.cur&&q.l>=4)warn.push(q.n.toUpperCase()+" "+q.w);
   return `<p>${q.l?`<span class="pill ${q.cur?["p0","p1","p2","p3","p5"][q.l-1]:"pold"}">${q.cur?"":"OLD: "}${q.l} ${esc(q.w)}</span>`:'<span class="pill">NO RATING</span>'}${esc(q.n)}</p>`}).join("");
@@ -856,7 +891,7 @@ function avy(){
   :`<div class="avb bad"><b>\u26A0 ${some?"SOME AREAS ARE NOT TODAY'S REPORT":"NOT TODAY'S REPORT"}</b>${oldest?`${some?"Old ratings were":"This was"} issued ${esc(fmtT(oldest))}. `:"No issue date on this one. "}Don't use ${some?"those":"it"} for today. ${early?"Today's report usually posts between 6:30 and 7:30 AM.":"Check GNFAC directly."}</div>`;
  $("huavy").innerHTML=`<h3>Avalanche danger${all?" today":""}</h3>${ban}${h}<p><a href="${AV}">Read the full GNFAC forecast ↗</a></p><p class="avc">Last checked ${esc(fmtT(new Date()))}</p>`;
  if(warn.length)TK.avy="AVALANCHE DANGER TODAY: "+warn.join(" / ");else if(!some)TK.avy="AVALANCHE REPORT IS NOT TODAY'S. CHECK GNFAC";else delete TK.avy;tick();
-}).catch(()=>{delete TK.avy;tick();$("huavy").innerHTML=`<h3>Avalanche danger</h3><div class="avb bad"><b>\u26A0 COULDN'T LOAD THE REPORT</b>No current rating is showing here. Check GNFAC directly.</div><p><a href="${AV}">Open GNFAC ↗</a></p>`});
+}).catch(()=>{cast("avy",null);delete TK.avy;tick();$("huavy").innerHTML=`<h3>Avalanche danger</h3><div class="avb bad"><b>\u26A0 COULDN'T LOAD THE REPORT</b>No current rating is showing here. Check GNFAC directly.</div><p><a href="${AV}">Open GNFAC ↗</a></p>`});
 }
 avy();
 /* keep it honest if the page is left open: recheck every 10 minutes and whenever you come back to it */
@@ -979,6 +1014,7 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
   dir:compass(D.wind_direction_10m_dominant[t]),cloud:D.cloud_cover_mean?D.cloud_cover_mean[t]:null,pop:D.precipitation_probability_max[t],
   snow:D.snowfall_sum[t],past:D.snowfall_sum.slice(0,t).reduce((a,b)=>a+(b||0),0),next:D.snowfall_sum.slice(t+1,t+1+NEXT).reduce((a,b)=>a+(b||0),0),
   next3:D.snowfall_sum.slice(t,t+3).reduce((a,b)=>a+(b||0),0)}});
+ cast("wx",data);
  const by=(k,f)=>data.reduce((a,b)=>f(b[k],a[k])?b:a);
  const windy=by("gust",(x,y)=>x>y),snowy=by("next3",(x,y)=>x>y);
  const lines=[`<p><b>Windiest:</b> ${esc(windy.name)}, ${esc(windy.dir)} ${r(windy.wind)} mph gusting to <span class="hi">${r(windy.gust)}</span>. `+(snowy.next3>=0.5?`<b>Most snow, next 3 days:</b> ${esc(snowy.name)}, <span class="hi">${inch(snowy.next3)}</span>.</p>`:`Little new snow in the next 3 days.</p>`)];
@@ -1006,14 +1042,14 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
  });
  draw();const ro=new ResizeObserver(draw);ro.observe(charts);
-}).catch(e=>{sum.textContent="Couldn't load the forecast right now. Pull to refresh to try again.";charts.innerHTML='<div class="snowrow">Snowfall data unavailable.</div>';});
+}).catch(e=>{cast("wx",null);sum.textContent="Couldn't load the forecast right now. Pull to refresh to try again.";charts.innerHTML='<div class="snowrow">Snowfall data unavailable.</div>';});
 }
 </script>
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&/^-?[\d.]+$/.test(String(v).trim())?n:null};
-/* ---------- Reza Weather station summary ---------- */
+/* ---------- station summary ---------- */
 const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pub?gid=459180709&single=true&output=csv";
 /* the sheet goes blank for a bit each time it refreshes, and a blank sheet reads as all zeros. Never show that as "no new snow": use the last good copy saved on this device, and keep checking. */
 const KEEP="swmt",MSG=h=>`<p class="stmsg"><b>${h}</b></p>`;let tries=0;
@@ -1056,6 +1092,8 @@ const paint=(t,stale)=>{
  if(cold)lines.push(`<p><b>Coldest right now:</b> ${L(cold)} at ${Math.round(cold.cur)}°F.</p>`);
  if(deep.length)lines.push(`<p><b>Deepest snowpack:</b> ${deep.map(s=>`${L(s)} ${Math.round(s.depth)}"`).join(", ")}.</p>`);
  document.getElementById("wxsum").innerHTML=lines.join("");
+ if(gusty.length&&!stale)TK.gust="TOP GUSTS, LAST 24 HR: "+gusty.map(x=>x.name.toUpperCase()+" "+Math.round(x.gust)+" MPH").join(" / ");else delete TK.gust;
+ if(!snowy.length&&!stale&&st.some(s=>s.snow!=null))TK.snow24="NO NEW SNOW IN 24 HR";tick();
  if(snowy.length){TK.snow24="24HR NEW SNOW: "+snowy.map(x=>x.name.toUpperCase()+" "+x.snow+'"').join(" / ");tick();}
  const ranges=[...new Set(st.map(s=>s.range))];
  document.getElementById("wxranges").innerHTML=ranges.map(R=>{
@@ -1071,6 +1109,138 @@ const paint=(t,stale)=>{
  document.getElementById("wxasof").textContent=`Straight from the sensors as of ${asof}. Some may be offline or glitchy.`;
 };
 load();
+}
+</script>
+<style>
+.cst{position:fixed;right:8px;bottom:0;z-index:6;width:min(470px,calc(100vw - 16px));display:flex;align-items:flex-end;gap:4px;pointer-events:none;transition:transform .55s cubic-bezier(.2,.9,.3,1.15);transform:translateY(0)}
+.cst.off{transform:translateX(115%);visibility:hidden;transition:none}.cst.fly.off{transform:translate(60%,-110vh)}.cst.now{transition:none}
+.cst canvas{flex:none;width:132px;height:154px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.55))}
+.csb{pointer-events:auto;flex:1;background:#ffffe1;color:#000;border:3px outset #fff;box-shadow:3px 3px 0 #000;margin-bottom:14px;font-size:14px;line-height:1.35;max-height:70vh;overflow:auto}
+.csb h3{margin:0;padding:4px 4px 4px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 13px Tahoma,Verdana,sans-serif}
+.csb p{margin:0;padding:8px 9px 4px}.csb small{display:block;padding:0 9px 4px;font-size:11.5px;color:#444}
+.csb div{display:flex;flex-wrap:wrap;gap:6px;padding:4px 9px 9px}
+.csb button,.csb div a,.csc{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;font:bold 12.5px Tahoma,Verdana,sans-serif;padding:7px 9px;text-decoration:none;cursor:pointer}
+.csb h3 button{padding:3px 9px;box-shadow:none}.csb button:active,.csc:active{border-style:inset}
+.csc{position:fixed;right:8px;bottom:8px;z-index:6;background:#ffff00}.csc[hidden]{display:none}
+@media(max-width:480px){.cst canvas{width:108px;height:126px}.csb{font-size:13.5px}}
+@media print{.cst,.csc{display:none}}
+</style>
+<div class="cst off" id="cst"><div class="csb" role="status"><h3><span id="csn"></span><button type="button" id="csx" aria-label="Close">X</button></h3><p id="cstx"></p><small id="css"></small><div><button type="button" id="csnx">Next</button><a id="csl" href="#"></a></div></div><canvas id="csv" width="144" height="168" aria-hidden="true"></canvas></div>
+<button type="button" class="csc" id="csc" hidden></button>
+<script>
+{
+/* THE LOCALS: made-up characters who pop up when today's numbers call for it.
+   Avalanche lines only ever use ratings issued today. Preview: ?cast=bad, ?cast=good or ?cast=low */
+const $=i=>document.getElementById(i),cv=$("csv"),g=cv.getContext("2d"),TZ="America/Denver";
+let off=false;try{off=localStorage.getItem("motion")==="off"}catch(e){}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches&&off;
+const day=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(new Date()),pick=a=>a[Math.floor(Date.parse(day()+"T12:00Z")/864e5)%a.length];
+const W=["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"],GN=["https://www.mtavalanche.com/avalanche-forecast","GNFAC forecast ↗"],AVS="Made-up character. Ratings are from today's GNFAC forecast.";
+const and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1],inch=n=>+n.toFixed(1)+'"';
+/* ---------- who shows up, and why ---------- */
+function build(d){
+ const L=[],A=(d.avy||[]).filter(q=>q.cur&&q.l),lv=n=>(A.find(q=>q.n===n)||{l:0}).l,S=d.snow||{},wx=n=>(d.wx||[]).find(q=>q.name.startsWith(n)),add=(id,k,t,s,l)=>L.push({id,k:id+"-"+k,t,s,l});
+ const mx=Math.max(0,...A.map(q=>q.l)),at=l=>A.filter(q=>q.l>=l).map(q=>q.n);
+ /* roads: official alerts first, then the forecast */
+ const why=[],al=(d.nws||[]).filter(a=>/winter storm|blizzard|ice storm|freezing|snow squall|winter weather|high wind/i.test(a.ev)&&!/watch/i.test(a.ev));
+ if(al.length)why.push(and([...new Set(al.map(a=>a.ev))])+" for "+and([...new Set(al.flatMap(a=>a.areas))]));
+ const bz=wx("Bozeman"),bs=wx("Big Sky"),bb=wx("Bridger");
+ if(bz&&bz.snow>=3)why.push(inch(bz.snow)+" of snow forecast in town today");
+ if(bz&&bz.snow>=1&&bz.gust>=35)why.push("gusts to "+Math.round(bz.gust)+" mph, so expect drifting");
+ if(bs&&bs.snow>=7)why.push(inch(bs.snow)+" at Big Sky, so the canyon will be a mess");
+ if(bb&&bb.snow>=7)why.push(inch(bb.snow)+" up Bridger Canyon");
+ if(why.length)add("tow",al.length?"al":"fc",pick(["I don't want to tow your ass out of a ditch today, and I really don't want to clean up your wreck.","My truck's warmed up, and I'd love to not meet you today."])+` Take it easy on the roads. Here's why: ${why.join("; ")}.`,"Made-up character. Based on alerts and the forecast, not live road reports.",["https://www.511mt.net/","Road report ↗"]);
+ if(mx>=3)add("mom",mx,pick([`It's ${W[mx]} out there, honey.`,`I read the avalanche report. It says ${W[mx]}. I read it twice.`,`${W[mx]} danger and you're wearing THAT?`])+` That's ${and(at(mx))}. `+(mx>=4?"Stay off avalanche terrain today. I made soup. Come home and eat it.":pick(["Beacon, shovel, probe, a partner, and text me when you're back at the car.","Pick something mellow, go with a friend, and call your mother after.","If your friends skied off a cornice, would you? Don't answer that."])),AVS,GN);
+ const C=(d.chg||[]).filter(q=>q.a&&q.b&&q.a!==q.b),up=C.filter(q=>q.a>q.b),dn=C.filter(q=>q.a<q.b);
+ if(mx>=4||C.length)add("doug","a"+A.map(q=>q.l).join(""),(mx>=4?`I dug a pit this morning and the pit said "no thanks." Danger is ${W[mx]} in ${and(at(mx))}. `:up.length?"I put down my sandwich for this. ":"The snowpack has calmed down a little. I have not. ")+(C.length?C.map(q=>`${q.n} went ${q.a>q.b?"UP":"down"} from ${W[q.b]} to ${W[q.a]}.`).join(" ")+" ":"")+(mx>=4?"This is a great day to ski groomers and talk about skiing.":dn.length&&mx>=3?"Down is not the same as fine. CONSIDERABLE is where people talk themselves into things.":"Read the full forecast before you talk yourself into anything."),AVS,GN);
+ else if(A.length===4&&mx===1)add("doug","low","LOW in all four zones. I dug a pit, found nothing scary, and ate lunch in it. LOW still isn't NO, so watch for small slides in steep, wind-loaded spots and keep carrying the gear.",AVS,GN);
+ const hy=S.hya,hl=lv("Hyalite");
+ if(hy&&(hy[0]>=5||hy[1]>=8))add("doug2",hl>=3?"bad":"ok",`Hyalite is DEEP: ${inch(hy[0])} in 24 hours, ${inch(hy[1])} in 48. My shovel has filed a complaint. `+(hl>=3?`But danger there is ${W[hl]}, and deep is not the same as stable. Stick to low-angle trees away from anything steep.`:hl?`Danger there is ${W[hl]} today. ${hl===2?"Avalanches are still possible, so":"Still,"} read the forecast and bring the gear.`:"I don't have a rating from today, so check GNFAC before you go."),"Made-up character. Snow is measured at Shower Falls. Ratings are from GNFAC.",GN);
+ const ck=S.cke,cl=lv("Cooke City"),cg=ck&&(ck[0]>=5||ck[1]>=8);
+ if(cl>=4||(cl===3&&cg))add("rusty","bad"+cl,(cg?`Yeah, we got ${inch(ck[1])} in two days. Know what else we got? `:"Listen up, throttle jockeys. ")+`${W[cl]} danger in Cooke City. I ain't diggin' your sled OR you out of a runout. No highmarkin', one rider on the slope at a time, and park it somewhere smart.`,AVS,GN);
+ else if(cg)add("rusty","ok",`Cooke City is GOIN' OFF. ${inch(ck[0])} in 24 hours, ${inch(ck[1])} in two days. Fill the tank, tighten your track and get up here. `+(cl?`Danger's ${W[cl]} today, so wear the beacon and turn it ON, bud.`:"No rating from today yet, so check GNFAC before you pin it."),"Made-up character. Snow is measured at Fisher Creek. Ratings are from GNFAC.",GN);
+ const bh=S.big,bl=lv("Big Sky");
+ if(bl>=3)add("bee","bad"+bl,pick([`Bzzz-ad idea. Beehive Basin is SKETCHY today. Danger around Big Sky is ${W[bl]}.`,`Beehive is feeling stingy. Danger around Big Sky is ${W[bl]} today.`])+" Buzz off the steep stuff and don't poke the hive.",AVS,GN);
+ else if(bl&&bh&&(bh[1]>=4||bh[2]>=10))add("bee","ok",`Beehive Basin is the bee's knees! ${bh[1]>=4?inch(bh[1])+" in two days":inch(bh[2])+" this week"} near Big Sky, and danger is ${W[bl]}. ${bl===2?"MODERATE means slides are still possible, so bee smart.":"LOW isn't zero, so bee smart."} Beacon, shovel, probe, buddy.`,"Made-up bee. Snow is measured on Lone Mountain. Ratings are from GNFAC.",GN);
+ const br=S.bri,BB=["https://bridgerbowl.com/weather","Bridger report ↗"],fl=bb&&bb.feel!=null?Math.round(bb.feel):null;
+ const bad=[];if(bb&&bb.gust>=50)bad.push(`gusts to ${Math.round(bb.gust)} mph`);if(fl!=null&&fl<=-10)bad.push(`it feels like ${fl}°`);if(bb&&bb.hi>=40)bad.push(`a high of ${Math.round(bb.hi)}°`);if(br&&br[2]<1)bad.push("no new snow all week");
+ const cs="Made-up character. Snow is measured at Brackett Creek. Weather is a forecast.";
+ if(br&&br[0]>=5)add("cole","ok",pick([`Duuude. The mountain provides. ${inch(br[0])} of fresh at Bridger in the last 24 hours.`,`Whoa, man. ${inch(br[0])} at Bridger overnight-ish. The cold smoke is, like, hugging everybody.`])+(bad.length?` Heads up though, ${and(bad)}. Layer your vibes.`:" Be kind in the lift line, share your snacks, and let the snow ski YOU."),cs,BB);
+ else if(bad.length)add("cole","bad",pick(["Bridger's aura is a little crunchy today, friend:","The mountain is working through some stuff today, man:"])+` ${and(bad)}. Maybe breathe, have some tea, and wax your skis with intention.`,cs,BB);
+ return L;
+}
+const NAME={tow:"Otto Ditch, tow truck guy",mom:"Your Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
+/* ---------- drawing: 48 x 56 fat pixels ---------- */
+const R=(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(a[i],a[i+1],a[i+2],a[i+3])};
+const SK="#f0b98c",K="#111";
+const face=(x,y,t,talk,eye)=>{const bl=t%70<4;R(eye||K,x+3,y+5,2,bl?1:3,x+10,y+5,2,bl?1:3);R("#a03030",x+5,y+11,5,talk&&t%10<5?3:1)};
+const ART={
+ cole(t,k){const s=Math.round(Math.sin(t*.07)*2);g.translate(s,0);
+  R("#e2b04a",12,8,22,28);R("#3858b0",15,46,7,10,24,46,7,10);R("#7a4a20",14,54,8,2,24,54,8,2);
+  ["#ff3b6b","#ff9a1f","#ffe600","#36c44a","#2f8cff","#9a3cff"].forEach((c,i)=>R(c,12,28+i*3,22,3));R("#fff",21,34,4,4);R("#ff9a1f",22,35,2,2);
+  R(SK,16,11,14,16,20,26,6,4);R("#e2b04a",14,7,18,5,12,10,4,20,30,10,4,20);R("#d02060",14,11,18,2);R("#ffe600",22,11,2,2);
+  R(K,16,16,14,1);R("#ff7ad0",16,16,6,5,24,16,6,5);R("#ffc4ec",17,17,2,2,25,17,2,2);R("#a03030",20,23,6,k&&t%10<5?2:1);R("#c08a30",20,25,6,4);
+  R("#ff9a1f",8,29,5,9);R(SK,9,38,4,5);const u=-Math.round(Math.abs(Math.sin(t*.09))*3);R("#ff9a1f",34,29,5,4);R(SK,36,22+u,5,8-u,36,16+u,2,7,40,16+u,2,7)},
+ doug(t,k){const d=Math.abs(Math.sin(t*.09))*5|0;
+  R("#fff",32,22,16,34);R("#cfe0f4",32,30,16,3,32,40,16,2);R("#8fb0dc",32,46,16,4);R("#e04040",33,33,3,1,33,42,3,1);
+  R("#333",11,46,6,10,20,46,6,10);R(K,9,54,8,2,20,54,8,2);R("#ff7a00",8,28,21,19);R("#c85a00",18,28,1,19,8,40,21,1);R("#222",10,32,5,4);R("#39ff14",11,33,2,1);
+  R(SK,12,12,14,15,16,26,6,3);R("#2a6a3a",11,6,16,7);R("#fff",11,11,16,2,17,3,4,3);face(12,12,t,k);R(K,14,16,5,1,20,16,5,1,18,17,2,1);R("#6a4a2a",12,22,2,4,24,22,2,4,13,25,12,2);
+  R("#ff7a00",3,29,6,5,27,30,6,5);R("#8a5a2a",30,14+d,2,26);R("#c0c8d0",27,38+d,8,9);R(SK,29,31,4,4,2,33,4,4);R("#ffe000",3,8,1,48);for(let i=0;i<5;i++)R(K,3,12+i*9,1,2);
+  if(d>3)R("#fff",25,48,2,2,36,46,2,2,29,44,2,2)},
+ rusty(t,k){const j=t%4<2?0:1;g.translate(0,j);
+  R(K,2,50,42,4);R("#555",5,51,36,2);R("#1d9a3c",4,41,26,8,28,38,14,10);R("#e02020",4,46,38,2);R("#333",6,37,16,5);R("#9fd8ff",36,30,2,9);R("#888",38,54,10,2,40,48,2,6);R("#fff",42,41,2,3);
+  R("#222",12,26,18,14);R("#1d9a3c",12,26,3,14,27,26,3,14);R("#222",28,29,8,4);R(K,35,30,4,4);
+  R(SK,14,11,14,12);face(14,9,t,0);R("#b04a1c",13,18,16,8,15,26,12,3,18,29,6,2);R("#7a2a10",18,k&&t%10<5?20:21,6,k&&t%10<5?3:1);
+  R("#1d9a3c",13,4,16,7);R("#fff",18,4,7,5);R("#e02020",20,5,3,3);R("#127028",27,10,8,2);
+  if(!still)for(let i=0;i<5;i++){const q=(t*2+i*9)%40;R("#fff",Math.max(0,6-q/3|0),50-(q*(i+2)/7|0),2,2)}},
+ bee(t,k){const y=Math.round(Math.sin(t*.13)*3),w=t%4<2;g.translate(0,y+2);
+  g.globalAlpha=.8;R("#dff4ff",...(w?[16,2,8,16,26,4,7,14]:[10,12,14,6,26,12,14,6]));g.globalAlpha=1;
+  R("#ffd400",10,18,26,18,8,21,30,12);R(K,13,18,4,18,21,18,4,18);R(K,4,25,4,3,2,26,2,1);
+  R("#ffd400",28,14,14,16);R(K,30,8,1,6,38,8,1,6,29,6,3,3,37,6,3,3);R("#e02020",28,17,15,1,28,23,15,1);R("#7fe3ff",29,18,13,5);R("#fff",31,19,3,2);R("#a03030",33,26,5,k&&t%10<5?3:1);
+  R(K,16,36,2,6,28,36,2,6);R("#ff30c0",8,42,30,2,38,40,3,2);R("#8a8a90",4,30,1,16,42,30,1,16);R(K,40,30,3,2)},
+ tow(t,k){const f=t%16<8;
+  R("#ffb000",0,30,17,18);R("#9fd8ff",3,33,10,7);R("#c08000",0,42,17,2);R(f?"#ff4000":"#ffe000",5,26,6,4);if(f){g.globalAlpha=.35;R("#ffb000",0,18,20,12);g.globalAlpha=1}
+  R(K,2,46,11,10);R("#999",5,49,5,4);R("#777",15,20,2,26);
+  R("#28406a",20,45,7,11,29,45,7,11);R("#5a3a20",18,53,9,3,29,53,9,3);R("#444",18,27,20,19);R("#c8ff00",18,27,6,17,32,27,6,17);R("#fff",18,36,6,2,32,36,6,2);
+  R(SK,21,11,14,15);face(21,11,t,k);R("#8a6a50",21,20,2,6,33,20,2,6,23,24,10,2);R("#ff6a00",20,5,16,7);R("#c04a00",32,11,8,2);R("#fff",25,6,6,4);
+  R("#444",37,28,5,5);const h=Math.round(Math.sin(t*.12)*2);R("#444",40,30,4,9);R(SK,40,38,4,4);R("#ccc",42,41,1,5,42+h,46,1,4,41+h,50,5,1,45+h,47,1,4)},
+ mom(t,k){const w=t%14<7?0:2;
+  R("#6a3a8a",14,42,20,10);R(SK,17,52,4,2,27,52,4,2);R("#ff80b0",15,53,7,3,26,53,7,3);R("#e05080",13,26,22,17);R("#fff",22,27,4,16);R("#ffd0e0",13,33,9,2,26,33,9,2);
+  R("#8a5a3a",14,6,20,18);R("#ff80b0",15,3,5,5,21,2,6,5,28,3,5,5,12,9,4,5,32,9,4,5);R(SK,17,10,14,15,21,24,6,3);face(17,11,t,k);R("#2050d0",19,15,5,1,26,15,5,1,19,19,5,1,26,19,5,1,19,15,1,5,23,15,1,5,26,15,1,5,30,15,1,5);R("#ff9090",18,21,2,2,28,21,2,2);
+  R("#e05080",6,28,7,5);R(SK,4,31,4,4);R("#fff",0,30,6,7);R("#e02020",1,32,4,2);if(!still)R("#ddd",1+(t%20<10?0:1),25,1,3,4-(t%20<10?0:1),23,1,4);
+  R("#e05080",35,28,5,5);R(SK,38,22,5,9,39+w,15,2,8)}
+};
+ART.doug2=ART.doug;
+let list=[],cur=null,i=0,t=0,raf=0,last=0,open=false,ready=false,shown=false;
+const paint=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,144,168);g.setTransform(3,0,0,3,0,0);if(cur)ART[cur.id](t,!still&&t<150)};
+function loop(n){raf=0;if(!open||document.hidden)return;if(n-last>45){last=n;t++;paint()}raf=requestAnimationFrame(loop)}
+let seen={};try{const s=JSON.parse(localStorage.getItem("cast"));if(s&&s.d===day())seen=s.k}catch(e){}
+const mark=k=>{if(test)return;seen[k]=1;try{localStorage.setItem("cast",JSON.stringify({d:day(),k:seen}))}catch(e){}};
+const box=$("cst");
+function show(n){
+ i=n;cur=list[n];t=still?20:0;open=true;$("csc").hidden=true;
+ $("csn").textContent=(test?"PREVIEW: ":"")+NAME[cur.id];$("cstx").textContent=cur.t;$("css").textContent=test?"Fake numbers. Not today's conditions.":cur.s;$("csl").href=cur.l[0];$("csl").textContent=cur.l[1];
+ $("csnx").textContent=n+1<list.length?`Next (${n+1} of ${list.length})`:"Got it";
+ box.classList.toggle("fly",cur.id==="bee");box.classList.add("off");paint();void box.offsetWidth;box.classList.toggle("now",still);box.classList.remove("off");mark(cur.k);
+ if(!still&&!raf)raf=requestAnimationFrame(loop);
+}
+function shut(){open=false;cur=null;box.classList.add("off");$("csc").hidden=!list.length;$("csc").textContent=`The locals (${list.length})`}
+$("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("csc").onclick=()=>list.length&&show(0);
+document.addEventListener("visibilitychange",()=>{if(open&&!still&&!raf)raf=requestAnimationFrame(loop)});
+/* ---------- start once every source has answered, or after 10 seconds with whatever is in ---------- */
+const DEMO={bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
+ good:{avy:[["Bridgers",2],["Hyalite",2],["Big Sky",2],["Cooke City",2]],b:3,snow:{bri:[8,11,15],hya:[7,10,14],big:[4,7,12],cke:[9,12,18]}},
+ low:{avy:[["Bridgers",1],["Hyalite",1],["Big Sky",1],["Cooke City",1]],b:1,snow:{bri:[0,0,0],hya:[0,0,0],big:[0,0,0],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:43,feel:30}]}};
+const test=DEMO[new URLSearchParams(location.search).get("cast")];
+if(test){test.chg=test.avy.map(([n,a])=>({n,a,b:test.b}));test.avy=test.avy.map(([n,l])=>({n,l,cur:true}))}
+window.castGo=()=>{
+ if(!ready&&!["avy","chg","snow","wx","nws"].every(k=>k in CD))return;ready=true;
+ list=build(test||CD);
+ if(open){const j=list.findIndex(x=>x.k===cur.k&&x.t===cur.t);if(j<0)shut();else{i=j;$("csnx").textContent=j+1<list.length?`Next (${j+1} of ${list.length})`:"Got it"}return}
+ const n=list.findIndex(x=>test||!seen[x.k]);
+ if(n>=0&&(!shown||!test)){shown=true;show(n)}else shut();
+};
+setTimeout(()=>{if(!ready){ready=true;castGo()}},1e4);castGo();
 }
 </script>
 </body>
