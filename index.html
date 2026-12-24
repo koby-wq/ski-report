@@ -223,8 +223,8 @@ const ST=[["Bozeman","boz","in town","4,900'"],["Bridger",365,"Brackett Creek","
 const $=i=>document.getElementById(i),cv=$("stkv"),PX=2,H=170,BASE=6,HEAD=58;
 /* OLD is the squashed layer of snow from before this week; the stakes read zero at its top */
 const OLD=12,CO=["#ffffff","#7fe3ff","#2f86f0","#0f1f80"];
-/* phones set to Reduce Motion still animate, but get a pause button that sticks */
-const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;let paused=false;try{paused=localStorage.getItem("motion")==="off"}catch(e){}
+/* phones set to Reduce Motion still animate, but get a pause button. It lasts for this visit only */
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;let paused=false;try{paused=sessionStorage.getItem("motion")==="off"}catch(e){}
 const still=calm&&paused;
 const F={" ":"000000000000000",O:"111101101101111",L:"100100100100111",D:"110101101101110",S:"111100111001111",N:"110101101101101",W:"101101111111101",0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
 let tip=-1,td=null,g=cv.getContext("2d"),shov=false,drop=null,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
@@ -301,7 +301,7 @@ function draw(){
  hotel();
  const k=ppi(),G=H-BASE,SX=ST.map((_,i)=>Math.round((i+.5)*W/ST.length-8)),step=top<=18?3:top<=36?6:12,Z=G-OLD;
  if(egg)g.globalAlpha=.28;
- SX.forEach((sx,n)=>{const dk=Math.max(0,dep[n])*k;if(dk<4)return;
+ SX.forEach((sx,n)=>{const dk=Math.max(0,dep[n])*k;if(dk<4||egg&&today[1]==="joring")return;
   g.fillStyle="#000";g.fillRect(sx-1,Z-dk,12,dk+OLD);g.fillStyle="#ffe000";g.fillRect(sx,Z-dk,10,dk);g.fillStyle="#8a7a30";g.fillRect(sx,Z,10,OLD);
   for(let i=0;i<=dep[n]-.5;i++){const y=Math.round(Z-i*k),big=i%step===0;if(k<1.5&&!big&&i%6)continue;g.fillStyle=big?"#d00000":"#000";g.fillRect(sx,y,big?10:3,1);if(big&&i){num(i,sx+14,y-1,"#000");num(i,sx+13,y-2,"#fff")}}});
  g.globalAlpha=1;
@@ -324,7 +324,7 @@ function step(){
  bits=bits.filter(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.16;b.vx*=.98;return b.x>-3&&b.x<W+3&&b.y<H-BASE});
  if(game){gameIdle();return}
  if(sweep){runCrew();return}
- if(egg){egg.t++;if(egg.t>=(today[1]==="walk"?330:220)){unhatch();gameReady()}return}
+ if(egg){egg.t++;if(egg.t>=(today[1]==="walk"?330:today[1]==="joring"?275:220)){unhatch();gameReady()}return}
  idle++;const sp=fill||(idle>210?Math.max(.03,peak()/1100):0);
  if(sp){let done=true;for(let x=0;x<W;x++){if(h[x]<want[x]){h[x]=Math.min(want[x],h[x]+sp*(.5+Math.random()));done=false}else if(h[x]>want[x])h[x]=Math.max(want[x],h[x]-2)}if(done)fill=0}
  else settle();
@@ -645,7 +645,7 @@ const today=EGG[(forced!=null&&forced!==""?Math.abs(+forced)|0:dayNo)%EGG.length
 const art={};
 function spr(n){if(art[n])return art[n];const R=SPR[n].split("\n"),c=document.createElement("canvas");c.width=Math.max(...R.map(r=>r.length))*2;c.height=R.length*2;const q=c.getContext("2d");R.forEach((r,y)=>[...r].forEach((ch,x)=>{if(PAL[ch]){q.fillStyle=PAL[ch];q.fillRect(x*2,y*2,2,2)}}));return art[n]=c}
 let egg=null,armed=true;
-function hatch(){if(forced==null)setTimeout(()=>sticker("e"+EGG.indexOf(today)),900);armed=false;egg={t:0};h=h.map(()=>0);idle=0;fill=0;$("stke").textContent=today[2];$("stke").hidden=false;$("stkm").textContent=said="";if(still)draw()}
+function hatch(){if(forced==null)setTimeout(()=>{if(!sticker("e"+EGG.indexOf(today))&&egg)$("stke").innerHTML=today[2]+"<small>Already in your sticker book</small>"},900);armed=false;egg={t:0};h=h.map(()=>0);idle=0;fill=0;$("stke").textContent=today[2];$("stke").hidden=false;$("stkm").textContent=said="";if(still)draw()}
 function unhatch(){egg=null;$("stke").hidden=true}
 function put(n,x,y,rot){const s=spr(n);g.save();g.translate(Math.round(x+s.width/2),Math.round(y+s.height/2));if(rot)g.rotate(rot);g.drawImage(s,-s.width/2,-s.height/2);g.restore()}
 /* "Sweep it off": one of five crews, never the same one twice in a row */
@@ -672,13 +672,47 @@ function drawCrew(){
  if((n==="plow"||n==="cat")&&t%8<4){g.fillStyle="#fff";g.fillRect(Math.round(x+(n==="plow"?26:26)),G-s.height-1,4,2)}
 }
 const roost=(x,n,up)=>{for(let k=0;k<n;k++)if(bits.length<700)bits.push({x,y:H-BASE-3-Math.random()*5,vx:-1-Math.random()*3,vy:-Math.random()*up-.5,c:"#fff"})};
+/* SKIJORING: they gallop in, the ground flies by, the skier hits two jumps and grabs three rings, and off they go */
+function joring(t){
+ const G=H-BASE,V=4.2,s=t*V,E=q=>q<0?0:q>1?1:q*q*(3-2*q),gap=W<230?50:74,all=gap+48,home=Math.max(20,(W-all)*.45),
+ sx=-all-20+(home+all+20)*E(t/34)+(W-home+40)*E((t-232)/36)+Math.sin(t*.05)*4,hx=sx+gap,
+ at=q=>sx+(q-t)*V,JUMP=[88,168],AIR=27,RING=[62,101,181];
+ const box=(ox,oy)=>(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(Math.round(ox+a[i]*2),Math.round(oy+a[i+1]*2),Math.round(a[i+2]*2),Math.round(a[i+3]*2))};
+ /* the crowd along the fence, then the snowy street */
+ const CC=["#c0392b","#2f6fd0","#d8a020","#3d8a4a","#8a4ab0","#d06a2a"];
+ for(let i=Math.floor(s*.55/11)-1;i<(s*.55+W)/11+1;i++){const k=Math.abs(i*7+(i*i)%5),x=i*11-s*.55,y=G-35-(k%3)*2-Math.abs(Math.sin(t*.22+i*1.7))*3,b=box(x,y);b(CC[k%6],0,5,4,9);b("#e8b890",.5,2,3,3);b(k%2?"#5a3a20":CC[(k+2)%6],k%2?-.5:.5,1,k%2?5:3,1.2,.5,-.4,3,1.6);if(k%4===0)b(CC[k%6],-1,2-(t%16<8?1:0),1,4,4,2-(t%16<8?1:0),1,4)}
+ g.fillStyle="rgba(10,16,52,.58)";g.fillRect(0,G-42,W,33);
+ g.fillStyle="#6a4a2a";g.fillRect(0,G-19,W,2);g.fillRect(0,G-13,W,2);for(let i=0;i<W/26+2;i++)g.fillRect(Math.round(i*26-(s*.8)%26),G-22,3,14);
+ g.fillStyle="#dfe9f7";g.fillRect(0,G-9,W,9);g.fillStyle="#fff";g.fillRect(0,G-9,W,2);g.fillStyle="#b4c8e6";for(let i=0;i<W/19+2;i++)g.fillRect(Math.round(i*19-s%19),G-5+(i%2)*2,8,1);
+ /* gates */
+ for(let i=0;i<9;i++){const x=at(40+i*24)+6;if(x>-8&&x<W+8&&!JUMP.some(q=>Math.abs(40+i*24-q)<9)){g.fillStyle="#222";g.fillRect(Math.round(x),G-26,1,20);g.fillStyle=i%2?"#2f6fd0":"#e02020";g.fillRect(Math.round(x)+1,G-26,8+(t%6<3?1:0),6)}}
+ /* jumps */
+ for(const q of JUMP){const x=at(q);if(x<-40||x>W+30)continue;for(let k=0;k<13;k++){g.fillStyle="#fff";g.fillRect(Math.round(x-24+k*2),G-4-k,2,k+4);g.fillStyle="#2f6fd0";g.fillRect(Math.round(x-24+k*2),G-4-k,2,2)}}
+ const j=JUMP.find(q=>t>=q-6&&t<q+AIR),up=j==null?0:t<j?(t-j+6)*2:Math.max(0,12*(1-(t-j)/AIR)+Math.sin((t-j)/AIR*Math.PI)*24),sy=G-3-up,tilt=j==null?Math.sin(t*.16)*.1:t<j?-.35:-.3+.5*(t-j)/AIR;
+ /* rings hang from a pole and go when he reaches them */
+ for(const q of RING){const x=at(q),hi=q===62?34:52;if(x<-12||x>W+20)continue;g.fillStyle="#4a5270";g.fillRect(Math.round(x)+14,G-hi-10,2,hi+4);g.fillRect(Math.round(x)+3,G-hi-10,12,2);if(t<q){g.strokeStyle="#ffd800";g.lineWidth=2;g.beginPath();g.arc(x+4,G-hi,5,0,7);g.stroke()}}
+ const hit=RING.find(q=>t>=q&&t<q+14);
+ /* horse and rider */
+ const p=t*.62,bob=Math.sin(p)*2.4,hy=G-3,B=box(hx,hy+bob),leg=(x,ph,c)=>{const a=Math.sin(ph)*4.6,lift=Math.max(0,Math.cos(ph))*3;for(let k=0;k<=7;k++){const f=k/7,knee=Math.sin(f*Math.PI)*lift*.5;box(hx,hy+bob*(1-f))(k===7?"#111":c,x+a*f+knee,-7.5+f*(6.6-lift),k<3?1.8:1.2,1.1)}};
+ leg(12.5,p+.7,"#6b3d18");leg(3.5,p+3.5,"#6b3d18");
+ const w=Math.sin(p*1.1);B("#3a1f0c",0,-12,2,2,-2,-12+w,3,1.6,-5,-11.4+w*1.8,3.4,1.4,-7,-10.6+w*2.4,2.4,1);
+ B("#a5622a",2,-12,13,5,3,-12.6,11,6.6,13,-15,3.6,6,14.5,-17.5,3.6,5,16,-18.5,5,3.4,20,-17.5,2.4,2.6);B("#c98444",4,-12.4,9,1.2);B("#7c4618",4,-6.6,9,1);B("#3a1f0c",12.4,-16,1.6,4,13.6,-18.6,1.8,3,15.4,-20,1.4,2);B("#fff",18.6,-18.3,1.4,1);B("#111",18,-17.4,1,1,21.6,-16.4,.8,.8);B("#d02020",16.4,-15.6,4.6,.7);
+ leg(13.4,p,"#a5622a");leg(4.4,p+2.8,"#a5622a");
+ const rb=Math.sin(p+.8)*.7;B("#c02020",6,-13.6,5,1.6);B("#28406a",7.4,-13.4,2.4,5);B("#5a3a20",7.6,-8.8,3,1.2);B("#2f8a5a",6.6,-19+rb,3.6,6);B("#e8b890",7.4,-22+rb,3,3);B("#111",9.4,-21+rb,.8,.8);B("#f0e0c0",5.8,-22.8+rb,6.4,1,7,-24.8+rb,3.8,2);B("#2f8a5a",9.6,-17+rb,3.6,1.2);
+ /* rope */
+ const kx=sx+Math.cos(tilt)*9+Math.sin(tilt)*20,ky=sy+Math.sin(tilt)*9-Math.cos(tilt)*20;g.strokeStyle="#f0e0b0";g.lineWidth=1.3;g.beginPath();g.moveTo(kx,ky);g.quadraticCurveTo((kx+hx+8)/2,(ky+hy-24)/2+(up>8?7:2),hx+10,hy-24+bob);g.stroke();
+ /* the skier */
+ g.save();g.translate(sx,sy);g.rotate(tilt);const S=box(0,0);
+ S("#ffd800",-7,-1,15,1.2,7.4,-2,1.6,1.2);S("#5a3a20",-1.6,-2.4,3.4,1.6);S("#2050d0",-2,-5,3,3,-3.6,-7,4.6,2.6);S("#e02020",-4.4,-12.4,4.8,6);S("#ffd800",-4.4,-10.4,4.8,.9);S("#e02020",-.4,-11,4.2,1.5);S("#e8b890",3.6,-10.9,1.6,1.5);S("#e8b890",-3.6,-15.6,3.4,3.4);S("#70e0ff",-1.8,-14.8,1.8,1.1);S("#7a4a28",-5.2,-16.4,7,1.1,-4,-18.6,4.4,2.4);S("#ffd800",-6.4-Math.abs(w),-12.4+w*.5,2.6+Math.abs(w),1.2);g.restore();
+ if(hit!=null){const a=(t-hit)/14;g.globalAlpha=1-a;g.fillStyle="#ffe860";for(let k=0;k<8;k++)g.fillRect(Math.round(sx+4+Math.cos(k*.785)*a*20),Math.round(sy-(hit===62?30:32)+Math.sin(k*.785)*a*20),3,3);g.globalAlpha=1}
+ if(!still&&bits.length<500){const F=(x,n,v)=>{for(let k=0;k<n;k++)bits.push({x,y:G-5-Math.random()*4,vx:-1.5-Math.random()*3.5,vy:-Math.random()*v-.4,c:Math.random()<.7?"#fff":"#c4d6ee"})};if(hx<W+20)F(hx+8+Math.random()*18,2,3);if(!up&&sx<W+10)F(sx-8,2,2);if(JUMP.some(q=>Math.abs(t-q-AIR)<1.1))F(sx,16,4)}
+}
 function drawEgg(){
  const[n,how]=today,s=spr(n),t=still?150:egg.t,G=H-BASE,sw=s.width,sh=s.height,mid=(W-sw)/2;
  if(how==="run"){const v=n==="cat"?.9:2.4,span=W+sw+60,x=still?mid:(t*v)%span-sw,wh=n==="sled"?Math.max(0,Math.sin(t*.05))*.35:0;put(n,x,G-sh+1-wh*14+(t%4<2?0:1),-wh);
   if(!still&&x>-sw+4&&x<W)n==="cat"?t%3||roost(x+4,1,1):roost(x+6,3,4)}
  else if(how==="walk"){const x=still?mid:(t*.45)%(W+sw+30)-sw;put(n,x,G-sh+1+(t%24<12?0:1))}
- else if(how==="joring"){const v=Math.max(1.7,W/130),rope=W<220?14:22,k=spr("cowboy"),all=sw+rope+k.width,x=still?(W-all)/2:(t*v)%(W+all+12)-all,hy=G-sh+1-Math.abs(Math.sin(t*.22))*4,ky=G-k.height-Math.max(0,Math.sin(t*.06))*16;
-  g.strokeStyle="#111";g.lineWidth=1;g.beginPath();g.moveTo(x+k.width-16,ky+16);g.lineTo(x+k.width+rope+2,hy+13);g.stroke();put("cowboy",x,ky);put("horse",x+k.width+rope,hy);if(!still)roost(x+k.width+rope+6,1,3)}
+ else if(how==="joring")joring(still?88:egg.t);
  else if(how==="ski"){/* full-width run, skis flat on the snow, a couple of little airs */
   const y0=52,y1=G-10,sl=(y1-y0)/W,an=Math.atan(sl),sf=x=>y0+sl*x+Math.sin(x*.09)*1.5;
   for(let i=0;i<W;i++){const yy=Math.round(sf(i));g.fillStyle="#eef4fb";g.fillRect(i,yy,1,G-yy);g.fillStyle="#fff";g.fillRect(i,yy,1,2);if((i*7)%13<2){g.fillStyle="#c4d3ea";g.fillRect(i,yy+6+(i*5)%20,2,1)}}
@@ -916,7 +950,7 @@ sizeUp();draw();if(new URLSearchParams(location.search).get("game")!=null)setTim
 new ResizeObserver(()=>{sizeUp();if(still)h=want.slice();draw()}).observe(cv);
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)go()}).observe(cv);
 document.addEventListener("visibilitychange",go);addEventListener("pageshow",go);cv.addEventListener("pointerdown",go);
-if(calm){const b=$("stkp");b.hidden=false;b.textContent=still?"Play motion":"Pause motion";b.onclick=()=>{try{localStorage.setItem("motion",still?"on":"off")}catch(e){}location.reload()}}
+if(calm){const b=$("stkp");b.hidden=false;b.textContent=still?"Play motion":"Pause motion";b.onclick=()=>{try{sessionStorage.setItem("motion",still?"on":"off")}catch(e){}location.reload()}}
 /* data: hourly depth for the last 8 days, daily depth back to Oct 1 */
 const API="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+ST.slice(1).map(s=>s[1]+":MT:SNTL").join(",")+"&elements=SNWD",yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0);
 const pull=q=>fetch(API+q).then(r=>{if(!r.ok)throw 0;return r.json()}),vals=s=>((s.data[0]||{}).values||[]).filter(v=>v.value!=null&&v.value>=0&&v.value<300);
@@ -2025,7 +2059,7 @@ let g=document.getElementById("csv").getContext("2d");
 /* THE LOCALS: made-up characters who pop up when today's numbers call for it.
    Avalanche lines only ever use ratings issued today. Preview: ?cast=bad, ?cast=good or ?cast=low */
 const $=i=>document.getElementById(i),cv=$("csv"),TZ="America/Denver";
-let off=false;try{off=localStorage.getItem("motion")==="off"}catch(e){}
+let off=false;try{off=sessionStorage.getItem("motion")==="off"}catch(e){}
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches&&off;
 const day=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(new Date()),pick=a=>a[Math.floor(Date.parse(day()+"T12:00Z")/864e5)%a.length];
 const W=["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"],GN=["https://www.mtavalanche.com/avalanche-forecast","GNFAC forecast ↗"],AVS="Made-up character. Ratings are from today's GNFAC forecast.";
