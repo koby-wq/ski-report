@@ -4,7 +4,8 @@ import { readFile, writeFile } from "node:fs/promises";
 const OUT = new URL("../grooming.json", import.meta.url);
 const UA = "koby-wq-ski-report/1.0 (personal ski page; +https://github.com/koby-wq/ski-report)";
 const AREAS = [["Lindley", "BSF-Sunset-Hills"], ["Highland Glen / Painted Hills", "BSF-Highland-Glen"], ["Golf Course", "BSF-Bridger-Creek"],
-  ["Sourdough", "BSF-Sourdough"], ["Hyalite", "BSF-Hyalite"], ["Crosscut", "Crosscut-Nordic-Ski"], ["Lone Mountain Ranch", "Lone-Mountain-Ranch"]];
+  ["Sourdough", "BSF-Sourdough"], ["Hyalite", "BSF-Hyalite"], ["Crosscut", "Crosscut-Nordic-Ski"], ["Lone Mountain Ranch", "Lone-Mountain-Ranch"],
+  ["West Yellowstone Rendezvous", "West-Yellowstone"], ["West Yellowstone Boundary", "Boundary-Trail"]];
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], p2 = n => String(n).padStart(2, "0");
 
 const strip = s => s.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")
