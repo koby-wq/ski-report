@@ -107,7 +107,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .st thead .nm{z-index:3}
 .st .nm small{display:block;font-weight:400;color:#444;font-size:11.5px}
 .st .gp td,.st .gp th{background:#000080;color:#fff;border-right-color:#000080}
-.wxt{padding:8px}#fulltable{scroll-margin-top:60px}.wxt button{flex:1 1 auto}
+.wxt{padding:8px}#fulltable{scroll-margin-top:60px}.wxt button{flex:1 1 auto}.wxt button small{display:block;font-weight:400;font-size:11.5px;line-height:1.25;margin-top:2px}
 .jmp{position:fixed;left:50%;top:54px;transform:translateX(-50%);white-space:nowrap;z-index:5;background:#ffff00;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:9px 11px;cursor:pointer}.jmp[hidden]{display:none}.jmp:active{border-style:inset}
 .gp0,.gp1,.gp2,.gpx{display:inline-block;min-width:88px;text-align:center;font:bold 11.5px Tahoma,Verdana,sans-serif;padding:1px 5px;border:1px solid #000;margin:2px 6px 2px 0;color:#000}.gp0{background:#00ff00}.gp1{background:#ffff00}.gp2{background:#ff9900}.gpx{background:#d0d0d0;color:#444}
 .hubtn a .gp0,.hubtn a .gp1,.hubtn a .gp2,.hubtn a .gpx{min-width:0;margin:0 0 0 6px}
@@ -1187,7 +1187,7 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
 
 <section id="wxall">
 <h2>Weather</h2>
-<div class="card"><div class="chips wxt" id="wxt"><button type="button" data-p="today" aria-pressed="true">Today's forecast</button><button type="button" data-p="weather" aria-pressed="false">Detailed forecast</button><button type="button" data-p="stations" aria-pressed="false">Recent weather</button></div></div>
+<div class="card"><div class="chips wxt" id="wxt"><button type="button" data-p="today" aria-pressed="true">Today's forecast</button><button type="button" data-p="weather" aria-pressed="false">Detailed forecast</button><button type="button" data-p="stations" aria-pressed="false">Station readings<small>Real SNOTEL + weather station data, now and past</small></button></div></div>
 <div class="wxp" id="today">
 <div class="card">
 <div class="clk" id="clk"></div>
@@ -1207,7 +1207,7 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
 <div class="wxp" id="stations" hidden>
 <div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
 <details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">Weather info page ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
-<details class="card more" id="fulltable"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Recent weather station table"><p class="stmsg">Loading station table…</p></div>
+<details class="card more" id="fulltable"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Station readings table"><p class="stmsg">Loading station table…</p></div>
 <div class="cap"><span>Swipe sideways, station names stay put</span></div>
 </details>
 </div>
