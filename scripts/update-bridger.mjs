@@ -41,7 +41,12 @@ async function main() {
     const r = await fetch("https://bridgerbowl.com/weather", { headers: { "user-agent": UA }, signal: AbortSignal.timeout(45000) });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const d = parse(await r.text());
-    await writeFile(OUT, JSON.stringify({ checked: new Date().toISOString(), ...d }) + "\n");
+    // remember whether Schlasman's (Ridge terrain) was open at any check each day, for the last 30 days
+    const days = { ...(old?.days || {}) }, day = d.posted.slice(0, 10), sch = d.lifts.find(l => /schlasman/i.test(l.name));
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver" }).format(new Date());
+    if (sch && day === today && days[day] !== "open") days[day] = sch.status;
+    for (const k of Object.keys(days).sort().slice(0, -30)) delete days[k];
+    await writeFile(OUT, JSON.stringify({ checked: new Date().toISOString(), ...d, days }) + "\n");
     console.log("Bridger ok, posted", d.posted, "alerts", d.alerts.length, "lifts", d.lifts.map(l => l.name + " " + l.status).join(", "));
   } catch (e) { console.log(`::warning::Bridger not updated, keeping the last good copy: ${e.message}`); if (!old) process.exitCode = 1; }
 }
