@@ -1091,7 +1091,7 @@ let s=0;try{s=+localStorage.getItem("nordic3")||0}catch(e){}show(NG[s]?s:0);
 <div class="card avg">
 <div class="avr" id="avz" role="group" aria-label="Pick an area"></div>
 <canvas id="avc" width="600" height="750" role="img" aria-label="Avalanche game. Steer a skier down a mountain and stay off steep slopes."></canvas>
-<div class="avr"><button type="button" id="avgo">Drop in</button><button type="button" id="avs" aria-pressed="true">Slope shading: ON</button></div>
+<div class="avr"><button type="button" id="avgo">Drop in</button><button type="button" id="avs" aria-pressed="false">Show slope angles: OFF</button></div>
 <div class="avp" id="avp" aria-live="polite"><p>Loading today's avalanche problem…</p></div>
 <details class="src"><summary>Sources</summary><p><b>The problem, aspects, elevations, likelihood and size:</b> Gallatin National Forest Avalanche Center, live. The game builds its mountain from them.</p><p><b>The mountain and skier:</b> made up. This is a cartoon that shows how each problem works. It can't tell you whether a real slope is safe.</p><p class="sl"><a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC forecast ↗</a> <a href="https://avalanche.org/avalanche-encyclopedia/">Avalanche.org encyclopedia ↗</a></p></details>
 </div>
@@ -1117,7 +1117,7 @@ const PROB={
 const Z=[["Bridger Range","Bridgers"],["Northern Gallatin Range","Hyalite"],["Northern Madison Range","Big Sky"],["Cooke City","Cooke City"]];
 const allLoc=b=>b.flatMap(x=>ASP.map(a=>a+" "+x)),force=PROB[new URLSearchParams(location.search).get("avy")]?+new URLSearchParams(location.search).get("avy"):0;
 const PRAC={P:[{id:4,lik:"",size:[],loc:allLoc(["upper","middle"])}],dg:[0,0,0],state:"none"};
-let zone=0,D=PRAC,list=null,at=0,wait=false,shade=true,G=null,vis=false,raf=0,last=0;
+let zone=0,D=PRAC,list=null,at=0,wait=false,shade=false,G=null,vis=false,raf=0,last=0;
 const day=d=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d),utc=s=>{const d=s?new Date(s+(/Z$|[+-]\d\d:?\d\d$/.test(s)?"":"Z")):null;return d&&!isNaN(d)?d:null};
 const get=u=>fetch(u,{cache:"no-store",signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined}).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* ---------- today's problem ---------- */
@@ -1133,7 +1133,7 @@ async function load(){
  }catch(e){list=null;out={...PRAC,state:"fail"}}
  if(z!==zone)return;
  if(force)out={...out,P:[{id:force,lik:"",size:[],loc:allLoc(["upper","middle"])}],state:"preview"};
- D=out;if(wait){wait=false;start();return}if(!G||!/run|slide|cut/.test(G.mode)){panel();if(!G||G.mode==="idle")idle();paint()}
+ D=out;if(wait){wait=false;start();return}if(!G||!/run|slide|cut|why/.test(G.mode)){panel();if(!G||G.mode==="idle")idle();paint()}
 }
 function rose(loc){
  const R=[18,33,48],pt=(r,a)=>[59+r*Math.sin(a),59-r*Math.cos(a)].map(x=>x.toFixed(1)).join(" ");let s="";
@@ -1155,13 +1155,13 @@ const rnd=Math.random,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function build(){
  const S=[],T=[],B=[];let y=170,gx=W/2,n=0;
  while(y<END-110){
-  const b=Math.min(2,y/LEN|0),h=60+rnd()*24,gw=72-b*4,px=gx;gx=clamp(px+(rnd()*2-1)*72,gw/2+4,W-gw/2-4);
-  const sides=[[0,gx-gw/2],[gx+gw/2,W]].filter(s=>s[1]-s[0]>34),keep=sides.length>1&&rnd()<.3?(rnd()<.5?0:1):-1;
-  sides.forEach((s,i)=>{if(i===keep)return;const soft=sides.length>1&&keep<0&&rnd()<.35&&!S.some(q=>q.n===n&&q.soft);
+  const b=Math.min(2,y/LEN|0),h=60+rnd()*24,gw=60-b*4,px=gx,to=rnd()<.7?(px<W/2?122+rnd()*46:32+rnd()*46):px+(rnd()*2-1)*50;gx=clamp(clamp(to,px-88,px+88),gw/2+4,W-gw/2-4);
+  const sides=[[0,gx-gw/2],[gx+gw/2,W]].filter(s=>s[1]-s[0]>34),keep=sides.length>1&&rnd()<.1?(rnd()<.5?0:1):-1;
+  sides.forEach((s,i)=>{if(i===keep)return;const soft=sides.length>1&&keep<0&&s[1]-s[0]<W/2&&rnd()<.3&&!S.some(q=>q.n===n&&q.soft);
    const o={n,y,h,l:s[0],r:s[1],b,soft,ang:Math.round(soft?20+rnd()*6:33+rnd()*9),hot:false,p:null,a:rnd()*8|0,f:rnd()*9};
    if(!soft){const two=D.P[1]&&rnd()<.28?[D.P[1],D.P[0]]:D.P,has=q=>q.loc.filter(l=>l.endsWith(" "+BAND[b])),pr=two.find(q=>has(q).length)||(D.P.every(q=>!q.loc.length)?two[0]:null);
-    if(pr){const opt=has(pr),cold=ASP.filter(a=>!D.P.some(q=>q.loc.includes(a+" "+BAND[b])));if(opt.length&&cold.length&&rnd()<.22)o.a=ASP.indexOf(cold[rnd()*cold.length|0]);else{o.hot=true;o.p=pr;if(opt.length)o.a=Math.max(0,ASP.indexOf(opt[rnd()*opt.length|0].split(" ")[0]))}}}
-   S.push(o);if(!soft&&rnd()<.4)B.push({x:clamp((o.l+o.r)/2+(rnd()-.5)*20,14,W-14),y:y+h*.55,bait:1})});
+    if(pr){const opt=has(pr),cold=ASP.filter(a=>!D.P.some(q=>q.loc.includes(a+" "+BAND[b])));if(opt.length&&cold.length&&rnd()<.22)o.a=ASP.indexOf(cold[rnd()*cold.length|0]);else{o.hot=true;o.p=pr;o.quiet=(pr.id===4||pr.id===5)&&rnd()<.3;if(opt.length)o.a=Math.max(0,ASP.indexOf(opt[rnd()*opt.length|0].split(" ")[0]))}}}
+   S.push(o);if(!soft&&rnd()<.6){const bx=clamp((o.l+o.r)/2+(rnd()-.5)*20,14,W-14);for(let k=0;k<3;k++)B.push({x:bx,y:y+h*(.12+k*.3),bait:1,s:o})}});
   if(rnd()<.45)B.push({x:gx+(rnd()-.5)*20,y:y+h*.5});
   /* trees sit in the flats between slopes, never on the way through */
   const gap=62+rnd()*18;for(let k=0;k<4;k++){const ty=y+h+16+rnd()*(gap-26),tx=8+rnd()*(W-16);if(Math.abs(tx-gx)>30&&(tx<20||tx>W-20||rnd()<.6))T.push({x:tx,y:ty,k:rnd()<.85?0:1,s:.8+rnd()*.5,chk:n})}
@@ -1184,15 +1184,15 @@ function run(dt){
  const want=o.keys?o.keys*2.7:o.tx==null?0:clamp((o.tx-o.x)*.16,-2.9,2.9);o.vx+=(want-o.vx)*Math.min(1,.3*dt);o.x=clamp(o.x+o.vx*dt,6,W-6);o.y+=(o.v-Math.abs(o.vx)*.1)*dt;o.cam=o.y-62;
  o.tr.push([o.x,o.y]);if(o.tr.length>70)o.tr.shift();
  if(o.inv<=0)for(const t of o.T)if(Math.abs(t.x-o.x)<7&&Math.abs(t.y-o.y)<5){o.v=.2;o.vx=(o.x<t.x?-1:1)*2.6;o.tx=clamp(o.x+(o.x<t.x?-22:22),8,W-8);o.inv=35;o.bonk++;say(t.k?"CORE SHOT!":"TREE!");break}
- o.B=o.B.filter(q=>{if(Math.abs(q.x-o.x)<11&&Math.abs(q.y-o.y)<9){o.bur++;if(q.bait)o.bait++;say(q.bait?"BAIT BURRITO!":"BURRITO!",28);return false}return true});
+ o.B=o.B.filter(q=>{if(Math.abs(q.x-o.x)<11&&Math.abs(q.y-o.y)<9){o.bur++;if(q.bait){o.bait++;q.s.ate=1}say(q.bait?"BURRITO!":"BURRITO!",28);return false}return true});
  let up=0,who=null;
  for(const s of o.S){if(o.y<s.y-4||o.y>s.y+s.h+26)continue;const e=edge(s,o.y),inn=e&&o.x>e[0]&&o.x<e[1];
   if(s.soft){if(inn&&!s.did){s.did=1;o.soft++;say(s.ang+"\u00B0 POW. NICE.",36)}continue}
   if(!s.hot){if(inn&&!s.did){s.did=1;o.luck++;say("STEEP! GOT AWAY WITH IT",50)}continue}
   const q=PROB[s.p.id];let f=inn?.055:0;
   if(!f&&q.remote){const e2=edge(s,clamp(o.y,s.y+.5,s.y+s.h-.5));if(o.x>e2[0]-7&&o.x<e2[1]+7&&o.y<s.y+s.h+20)f=.02}
-  if(f>up){up=f;who=s}}
- if(who){o.m+=up*dt;if(o.m>.12&&(o.mt<=0||!who.did)){say(PROB[who.p.id].warn,30);who.did=1}o.who=who}else o.m=Math.max(0,o.m-.025*dt);
+  if(f>up){up=f*(s.quiet?2.4:1);who=s;o.on=inn}}
+ if(who){o.m+=up*dt;if(o.m>.12&&!who.quiet&&(o.mt<=0||!who.did)){say(PROB[who.p.id].warn,30);who.did=1}o.who=who}else o.m=Math.max(0,o.m-.025*dt);
  if(o.m>=1)return slide(who);
  if(o.y>=END){o.mode="win";o.t=0;done(`Made it to the trailhead. ${o.luck?"You did cross steep terrain and got away with it.":"You stayed off every steep slope."}`)}}
 function done(m){cv.classList.remove("play");$("avgo").textContent="Ski again";cv.setAttribute("aria-label","Avalanche game. "+m)}
@@ -1204,14 +1204,14 @@ function slide(s){
   if(loose&&(y<oy-3||Math.abs(x-o.x)>(y-oy)*.55+5||rnd()<.25))continue;
   const dist=Math.hypot(x-o.x,y-oy);o.pc.push({x,y,w:loose?2+rnd()*2.5:cx-1.2,h:loose?2+rnd()*2.5:cy-1.2,v:0,sx:(rnd()-.5)*(loose?.5:.35),d:(loose?dist*.45:q.k==="cornice"?16+(y-s.y)*.35:14+dist*.13),r:rnd()*.5-.25,a:0})}}
  if(q.k==="cornice")for(let i=0;i<9;i++)o.pc.push({x:clamp(o.x-36+i*9,2,W-10),y:s.y-5,w:9,h:9,v:0,sx:(rnd()-.5)*.6,d:2+rnd()*4,r:rnd()*.6-.3,a:0});
- panel(s.p,true)}
+ panel(s.p,true);const L=reasons();$("avp").insertAdjacentHTML("afterbegin",`<div class="avb bad"><b>WHY THAT SLOPE GOT YOU</b>${L.map(l=>`${esc(l[0])}: ${esc(l[1])}`).join("<br>")}</div>`)}
 function sliding(dt){
  const o=G,wet=PROB[o.s.p.id].wet,ac=wet?.09:.15;o.t+=dt;
  for(const p of o.pc)if(o.t>p.d){p.v=Math.min(p.v+ac*dt,wet?3.4:5);p.y+=p.v*dt;p.x+=p.sx*dt*Math.min(1,p.v);p.a+=p.r*.12*p.v*dt}
  if(o.t>16){o.pv=Math.min(o.pv+ac*.85*dt,wet?2.8:4);o.py+=o.pv*dt;o.rot+=.13*o.pv*dt;o.x+=Math.sin(o.t*.2)*.5*dt;o.x=clamp(o.x,8,W-8);o.cam+=(o.py-95-o.cam)*.06*dt;
   if(!wet&&o.cl.length<70&&rnd()<.8)o.cl.push({x:o.x+(rnd()-.5)*90,y:o.py+(rnd()-.35)*70,r:3+rnd()*4,l:1})}
  for(const c of o.cl){c.r+=.45*dt;c.l-=.012*dt;c.y+=1.2*dt}o.cl=o.cl.filter(c=>c.l>0);
- if(o.t>105){o.mode="cut";o.t=0;done(`Caught in a ${PROB[o.s.p.id].n} avalanche. ${PROB[o.s.p.id].cap.join(" ")}`)}}
+ if(o.t>105){o.mode="why";o.t=0;done(`Caught in a ${PROB[o.s.p.id].n} avalanche. ${PROB[o.s.p.id].cap.join(" ")}`)}}
 /* ---------- drawing ---------- */
 const R=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 function T(s,x,y,z,c,al="left",o="#000"){g.font=`bold ${z}px ${FONT}`;g.textAlign=al;g.textBaseline="alphabetic";if(o){g.strokeStyle=o;g.lineWidth=2.4;g.lineJoin="round";g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)}
@@ -1247,8 +1247,8 @@ function world(){
  if(o.tr.length>1)for(const k of[-2.4,2.4]){g.strokeStyle="#9fb8dc";g.lineWidth=1.3;g.beginPath();o.tr.forEach(p=>g.lineTo(p[0]+k,p[1]));g.stroke()}
  if(o.y+H>END){R("#e02020",0,END+4,W,3);R("#5a3a20",W/2-44,END+22,4,22);R("#5a3a20",W/2+40,END+22,4,22);R("#7a4a28",W/2-52,END+10,104,18);T("TRAILHEAD",W/2,END+23,11,"#ffff66","center",null);R("#208040",24,END+52,34,13);R("#70e0ff",31,END+46,18,7);R("#111",28,END+63,7,6);R("#111",47,END+63,7,6);R("#e02020",146,END+52,34,13);R("#70e0ff",150,END+46,18,7);R("#111",150,END+63,7,6);R("#111",169,END+63,7,6)}
  for(const b of o.B)if(seen(b.y))burr(b.x,b.y+Math.sin(o.t*.12+b.x)*1.2);
- for(const s of o.S)if(seen(s.y)&&!(o.s===s))sign(s);
- if(o.mode==="run"&&o.m>.1&&o.who){g.strokeStyle="#2c4a78";g.lineWidth=1.4;for(let i=0;i<5;i++){const a=i*1.3+.4,l=8+o.m*34;g.beginPath();g.moveTo(o.x,o.y);for(let k=1;k<5;k++)g.lineTo(o.x+Math.cos(a)*l*k/4+(k%2?2.5:-2.5),o.y+Math.sin(a)*l*.6*k/4);g.stroke()}}
+ if(shade)for(const s of o.S)if(seen(s.y)&&!(o.s===s))sign(s);
+ if(o.mode==="run"&&o.m>.1&&o.who&&!o.who.quiet){g.strokeStyle="#2c4a78";g.lineWidth=1.4;for(let i=0;i<5;i++){const a=i*1.3+.4,l=8+o.m*34;g.beginPath();g.moveTo(o.x,o.y);for(let k=1;k<5;k++)g.lineTo(o.x+Math.cos(a)*l*k/4+(k%2?2.5:-2.5),o.y+Math.sin(a)*l*.6*k/4);g.stroke()}}
  if(o.mode==="slide"){const q=PROB[o.s.p.id];
   if(q.k!=="loose"){const e=edge(o.s,o.s.y+6),f=Math.min(1,o.t/14),a=o.hx+(Math.max(0,e[0])-o.hx)*f,b=o.hx+(Math.min(W,e[1])-o.hx)*f;g.strokeStyle="#1d355c";g.lineWidth=2;g.beginPath();g.moveTo(o.hx,o.hy);g.lineTo(o.hx,o.s.y+4);g.stroke();g.beginPath();for(let x=a;x<=b;x+=6)g.lineTo(x,o.s.y+4+((x/6|0)%2?2:-2));g.stroke()}
   for(const p of o.pc){if(!seen(p.y))continue;g.save();g.translate(p.x+p.w/2,p.y+p.h/2);g.rotate(p.a);R(q.wet?"#a89868":"#7f9cc6",-p.w/2,-p.h/2+1.4,p.w,p.h);R(q.wet?"#f4eccd":"#fff",-p.w/2,-p.h/2,p.w,p.h);g.restore()}
@@ -1264,6 +1264,19 @@ function hud(){
  if(o.m>.03||o.mode==="slide"){const m=o.mode==="slide"?1:Math.min(1,o.m);R("#000",W/2-41,H-17,82,11);R("#fff",W/2-40,H-16,80,9);R(m>.6?"#e00000":"#ff9900",W/2-40,H-16,80*m,9);T("SKETCHY",W/2,H-20,8.5,"#ffff66","center")}
  if(o.mode==="slide"&&o.t<60){T(PROB[o.s.p.id].k==="loose"?"IT'S RUNNING!":PROB[o.s.p.id].k==="cornice"?"CRACK!":"IT'S SLIDING!",W/2,44,18,"#ff4040","center","#fff")}
  else if(o.mode==="run"&&o.mt>0)T(o.msg,W/2,39,Math.min(15,185/o.msg.length*1.35),o.m>.1?"#ff4040":"#ffff66","center",o.m>.1?"#fff":"#000")}
+/* ---------- why this slope: checked against the report ---------- */
+function reasons(){
+ const o=G,s=o.s,p=s.p,q=PROB[p.id],L=[];
+ L.push(["Steep enough",`It was ${s.ang}\u00B0. Avalanches need about 30\u00B0 or more.`]);
+ L.push([D.state==="ok"?"On today's list":"On the practice list",`${ASP[s.a][0].toUpperCase()+ASP[s.a].slice(1)}-facing, ${BAND[s.b]} mountain. ${q.n}${p.lik?`, ${p.lik} to trigger`:""}.`]);
+ if(!o.on)L.push(["You weren't even on it","It broke from the edge or below. This kind can."]);
+ L.push(s.quiet?["No warning","This kind can go without a sound."]:["It warned you",`${q.warn} That was your cue to get off.`]);
+ if(s.ate)L.push(["It was tempting","You went for the burritos. In real life it's fresh powder."]);
+ return L}
+function why(){
+ const o=G;R("#ffffe1",0,0,W,H);R("#d00000",0,0,W,34);T("CAUGHT!",W/2,15,14,"#fff","center",null);T("Why that slope got you",W/2,28,9.5,"#ffff66","center",null);
+ let y=50;for(const[a,b]of reasons()){R("#d00000",8,y-7.5,8,8);T(a,21,y,10.5,"#000080","left",null);y=wrap(b,21,y+12.5,W-30,9,"#000",11.5)+5}
+ R("#000080",0,H-22,W,22);T("TAP TO SEE INSIDE THE SNOW",W/2,H-8,9,"#fff","center",null)}
 /* ---------- the cutaway: what happened inside the snow ---------- */
 function cut(){
  const o=G,p=o.s.p,q=PROB[p.id],L=230,t=calm&&o.t>L?L-1:o.t%L,st=t<70?0:t<115?1:2,fall=Math.max(0,t-118),run=Math.min(240,fall*fall*(q.wet?.028:.05));
@@ -1296,17 +1309,17 @@ function cut(){
 function win(){
  const o=G;world();g.translate(0,84);R("#000",13,43,W-26,118);R("#ffffe1",15,45,W-30,114);T("MADE IT HOME",W/2,64,15,"#208040","center",null);
  let y=82;const ln=(s,c="#000")=>{y=wrap(s,24,y,W-48,9.5,c,12.5)+2};
- if(o.luck)ln(`You crossed ${o.luck} steep slope${o.luck>1?"s":""} outside today's listed terrain. Lucky isn't the same as safe.`,"#d00000");else ln("You stayed off every steep slope and out from under them. That's the whole trick.");
+ if(o.luck)ln(`You crossed ${o.luck} steep slope${o.luck>1?"s":""} outside today's listed terrain. Lucky isn't the same as safe.`,"#d00000");else ln("You found the mellow way around every steep slope. The straight line would have caught you.");
  ln(`${o.bur} burrito${o.bur===1?"":"s"}${o.bonk?`, ${o.bonk} bonk${o.bonk>1?"s":""}`:""}${o.soft?`, ${o.soft} mellow pow lap${o.soft>1?"s":""}`:""}.`);T("TAP TO SKI AGAIN",W/2,153,8.5,"#d00000","center",null)}
 function title(){
  world();const q=PROB[D.P[0].id];R("#000",8,60,W-16,136);R("#ffffe1",10,62,W-20,132);T("PICK YOUR LINE",W/2,82,16,"#000080","center",null);const ld=D.state==="none";T(ld?"Today's problem:":D.state==="ok"?"Today's problem:":"Practice problem:",W/2,99,9,"#000","center",null);T(ld?"LOADING REPORT…":q.n.toUpperCase(),W/2,114,ld||q.n.length>16?11.5:13.5,"#d00000","center",null);
- wrap("Drag your finger or use the arrow keys. Signs show each slope's angle and the way it faces.",20,131,W-40,9,"#000",11.5);T("30\u00B0 or steeper can slide.",W/2,177,9.5,"#d00000","center",null);T(wait?"DROPPING IN WHEN IT LOADS…":"TAP TO DROP IN",W/2,190,9,"#000080","center",null)}
-function paint(){if(!G)return;g.setTransform(3,0,0,3,0,0);if(G.mode==="idle")title();else if(G.mode==="cut")cut();else if(G.mode==="win")win();else{world();hud()}}
-function frame(n){raf=0;if(!vis||document.hidden||!G||G.mode==="idle"||G.mode==="win"){paint();return}const dt=clamp((n-last)/33.3,0,2);last=n;if(G.mode==="run")run(dt);else if(G.mode==="slide")sliding(dt);else G.t+=dt*.8;paint();raf=requestAnimationFrame(frame)}
+ wrap("Drag your finger or use the arrow keys. The fun line crosses steep snow, where contour lines bunch up.",20,131,W-40,9,"#000",11.5);T("30\u00B0 or steeper can slide.",W/2,177,9.5,"#d00000","center",null);T(wait?"DROPPING IN WHEN IT LOADS…":"TAP TO DROP IN",W/2,190,9,"#000080","center",null)}
+function paint(){if(!G)return;g.setTransform(3,0,0,3,0,0);if(G.mode==="idle")title();else if(G.mode==="why")why();else if(G.mode==="cut")cut();else if(G.mode==="win")win();else{world();hud()}}
+function frame(n){raf=0;if(!vis||document.hidden||!G||G.mode==="idle"||G.mode==="win"){paint();return}const dt=clamp((n-last)/33.3,0,2);last=n;if(G.mode==="run")run(dt);else if(G.mode==="slide")sliding(dt);else{G.t+=dt*.8;if(G.mode==="why"&&G.t>260){G.mode="cut";G.t=0}}paint();raf=requestAnimationFrame(frame)}
 function go(){if(!raf&&vis&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
 /* ---------- controls ---------- */
 const px=e=>{const r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*W};
-cv.addEventListener("click",()=>{if(G&&(G.mode==="idle"||G.mode==="win"||G.mode==="cut"&&G.t>25)){vis=true;start()}});
+cv.addEventListener("click",()=>{if(G&&G.mode==="why"){if(G.t>12){G.mode="cut";G.t=0;paint();go()}return}if(G&&(G.mode==="idle"||G.mode==="win"||G.mode==="cut"&&G.t>25)){vis=true;start()}});
 cv.addEventListener("pointerdown",e=>{if(G&&G.mode==="run"){e.preventDefault();G.tx=px(e);G.keys=0}});
 cv.addEventListener("pointermove",e=>{if(G&&G.mode==="run"){G.tx=px(e);if(G.keys)G.keys=0}});
 cv.addEventListener("contextmenu",e=>{if(G&&G.mode==="run")e.preventDefault()});
@@ -1314,11 +1327,11 @@ const dir=e=>({ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1})[e.code]||0;
 addEventListener("keydown",e=>{const d=dir(e);if(d&&G&&G.mode==="run"&&vis&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||"")){e.preventDefault();G.keys=d;G.tx=null}});
 addEventListener("keyup",e=>{if(G&&dir(e)===G.keys)G.keys=0});
 $("avgo").onclick=()=>{vis=true;start()};
-$("avs").onclick=()=>{shade=!shade;$("avs").setAttribute("aria-pressed",shade);$("avs").textContent="Slope shading: "+(shade?"ON":"OFF");paint()};
+$("avs").onclick=()=>{shade=!shade;$("avs").setAttribute("aria-pressed",shade);$("avs").textContent="Show slope angles: "+(shade?"ON":"OFF");paint()};
 $("avz").innerHTML=Z.map((z,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${z[1]}</button>`).join("");
 $("avz").onclick=e=>{const b=e.target.closest("button");if(!b)return;zone=+b.dataset.i;$("avz").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b));cv.classList.remove("play");$("avgo").textContent="Drop in";G=null;wait=false;D=PRAC;$("avp").innerHTML="<p>Loading today's avalanche problem…</p>";idle();paint();load()};
 new IntersectionObserver(E=>{vis=E[E.length-1].isIntersecting;if(vis)go()}).observe(cv);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)return;go();if(Date.now()-at>6e5&&!(G&&/run|slide|cut/.test(G.mode)))load()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;go();if(Date.now()-at>6e5&&!(G&&/run|slide|cut|why/.test(G.mode)))load()});
 idle();paint();load();
 }
 </script>
