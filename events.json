@@ -1,6 +1,6 @@
 {
  "crosscut": {
-  "checked": "2026-12-23T19:35:13.252Z",
+  "checked": "2026-12-24T19:30:41.854Z",
   "events": [
    {
     "start": "2026-12-25",
@@ -76,15 +76,8 @@
   "notice": "Holiday Hours: Christmas Eve: 9am-4pm (no Night Skiing) | Christmas Day: 10am-4pm | New Year's Eve: 9am-8pm (Cosmic Night Skiing) | New Year's Day: 9am-4pm"
  },
  "bsf": {
-  "checked": "2026-12-23T19:35:13.428Z",
+  "checked": "2026-12-24T19:30:42.127Z",
   "events": [
-   {
-    "start": "2026-12-22",
-    "end": "",
-    "title": "Nordic Nights: Solstice Ski, Sunset Hills",
-    "time": "5pm",
-    "url": "https://www.bridgerskifoundation.org/events/nordic-nights"
-   },
    {
     "start": "2027-01-01",
     "end": "",
