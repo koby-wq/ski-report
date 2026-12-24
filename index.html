@@ -873,11 +873,11 @@ const $=i=>document.getElementById(i),TZ="America/Denver",esc=s=>String(s??"").r
 const dd=(o,d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(+d+o*864e5)),and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 /* winds: one exposed station per area, measured. Direction is where the wind comes from. */
 window.winds=()=>{
- if(!("stn" in CD))return;const S=CD.stn;if(!S){$("chw").innerHTML="<b>Winds:</b> couldn't reach the wind stations right now.";return}
+ if(!("stn" in CD))return;const old=!CD.stn&&CD.stnOld,S=CD.stn||(old&&old.st);if(!S){$("chw").innerHTML="<b>Winds:</b> couldn't reach the wind stations right now.";return}
  const L=[["Bridgers",/^Ridge/,"Bridger Ridge"],["Hyalite",/^Flanders/,"Hyalite (Flanders)"],["Big Sky",/^Lone Mtn/,"Lone Mountain summit"],["Cooke City",/^Lulu/,"Cooke City (Lulu Pass)"],["W Yellowstone/Lionhead",/^Lionhead/,"Lionhead"]].map(([g,re,n])=>{
   const fine=q=>q.wind!=null&&q.wind>=0&&q.wind<150&&(q.wind<1||q.dir),A=S.filter(q=>q.range===g),m=A.find(q=>re.test(q.name)&&fine(q)),s=m||A.filter(fine).sort((a,b)=>b.elev-a.elev)[0],ok=!!s;if(ok&&!m)n=`${g.replace("W Yellowstone/","")} (${esc(s.name)})`;
   return !ok?(A.length?`<br><b style="color:#000">${n}:</b> sensor isn't reading right`:""):`<br><b style="color:#000">${n}:</b> ${s.wind<1?"calm":`${s.dir} ${Math.round(s.wind)} mph`}${s.gust?`, gusted to ${s.gust>=40?`<span class="hi">${Math.round(s.gust)}</span>`:Math.round(s.gust)}`:""}`}).filter(Boolean);
- $("chw").innerHTML="<b>Winds, measured:</b>"+(L.length?L.join("")+"<br><small>Speed and direction are the latest reading. Gusts are the last 24 hours.</small>":" no wind stations are reporting right now.");
+ $("chw").innerHTML=`<b>Winds, ${old?`last good reading, ${esc(old.at)}`:"measured"}:</b>`+(L.length?L.join("")+"<br><small>"+(old?"The station sheet is refreshing, so these aren't live. Gusts are the 24 hours before that reading.":"Speed and direction are the latest reading. Gusts are the last 24 hours.")+"</small>":" no wind stations are reporting right now.");
 };
 /* the Ridge: Bridger posts no Ridge status, so go by Schlasman's, the lift that serves Ridge terrain, plus today's hazards */
 const ridge=()=>{
@@ -1341,7 +1341,7 @@ function win(){
  ln(`${o.bur} burrito${o.bur===1?"":"s"}${o.bonk?`, ${o.bonk} bonk${o.bonk>1?"s":""}`:""}${o.soft?`, ${o.soft} mellow pow lap${o.soft>1?"s":""}`:""}.`);T("TAP TO SKI AGAIN",W/2,153,8.5,"#d00000","center",null)}
 function title(){
  world();const q=PROB[D.P[0].id];R("#000",8,60,W-16,136);R("#ffffe1",10,62,W-20,132);T("PICK YOUR LINE",W/2,82,16,"#000080","center",null);const ld=D.state==="none";T(ld?"Today's problem:":D.state==="ok"?"Today's problem:":"Practice problem:",W/2,99,9,"#000","center",null);T(ld?"LOADING REPORT…":q.n.toUpperCase(),W/2,114,ld||q.n.length>16?11.5:13.5,"#d00000","center",null);
- wrap("Drag or use arrow keys. Green markers are the mellow way. Leave them and see what happens.",20,131,W-40,9,"#000",11.5);T("30\u00B0 or steeper can slide.",W/2,177,9.5,"#d00000","center",null);T(wait?"DROPPING IN WHEN IT LOADS…":"TAP TO DROP IN",W/2,190,9,"#000080","center",null)}
+ wrap("Drag or use arrow keys. Green markers are the mellow way. Or don't, and see.",20,131,W-40,9,"#000",11.5);T("30\u00B0 or steeper can slide.",W/2,177,9.5,"#d00000","center",null);T(wait?"DROPPING IN WHEN IT LOADS…":"TAP TO DROP IN",W/2,190,9,"#000080","center",null)}
 function paint(){if(!G)return;g.setTransform(3,0,0,3,0,0);if(G.mode==="idle")title();else if(G.mode==="why")why();else if(G.mode==="cut")cut();else if(G.mode==="win")win();else{world();hud()}}
 function frame(n){raf=0;if(!vis||document.hidden||!G||G.mode==="idle"||G.mode==="win"){paint();return}const dt=clamp((n-last)/33.3,0,2);last=n;if(G.mode==="run")run(dt);else if(G.mode==="slide")sliding(dt);else{G.t+=dt*.8;if(G.mode==="why"&&G.t>260){G.mode="cut";G.t=0}}paint();raf=requestAnimationFrame(frame)}
 function go(){if(!raf&&vis&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
@@ -1610,6 +1610,8 @@ const paint=(t,stale)=>{
   if(s.depth!=null&&s.depth<=0)s.depth=null;
   st.push(s);
  }
+ /* while the sheet refreshes, the winds line shows this copy with its own time on it. Nothing else treats it as current. */
+ CD.stnOld=stale?{st,at:(d=>isNaN(d)?asof:d.toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}))(new Date(asof))}:null;
  cast("stn",stale?null:st);
  const COLS=[[2,"Now\n°F"],[3,"High\n24hr"],[4,"Low\n24hr"],[6,"Wind\nmph"],[7,"Wind\ndir"],[14,"Max\ngust"],[8,"Avg\nwind"],[9,"Avg dir\ndeg"],[10,"Wind run\nmiles"],[15,"New snow\n24hr in"],[16,"New SWE\nin"],[17,"Snow\ndensity"],[18,"Depth\nin"],[19,"RH\n%"],[5,"Hrs below\n32°F"]];
  const cell=v=>{v=String(v??"").replace(/"/g,"").trim();return !v||/^(#|NO |NAN)|^-(6999|9999)/i.test(v)?"–":esc(v)};
