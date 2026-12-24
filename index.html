@@ -50,6 +50,7 @@ header p{color:#fff;font-family:"Courier New",monospace;opacity:1}
 @keyframes mq{to{transform:translateX(-100%)}}
 nav{background:#c0c0c0;border-bottom:2px outset #fff;padding:6px 8px;gap:4px}
 nav a,.chips button{border-radius:0;background:#c0c0c0;color:#000;border:2px outset #fff;font:bold 13px Tahoma,Verdana,sans-serif;padding:5px 9px;box-shadow:1px 1px 0 #000}
+nav a.avnav{background:#ffff00;color:#d00000}#avygame{scroll-margin-top:56px}
 nav a:active,.chips button[aria-pressed=true]{border-style:inset;background:#a8a8a8;color:#000;box-shadow:none}
 main{padding:0 8px 40px}
 h2{display:inline-block;margin:0;padding:3px 10px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 15px Tahoma,Verdana,sans-serif;border:2px outset #fff;border-bottom:0}
@@ -121,7 +122,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <script>window.CD={};window.cast=(k,v)=>{CD[k]=v;try{window.snowHist&&snowHist();window.blueLight&&blueLight();window.flakes&&flakes();window.winds&&winds();window.resorts&&resorts();window.castGo&&castGo()}catch(e){console.error(e)}};window.TK={};window.tick=function(){const o=["powder","now",TK.gust?"gust":"wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <div class="pow" id="pow" role="status" hidden></div>
 <nav>
-<a href="#stake">Stake</a><a href="#changes">Summary</a><a href="#wxall">Weather</a><a href="#fulltable">Station table</a><a href="#cams">Cams</a><a href="#nordic">Nordic</a>
+<a href="#stake">Stake</a><a href="#changes">Summary</a><a href="#avygame" id="avnav" class="avnav">Avy game</a><a href="#wxall">Weather</a><a href="#fulltable">Station table</a><a href="#cams">Cams</a><a href="#nordic">Nordic</a>
 </nav>
 <main>
 
@@ -154,6 +155,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .stkr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;border-top:2px solid #808080}
 .stkr i{font:bold 14px/1.2 Tahoma,Verdana,sans-serif;color:#000;background:#c0c0c0;padding:6px 1px 7px;border-right:1px solid #808080}.stkr small.sn{color:#0000c0;font-weight:bold}.stkr small{display:block;font-weight:400;font-size:12px;margin-top:2px}
 .stkl{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));pointer-events:none;transition:opacity .3s;font-family:Tahoma,Verdana,sans-serif;font-weight:bold;text-align:center;color:#fff}.stkl.hid{opacity:0}
+.stkl .flgw::before{content:"";position:absolute;left:1px;top:-3px;bottom:-5px;width:3px;background:#c89a50;border:1px solid #000;box-sizing:content-box}.stkl .flg{position:relative;display:block;width:78px;max-width:calc(100% - 5px);margin:0 0 5px 4px;border:1px solid #000;background:#fff;box-shadow:2px 2px 0 rgba(0,0,0,.6)}.stkl .flg img{display:block;width:100%;aspect-ratio:24/14;image-rendering:pixelated}.stkl .flg em{display:block;font:bold 13px/1.3 Tahoma,Verdana,sans-serif;color:#000;border-top:1px solid #000;padding:1px 0}
 .stkl>div{position:relative}.stkl span{position:absolute;left:0;right:0;white-space:nowrap}
 .stkl .wk{font-size:30px;line-height:1;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
 .stkl .nw{display:table;margin:0 auto 5px;font-size:13px;line-height:1.3;padding:1px 6px;background:rgba(0,0,0,.55);color:#c8d4ea;text-shadow:none}.stkl .nw.on{background:#ff0;color:#d00000;border:1px solid #000;font-size:15px}
@@ -170,7 +172,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .shv{background:#ffffe1;color:#000;border-bottom:2px solid #808080;padding:8px 10px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center}.shv.yes{background:#ff0;color:#d00000;font-size:16px}
 .src{border-top:2px groove #fff;padding:4px 10px;font-size:13px;line-height:1.4;color:#222}.src summary{cursor:pointer;width:max-content;padding:7px 14px 7px 0;color:#333;font-weight:bold}.src p{margin:0 0 7px}.src p:empty{display:none}.src .sl{display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:5px}.src a{font-weight:600}
 .stkw{position:relative}.stke{position:absolute;left:8px;right:8px;top:8px;margin:auto;width:fit-content;max-width:430px;background:#ffffe1;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;padding:7px 11px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center;pointer-events:none}.stke[hidden]{display:none}
-@media(max-width:480px){.stkr i{font-size:11px;letter-spacing:-.4px}.stkr small{font-size:10.5px}.stkl .wk{font-size:23px}.stkl .nw{font-size:10.5px;padding:1px 3px}.stkl .nw.on{font-size:12.5px}.stkl .sg{font-size:11px;letter-spacing:-.2px}.stkk{font-size:11.5px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stke{font-size:12.5px}}
+@media(max-width:480px){.stkl .flg em{font-size:10px;letter-spacing:-.5px}.stkr i{font-size:11px;letter-spacing:-.4px}.stkr small{font-size:10.5px}.stkl .wk{font-size:23px}.stkl .nw{font-size:10.5px;padding:1px 3px}.stkl .nw.on{font-size:12.5px}.stkl .sg{font-size:11px;letter-spacing:-.2px}.stkk{font-size:11.5px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stke{font-size:12.5px}}
 .stkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 8px 8px;font-size:13px}
 .stkb button{font:bold 13px Tahoma,Verdana,sans-serif;padding:8px 10px;border:2px outset #fff;background:#c0c0c0;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}
 .stkb button:active{border-style:inset}
@@ -188,7 +190,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 {
 /* snow stake: measured SNOTEL depth, drawn as a snowpack you can swipe away */
 const ST=[["Bozeman","boz","in town","4,900'"],["Bridger",365,"Brackett Creek","7,370'"],["Hyalite",754,"Shower Falls","8,060'"],["Big Sky",590,"Lone Mountain","8,820'"],["Cooke City",480,"Fisher Creek","9,110'"],["Emigrant",635,"Monument Peak","8,740'"]];
-const $=i=>document.getElementById(i),cv=$("stkv"),PX=2,H=170,BASE=6,HEAD=42;
+const $=i=>document.getElementById(i),cv=$("stkv"),PX=2,H=170,BASE=6,HEAD=58;
 /* OLD is the squashed layer of snow from before this week; the stakes read zero at its top */
 const OLD=12,CO=["#ffffff","#7fe3ff","#2f86f0","#0f1f80"];
 /* phones set to Reduce Motion still animate, but get a pause button that sticks */
@@ -321,13 +323,23 @@ function hotel(){
 let snowing=ST.map(()=>new URLSearchParams(location.search).get("snow")==="1");
 window.flakes=()=>{const X=CD.wx||[];if(!X.length||new URLSearchParams(location.search).get("snow")==="1")return;
  const was=snowing.join();snowing=ST.map(s=>X.some(q=>q.name.startsWith(s[0])&&(q.code>=71&&q.code<=77||q.code===85||q.code===86)));if(snowing.join()!==was){table();draw();go()}};
+/* a flag on every stake: the place's name and something you'd know it by. 24 x 14 pixels each */
+const FLAG=[
+ R=>{/* Bozeman: the big white M on the hill */R("#7ec0f0",0,0,24,14);for(let x=0;x<24;x++)R("#3f7a3a",x,Math.round(4-3*Math.sin(x*.14)),1,14);R("#fff",7,5,2,8,15,5,2,8,9,6,1,2,10,7,1,2,11,8,2,2,13,7,1,2,14,6,1,2)},
+ R=>{/* Bridger: the red chair */R("#8fd0ff",0,0,24,14);R("#fff",0,11,24,3,3,10,6,1,15,10,7,1);R("#222",0,1,24,1,11,2,1,3);R("#d00000",6,5,12,1,6,5,1,6,17,5,1,6,6,7,12,2,5,10,14,2);R("#800",9,6,1,4,14,6,1,4)},
+ R=>{/* Hyalite: an ice axe in a frozen waterfall */R("#5a5470",0,0,24,14);R("#bfeaff",2,0,9,14);R("#fff",3,0,1,9,6,0,1,12,9,0,1,7);R("#7cc4ee",4,3,1,9,8,4,1,9);R("#c0c8d4",10,2,8,2,9,3,2,1,17,3,3,1);R("#ffb000",16,3,2,3,17,6,2,4,18,10,2,3)},
+ R=>{/* Big Sky: Lone Peak */R("#2a6fd0",0,0,24,14);for(let y=0;y<13;y++){R("#5b6480",12-y,1+y,y*2+1,1);R("#fff",12-y,1+y,Math.max(1,y+(y%3)-1),1)}R("#8a94b0",13,6,2,4,16,9,2,4)},
+ R=>{/* Cooke City: a sled */R("#ffd23a",0,0,24,14);R("#fff",0,12,24,2);R("#222",3,10,13,2,17,11,5,1);R("#1d9a3c",5,7,8,3,12,6,6,4,18,8,2,2);R("#222",4,5,7,2);R("#7fd0ff",15,3,1,3,16,4,1,2);R("#d00000",12,8,6,1);R("#fff",0,9,2,2,1,7,2,2)},
+ R=>{/* Emigrant: hot springs down the road */R("#8a3f8f",0,0,24,14);R("#f08a4a",0,5,24,3);for(let y=0;y<6;y++)R("#4a2a5c",16-y,3+y,y*2+1,1);R("#fff",16,3,1,1,15,4,2,1);R("#4a3a30",0,9,24,5);R("#38c8d8",3,10,16,3);R("#a8f0f4",5,11,5,1,12,11,4,1);R("#fff",6,6,1,2,7,4,1,2,6,2,1,2,11,7,1,2,10,5,1,2,11,3,1,2)}];
+const flagArt=FLAG.map(f=>{const c=document.createElement("canvas");c.width=24;c.height=14;const q=c.getContext("2d");f((k,...a)=>{q.fillStyle=k;for(let i=0;i<a.length;i+=4)q.fillRect(a[i],a[i+1],a[i+2],a[i+3])});return c.toDataURL()});
+const flg=(s,i)=>`<b class="flg"><img src="${flagArt[i]}" alt=""><em>${s[0]}</em></b>`;
 /* labels on the bars: the week's total on top, new snow as a badge, and each slice named where there's room */
 function table(){
  const v=(s,k)=>{const d=data[s[1]],n=d?d.n[k]:null;return n==null?"\u2013":n===0&&d.tr&&d.tr[k]?"trace":fmt(n)+'"'},k=ppi(),px=y=>Math.round((BASE+OLD+y*k)*PX);
- $("stkr").innerHTML=ST.map((s,i)=>`<i>${s[0]}<small>${v(s,3)} season</small>${snowing[i]?"<small class=\"sn\">\u2744 snowing</small>":""}</i>`).join("");
- $("stkl").innerHTML=ST.map((s,i)=>{const d=data[s[1]];if(!d)return`<div><span style="bottom:${px(0)+6}px;font-size:12px">no reading</span></div>`;
+ $("stkr").innerHTML=ST.map((s,i)=>`<i title="${s[0]}">${v(s,3)}<small>season</small>${snowing[i]?"<small class=\"sn\">\u2744 snowing</small>":""}</i>`).join("");
+ $("stkl").innerHTML=ST.map((s,i)=>{const d=data[s[1]];if(!d)return`<div><span class="flgw" style="bottom:${px(0)+6}px;font-size:12px">${flg(s,i)}no reading</span></div>`;
   const[a,b,c]=d.n,T=dep[i],seg=(hi,lo,cl,tx)=>(hi-lo)*k*PX>=15?`<span class="sg ${cl}" style="bottom:${Math.round((px(hi)+px(lo))/2)}px">${tx}</span>`:"",f=n=>fmt(n)+'"';
-  return`<div><span style="bottom:${px(T)+5}px;top:auto"><span class="nw${a>0?" on":""}${blue&&s[0]==="Bridger"?" bl":""}" style="position:static">${a>0?f(a)+" new":d.tr&&d.tr[0]?"trace":"0 new"}</span><span class="wk" style="position:static">${f(c)}</span></span>${seg(T,T-a,"a","24h")}${seg(T-a,T-b,"b","48h")}${seg(T-b,0,"c",(T-b)*k*PX>=15?"7 days":"")}</div>`}).join("");
+  return`<div><span class="flgw" style="bottom:${px(T)+5}px;top:auto">${flg(s,i)}<span class="nw${a>0?" on":""}${blue&&s[0]==="Bridger"?" bl":""}" style="position:static">${a>0?f(a)+" new":d.tr&&d.tr[0]?"trace":"0 new"}</span><span class="wk" style="position:static">${f(c)}</span></span>${seg(T,T-a,"a","24h")}${seg(T-a,T-b,"b","48h")}${seg(T-b,0,"c","")}</div>`}).join("");
  $("stkt").innerHTML=`<tr><th></th><th>24 hr</th><th>48 hr</th><th>7 days</th><th>Season</th></tr>`+ST.map(s=>`<tr><th>${s[0]}</th>${[0,1,2,3].map(k=>`<td>${v(s,k)}</td>`).join("")}</tr>`).join("");
 }
 const fmt=n=>n<10?+n.toFixed(1):Math.round(n);
@@ -638,7 +650,7 @@ function drawEgg(){
 let bag={k:{},hi:0};try{const s=JSON.parse(localStorage.getItem("stickers"));if(s&&s.k)bag=s}catch(e){}
 const keep=()=>{try{localStorage.setItem("stickers",JSON.stringify(bag))}catch(e){}};
 const EN=["Sled dude","Bigfoot","Grumpy bear","Denim cowboy","Corduroy moose","Stuck sled","Skijoring","Jackalope","Yard sale","Fluffy cow","Snowcat","Lost wagon","Ice fisherman","Snow snake"];
-const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Cinnamon Howls"};
+const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Laika",scott:"Scott"};
 const ALL=EN.length+Object.keys(LN).length+6;
 const count=()=>Object.keys(bag.k).length;
 const bookBtn=()=>{$("stkb").textContent=`Sticker book ${count()}/${ALL}`};
@@ -1133,7 +1145,8 @@ let s=0;try{s=+localStorage.getItem("nordic3")||0}catch(e){}show(NG[s]?s:0);
 .avg{padding:8px;color:#000}.avg canvas{display:block;width:100%;max-width:440px;margin:0 auto;background:#eaf2fc;border:2px inset #fff;cursor:pointer;image-rendering:pixelated}.avg canvas.play{touch-action:none;cursor:ew-resize}
 .avr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;justify-content:center}.avr button{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:10px 11px;cursor:pointer}.avr button:active,.avr button[aria-pressed=true]{border-style:inset;background:#a8a8a8;box-shadow:none}.avr #avgo{background:#ffff00}.avr #avgo:active{background:#dddd00}
 .avp{background:#fff;border:2px inset #fff;padding:9px 11px;font-size:14px}.avp h3{margin:0 0 6px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif;color:#d00000}.avp h3 small{display:block;font:bold 12px Tahoma,Verdana,sans-serif;color:#000080;margin-bottom:2px}.avp p{margin:6px 0}.avp .avb{margin:0 0 8px}
-.avd{border:2px solid #000;padding:8px 10px;margin:0 0 12px;background:#ffffe1}.avl{display:grid;gap:3px;margin:0 0 8px}.avl div{display:flex;align-items:stretch}.avl span{width:64px;padding:3px 0;font-weight:bold}.avl b{flex:1;padding:3px 8px;border:1px solid #000}.avi{display:flex;gap:9px;border-top:1px dashed #000;padding:8px 0 2px}.avi>b{flex:none;width:24px;height:24px;line-height:24px;text-align:center;background:#000080;color:#fff}.avi h4{margin:0;font:bold 15px Verdana,Tahoma,sans-serif;color:#d00000}.avi p{margin:3px 0}.avcta{display:block;margin:12px 0;padding:38px 10px;background:#ffff00;color:#d00000;border:7px outset #ffd000;box-shadow:3px 3px 0 #000;text-align:center;text-decoration:none;font:bold clamp(34px,10vw,54px)/1.08 Verdana,Tahoma,sans-serif}.avcta:active{border-style:inset}.avcta small{display:block;font:bold 17px/1.35 Tahoma,Verdana,sans-serif;color:#000;margin:12px 0}.avcta.pre{padding:12px 10px;margin:4px 0 8px;border-width:4px;font-size:21px;line-height:1.2}.avcta.pre small{font-size:14px;margin:4px 0 0}.avx{border:2px solid #d00000;padding:0 10px 6px;margin:0 0 12px}.avx h3{margin:0 -10px 8px;padding:7px 10px;background:#d00000;color:#fff}.avx h3 small{color:#ffff66;font-size:12.5px}
+.avd{border:2px solid #000;padding:8px 10px;margin:0 0 12px;background:#ffffe1}.avl{display:grid;gap:3px;margin:0 0 8px}.avl div{display:flex;align-items:stretch}.avl span{width:64px;padding:3px 0;font-weight:bold}.avl b{flex:1;padding:3px 8px;border:1px solid #000}.avs{border:2px inset #fff;background:#fff;padding:9px 11px;margin:0 0 8px}.avs h3{margin:0 0 4px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif;color:#000080}.avs p{margin:4px 0;font-size:14px}.avs .day{background:#ffff99;border:2px dashed #d00000;padding:6px 8px;font-weight:bold}.avsg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.avsg button{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;padding:8px 6px;font:12.5px/1.3 Tahoma,Verdana,sans-serif;text-align:left;cursor:pointer}.avsg button b{display:block;font-size:13.5px}.avsg button i{display:block;margin-top:4px;font-style:normal;font-weight:bold;color:#000080}.avsg button.can{background:#ffff66}.avsg button.on{background:#c8f5c8;border-style:inset}.avsg button[aria-disabled=true]{color:#444}.avsg button[aria-disabled=true] i{color:#444}
+.avi{display:flex;gap:9px;border-top:1px dashed #000;padding:8px 0 2px}.avi>b{flex:none;width:24px;height:24px;line-height:24px;text-align:center;background:#000080;color:#fff}.avi h4{margin:0;font:bold 15px Verdana,Tahoma,sans-serif;color:#d00000}.avi p{margin:3px 0}.avcta{display:block;margin:12px 0;padding:38px 10px;background:#ffff00;color:#d00000;border:7px outset #ffd000;box-shadow:3px 3px 0 #000;text-align:center;text-decoration:none;font:bold clamp(34px,10vw,54px)/1.08 Verdana,Tahoma,sans-serif}.avcta:visited{color:#d00000}.avcta:active{border-style:inset}.avcta small{display:block;font:bold 17px/1.35 Tahoma,Verdana,sans-serif;color:#000;margin:12px 0}.avcta.pre{padding:12px 10px;margin:4px 0 8px;border-width:4px;font-size:21px;line-height:1.2}.avcta.pre small{font-size:14px;margin:4px 0 0}.avx{border:2px solid #d00000;padding:0 10px 6px;margin:0 0 12px}.avx h3{margin:0 -10px 8px;padding:7px 10px;background:#d00000;color:#fff}.avx h3 small{color:#ffff66;font-size:12.5px}
 .avf{display:flex;gap:12px;align-items:center}.avf svg{flex:none;width:118px;height:118px}.avf p:first-child{margin-top:0}
 </style>
 <h2>Pick your line: the avalanche game</h2>
@@ -1142,6 +1155,7 @@ let s=0;try{s=+localStorage.getItem("nordic3")||0}catch(e){}show(NG[s]?s:0);
 <div class="avr" id="avz" role="group" aria-label="Pick an area"></div>
 <canvas id="avc" width="600" height="750" role="img" aria-label="Avalanche game. Steer a skier down a mountain and stay off steep slopes."></canvas>
 <div class="avr"><button type="button" id="avgo">Drop in</button><button type="button" id="avs" aria-pressed="true">Danger layer: ON</button><button type="button" id="ave" aria-pressed="false">Easy mode: OFF</button></div>
+<div class="avs" id="avshop"></div>
 <div class="avp" id="avp" aria-live="polite"><p>Loading today's avalanche problem…</p></div>
 <a class="avcta" target="_blank" rel="noopener" href="https://www.mtavalanche.com/avalanche-forecast"><small>Going out? This is only a game.</small>READ THE FULL DAILY AVALANCHE REPORT ↗<small>Get every detail from GNFAC before you go.</small></a>
 <details class="src"><summary>What's on the mountain</summary><p><b>Pick your line:</b> a few times each run you stop and choose. Match each line's direction and elevation to the rose, then read the clues. The game won't tell you which one is right until the end.</p><p><b>Danger layer:</b> steep slopes on the report's list get today's danger color for that elevation. The rating covers the whole elevation, and the list says which directions have the problem. A steep slope with no color still isn't automatically safe.</p><p><b>Red STEEP signs:</b> 33° and up, with red arrows. You go faster, hit bigger jumps and earn more stoke. It's also where avalanches happen, a hard landing adds a lot of stress, and one slide takes all your stoke. Some steep slopes hold and some don't, and nothing tells you which. The higher today's danger rating, the more of them go. The odds are exaggerated for the game.</p><p><b>Green MELLOW signs:</b> under 30°, with smaller jumps. Finish without touching anything steep and your stoke doubles.</p><p><b>Easy mode:</b> no choices, just green markers down the mellow way, under 30° and clear of what's above.</p><p><b>PWL:</b> a persistent weak layer, sugary snow buried in the pack. You can't see it from the surface. Ski over a snow pit and it shows up in purple for a few seconds.</p><p><b>Wind loaded:</b> drifted snow that adds weight to a slope. It looks smooth and rounded.</p><p><b>Wind scoured:</b> snow blown down to a thin, rocky crust. That snow landed somewhere else, usually on the slope next door.</p><p><b>Terrain traps:</b> gullies, cliffs and trees below a slope. They make even a small slide much worse.</p><p><b>Recent slide:</b> the clearest sign that similar slopes could go too.</p></details>
@@ -1260,25 +1274,25 @@ function start(){
  /* the avalanche center can be slow: hold the start until its report is in */
  if(D.state==="none"){wait=true;if(!G)idle();paint();return}
  if(Date.now()-at>6e5||D.t&&D.state==="ok"&&day(D.t)!==day(new Date()))load();
- G={mode:"run",pit:0,...build(),x:W/2,tx:null,y:40,cam:-22,v:1.2,vx:0,m:0,tr:[],t:0,bur:0,bait:0,soft:0,luck:0,bonk:0,inv:0,air:0,at:0,imp:0,z:0,st:0,pts:0,deg:15,fast:0,msg:"",mt:0,band:-1,bt:0,keys:0};
+ G={mode:"run",pit:0,...build(),x:W/2,tx:null,y:40,cam:-46,v:1.2,vx:0,m:0,tr:[],t:0,bur:0,bait:0,soft:0,luck:0,bonk:0,inv:0,air:0,at:0,imp:0,z:0,st:0,pts:0,deg:15,fast:0,msg:"",mt:0,band:-1,bt:0,keys:0};
  cv.classList.add("play");$("avgo").textContent="Start over";panel();const r=cv.getBoundingClientRect();if(r.top<44||r.bottom>innerHeight)cv.scrollIntoView({block:"center"});go()}
-const TRICK=[["BACKFLIP",-1],["360",1],["DAFFY",0],["SPREAD EAGLE",0],["COSSACK",0]];
+const BIGT=[["DOUBLE BACKFLIP",-2],["720",2]],TRICK=[["BACKFLIP",-1],["360",1],["DAFFY",0],["SPREAD EAGLE",0],["COSSACK",0]];
 const say=(m,t=45)=>{G.msg=m;G.mt=t};
 function run(dt){
  const o=G;o.t+=dt;const b=Math.min(2,o.y/LEN|0);if(b!==o.band){o.band=b;o.bt=80}o.bt-=dt;o.mt-=dt;o.inv-=dt;
  const on=o.S.find(s=>{if(s.old||o.y<s.y||o.y>s.y+s.h)return false;const e=edge(s,o.y);return e&&o.x>e[0]&&o.x<e[1]}),steep=on&&!on.soft;
  if(steep&&!on.in){on.in=1;o.st++;if(o.mt<=0)say(on.ang+"\u00B0 STEEP!",26)}
  o.deg+=((on?on.ang:13+4*Math.sin(o.y*.02))-o.deg)*Math.min(1,.25*dt);o.fast+=((steep?1:0)-o.fast)*Math.min(1,.12*dt);
- const max=(1.75+o.y/END*.55)*(steep?1.6:on?1.12:1);o.v+=(max-o.v)*(steep?.1:.05)*dt;o.pts+=(steep?3:on?1.2:.25)*dt;
- if(o.air>0){o.air-=dt;const p=1-Math.max(0,o.air)/o.at;o.z=Math.sin(p*Math.PI)*(o.big?24:12);if(o.air<=0){o.z=0;o.imp=o.big?.3:0;o.pts+=o.big?150:50;o.puff=9;say((o.big?"STOMPED IT! +150":"NICE POP! +50"),26)}}
- else for(const k of o.K)if(!k.did&&Math.abs(k.x-o.x)<(k.big?17:13)&&Math.abs(k.y-o.y)<4){k.did=1;o.big=k.big;o.at=o.air=k.big?27:15;o.trick=k.big?TRICK[rnd()*TRICK.length|0]:null;if(k.big)say(o.trick[0]+"!",27);break}
+ const max=(1.75+o.y/END*.55)*(steep?1.6:on?1.12:1);o.v+=(max-o.v)*(steep?.1:.05)*dt;o.pts+=(steep?3:on?(has("fat")?2.4:1.2):.25)*dt;
+ if(o.air>0){o.air-=dt;const p=1-Math.max(0,o.air)/o.at;o.z=Math.sin(p*Math.PI)*(o.big?24:12)*(has("twin")?1.35:1);if(o.air<=0){o.z=0;o.imp=o.big?.3:0;o.pts+=o.big?150:50;o.puff=9;say((o.big?"STOMPED IT! +150":"NICE POP! +50"),26)}}
+ else for(const k of o.K)if(!k.did&&Math.abs(k.x-o.x)<(k.big?17:13)&&Math.abs(k.y-o.y)<4){k.did=1;o.big=k.big;const tw=has("twin"),TR=tw?TRICK.concat(BIGT,BIGT):TRICK;o.at=o.air=(k.big?27:15)*(tw?1.3:1);o.trick=k.big?TR[rnd()*TR.length|0]:null;if(k.big)say(o.trick[0]+"!",27);break}
  if(o.puff>0)o.puff-=dt;
- const want=o.keys?o.keys*2.7:o.tx==null?0:clamp((o.tx-o.x)*.16,-2.9,2.9);o.vx+=(want-o.vx)*Math.min(1,.3*dt);o.x=clamp(o.x+o.vx*dt,6,W-6);o.y+=(o.v-Math.abs(o.vx)*.1)*dt;o.cam=o.y-62;
+ const want=o.keys?o.keys*2.7:o.tx==null?0:clamp((o.tx-o.x)*.16,-2.9,2.9);o.vx+=(want-o.vx)*Math.min(1,.3*dt);o.x=clamp(o.x+o.vx*dt,6,W-6);o.y+=(o.v-Math.abs(o.vx)*.1)*dt;o.cam=o.y-86;
  o.tr.push([o.x,o.y]);if(o.tr.length>70)o.tr.shift();
 if(!(o.air>0)){const c=o.S.find(s=>s.tr&&s.tr.k!=="trees"&&o.x>s.tr.l&&o.x<s.tr.r&&Math.abs(o.y-s.tr.y-3)<5);if(c&&!c.dunk){c.dunk=1;o.v=.25;o.bonk++;say(c.tr.k==="creek"?"DOWN IN THE CREEK!":"CLIFFED OUT!",40)}}
  if(o.inv<=0&&!(o.air>0))for(const t of o.T)if(Math.abs(t.x-o.x)<7&&Math.abs(t.y-o.y)<5){o.v=.2;o.vx=(o.x<t.x?-1:1)*2.6;o.tx=clamp(o.x+(o.x<t.x?-22:22),8,W-8);o.inv=35;o.bonk++;say(t.k?"CORE SHOT!":"TREE!");break}
  o.B=o.B.filter(q=>{if(Math.abs(q.x-o.x)<11&&Math.abs(q.y-o.y)<9){o.bur++;o.pts+=25;if(q.bait){o.bait++;q.s.ate=1}if(!(o.air>0))say("WILD CRUMB PASTRY! +25",24);return false}return true});
- if(o.pit>0)o.pit-=dt;o.X=o.X.filter(q=>{if(Math.abs(q.x-o.x)<14&&Math.abs(q.y-o.y)<10){o.pit=230;say([4,5].includes(D.P[0].id)?"PIT DUG: PWL IN THERE!":"PIT DUG: WEAK SNOW!",60);return false}return true});
+ if(o.pit>0)o.pit-=dt;o.X=o.X.filter(q=>{if(Math.abs(q.x-o.x)<14&&Math.abs(q.y-o.y)<10){o.pit=has("pit")?460:230;say([4,5].includes(D.P[0].id)?"PIT DUG: PWL IN THERE!":"PIT DUG: WEAK SNOW!",60);return false}return true});
  for(const q of o.C)if(!q.did&&o.x>q.x&&o.x<q.x+q.w&&o.y>q.y&&o.y<q.y+q.h){q.did=1;o.v*=.5;say("WIND SCOURED. THIN!",40)}
  if(!easy&&!(o.air>0)){const c=o.Q.find(q=>!q.did&&o.y>=q.y);if(c){c.did=1;o.mode="pick";o.pick=c;o.pd=0;o.keys=0;o.pt=performance.now();cv.setAttribute("aria-label","Pick your line. "+c.opt.map((q,i)=>`${i+1}: ${optText(q).join(". ")}`).join(" "));return}}
  if(o.go&&o.y>o.go.y)o.go=null;
@@ -1293,7 +1307,25 @@ if(!(o.air>0)){const c=o.S.find(s=>s.tr&&s.tr.k!=="trees"&&o.x>s.tr.l&&o.x<s.tr.
  o.imp=0;
  if(o.m>=1)return slide(who);
  for(const s of o.S)if(s.in&&!s.out&&o.y>s.y+s.h){s.out=1;if(s.hot&&o.mt<=0)say("GOT AWAY WITH ONE",34)}
- if(o.y>=END){o.mode="win";o.wt=performance.now();o.t=0;o.clean=!o.st;o.pts=Math.round(o.pts)*(o.clean?2:1);o.rec=o.pts>best;if(o.rec){best=o.pts;try{localStorage.setItem("avbest",best)}catch(e){}}done(`Made it to the trailhead with ${o.pts} stoke. ${o.st?"You did ski steep terrain and got away with it.":"You stayed off every steep slope."}`);panel();$("avp").insertAdjacentHTML("beforeend",debrief())}}
+ if(o.y>=END){o.mode="win";o.wt=performance.now();o.t=0;o.clean=!o.st;o.pts=Math.round(o.pts)*(o.clean?2:1);o.rec=o.pts>best;if(o.rec){best=o.pts;try{localStorage.setItem("avbest",best)}catch(e){}}finish(true);done(`Made it to the trailhead with ${o.pts} stoke. ${o.st?"You did ski steep terrain and got away with it.":"You stayed off every steep slope."}`);panel();$("avp").insertAdjacentHTML("beforeend",debrief())}}
+/* ---------- pastries, streak and gear: saved on this device only. You only get paid for making it home ---------- */
+const GEAR=[["suit","Hot pink one-piece",20,"Does nothing. Looks incredible."],["pit","Snow study kit",40,"Snow pits show the weak layer twice as long."],["fat","Fat skis",60,"Double stoke on mellow powder."],["twin","Twin tips",90,"Bigger air, doubles and 720s."],["dog","Laika the husky",150,"She runs behind you."],["gold","Gold skis",300,"Everyone at the trailhead will know."]];
+let gear={p:0,own:{},off:{},day:"",str:0,paid:""};try{const s=JSON.parse(localStorage.getItem("avgear"));if(s&&s.own)gear={...gear,...s}}catch(e){}
+const has=k=>!!gear.own[k]&&!gear.off[k],ago=()=>day(new Date(Date.now()-864e5)),streak=()=>gear.day===day(new Date())||gear.day===ago()?gear.str:0;
+const pastry=n=>`${n.toLocaleString()} pastr${n===1?"y":"ies"}`,bonus=s=>10+2*Math.min(s,10);
+function shop(){
+ const now=day(new Date()),paid=gear.paid===now,s=streak(),next=gear.day===now?s:s+1;
+ $("avshop").innerHTML=`<h3>Gear shop</h3><p>You have <b>${pastry(gear.p)}</b>${s?` and a <b>${s}-day streak</b>`:""}.</p><p class="day">${paid?`Today's bonus is yours. Come back tomorrow for +${bonus(s+1)}.`:`Daily bonus: make it home today for +${bonus(next)} pastries.`}</p><p>Grab pastries on the way down. You only keep them if you make it home, and they double if you never touch a steep slope.</p><div class="avsg">${GEAR.map(([k,n,c,d])=>{const o=gear.own[k],can=!o&&gear.p>=c;return`<button type="button" data-k="${k}" class="${o?(gear.off[k]?"":"on"):can?"can":""}" ${o?`aria-pressed="${!gear.off[k]}"`:can?"":'aria-disabled="true"'}><b>${n}</b>${d}<i>${o?(gear.off[k]?"Yours. Tap to wear":"Wearing it"):can?`Buy for ${c}`:`${c} pastries`}</i></button>`}).join("")}</div>`;
+ const b=$("avnav");if(b)b.textContent=paid?"Avy game":`Avy game +${bonus(next)}`}
+const saveGear=()=>{try{localStorage.setItem("avgear",JSON.stringify(gear))}catch(e){}shop()};
+function finish(home){
+ const o=G,now=day(new Date());if(gear.day!==now){gear.str=gear.day===ago()?gear.str+1:1;gear.day=now}
+ o.earn=o.bonus=0;if(home){o.earn=o.bur*(o.clean?2:1);if(gear.paid!==now){gear.paid=now;o.bonus=bonus(gear.str)}gear.p+=o.earn+o.bonus}saveGear()}
+$("avshop").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g0=GEAR.find(q=>q[0]===b.dataset.k),k=g0[0];
+ if(gear.own[k]){if(gear.off[k])delete gear.off[k];else gear.off[k]=1}else if(gear.p>=g0[2]){gear.p-=g0[2];gear.own[k]=1}else return;
+ saveGear();const n=$("avshop").querySelector(`[data-k="${k}"]`);if(n)n.focus({preventScroll:true});paint()};
+/* the husky, running */
+function pup(x,y,t){const C="#b8622a",F="#fff4e4",l=calm?0:Math.sin(t*.8)*2;R("rgba(30,50,90,.25)",x-5,y+3,10,2);R(C,x-3,y-8,6,10);R(F,x-1,y-8,2,8);R(C,x-3,y+1+l,2,3);R(C,x+1,y+1-l,2,3);R(C,x-1+l*.6,y-13,2.4,6);R(F,x-1+l*.6,y-14,2.4,2);R(C,x-3.5,y-1,7,5);R(F,x-2,y+1,4,4);R("#111",x-.8,y+4,1.6,1.4);R("#8a4018",x-3.5,y-3,2,3);R("#8a4018",x+1.5,y-3,2,3)}
 /* ---------- pick your line: clues only, no verdict ---------- */
 function optText(q){const s=q.s;if(!s)return["The middle, under 30\u00B0","No steep slope on it. Less stoke."];if(s.soft)return[`${s.ang}\u00B0 ${ASP[s.a]}-facing`,"Mellow powder. Nice and soft."];
  return[`${s.ang}\u00B0 ${ASP[s.a]}-facing`,["Big stoke.",s.wind?"Smooth, drifted pillows.":"",s.tr?{creek:"Creek gully below.",cliff:"Cliff below.",trees:"Tight trees below."}[s.tr.k]:""].filter(Boolean).join(" ")]}
@@ -1336,12 +1368,12 @@ function sliding(dt){
  if(o.t>16){o.pv=Math.min(o.pv+ac*.85*dt,wet?2.8:4);if(ty&&o.py>ty+3)o.pv=0;o.py+=o.pv*dt;o.rot+=.13*o.pv*dt;o.x+=Math.sin(o.t*.2)*.5*dt;o.x=clamp(o.x,8,W-8);o.cam+=(o.py-95-o.cam)*.06*dt;
   if(!wet&&o.cl.length<70&&rnd()<.8)o.cl.push({x:o.x+(rnd()-.5)*90,y:o.py+(rnd()-.35)*70,r:3+rnd()*4,l:1})}
  for(const c of o.cl){c.r+=.45*dt;c.l-=.012*dt;c.y+=1.2*dt}o.cl=o.cl.filter(c=>c.l>0);
- if(o.t>105){o.mode="why";o.t=0;done(`Caught in a ${PROB[o.s.p.id].n} avalanche. ${PROB[o.s.p.id].cap.join(" ")}`)}}
+ if(o.t>105){o.mode="why";o.t=0;finish(false);done(`Caught in a ${PROB[o.s.p.id].n} avalanche. ${PROB[o.s.p.id].cap.join(" ")}`)}}
 /* ---------- drawing ---------- */
 const R=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 function T(s,x,y,z,c,al="left",o="#000"){g.font=`bold ${z}px ${FONT}`;g.textAlign=al;g.textBaseline="alphabetic";if(o){g.strokeStyle=o;g.lineWidth=2.4;g.lineJoin="round";g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)}
 function wrap(s,x,y,w,z,c,lh=z*1.3){g.font=`bold ${z}px ${FONT}`;let l="",out=[];for(const k of s.split(" ")){if(l&&g.measureText(l+" "+k).width>w){out.push(l);l=k}else l=l?l+" "+k:k}out.push(l);out.forEach((q,i)=>T(q,x,y+i*lh,z,c,"left",null));return y+out.length*lh}
-function man(x,y,lean,rot){g.save();g.translate(x,y);if(rot)g.rotate(rot);g.save();g.rotate(-lean*.28);R("#222",-3.4,-5,1.6,12);R("#222",1.8,-5,1.6,12);g.restore();R("#111",-3,-5,6,5);R("#ff7a00",-4.5,-11,9,7);R("#c85a00",-4.5,-5.5,9,1.5);R("#f0c090",-6,-8,1.8,3);R("#f0c090",4.2,-8,1.8,3);R("#2050d0",-2.7,-15.5,5.4,5);R("#70e0ff",-2.7,-12.3,5.4,1.6);g.restore()}
+function man(x,y,lean,rot){const s=has("suit"),J=s?"#ff3fa4":"#ff7a00",J2=s?"#c01874":"#c85a00",P=s?"#ff3fa4":"#111",S=has("gold")?"#e8b400":"#222",w=has("fat")?2.6:1.6,u=has("twin")?1.6:0;g.save();g.translate(x,y);if(rot)g.rotate(rot);g.save();g.rotate(-lean*.28);R(S,-2.6-w/2,-5-u,w,12+u);R(S,2.6-w/2,-5-u,w,12+u);if(has("gold")){R("#fff3a0",-2.6-w/2,4,w,2);R("#fff3a0",2.6-w/2,4,w,2)}g.restore();R(P,-3,-5,6,5);R(J,-4.5,-11,9,7);R(J2,-4.5,-5.5,9,1.5);R("#f0c090",-6,-8,1.8,3);R("#f0c090",4.2,-8,1.8,3);R("#2050d0",-2.7,-15.5,5.4,5);R("#70e0ff",-2.7,-12.3,5.4,1.6);g.restore()}
 function tree(t){const s=t.s,x=t.x,y=t.y;if(t.k){R("#777783",x-6*s,y-5*s,12*s,6*s);R("#9a9aa6",x-4*s,y-8*s,7*s,4*s);R("#fff",x-3*s,y-9*s,5*s,2*s);return}
  R("rgba(60,90,140,.25)",x-7*s,y-1,15*s,3);R("#5a3a20",x-1,y-3*s,2.4,4*s);for(let i=0;i<4;i++){const w=(7-i*1.6)*s,q=y-3*s-i*5*s;R("#1c4a3c",x-w,q-5*s,w*2,5*s);R("#e8f2ff",x-w,q-5*s,w*.9,1.4)}}
 function burr(x,y){/* a croissant */R("#6e3a10",x-8,y+1,3,4);R("#6e3a10",x+5,y+1,3,4);R("#6e3a10",x-6,y-3,12,7);R("#6e3a10",x-3,y-5,6,3);R("#e09a3c",x-7,y+1,2,3);R("#e09a3c",x+5,y+1,2,3);R("#e09a3c",x-5,y-2,10,5);R("#f6c870",x-2,y-4,4,6);R("#a85c1c",x-3,y-2,1,5);R("#a85c1c",x+2,y-2,1,5)}
@@ -1400,21 +1432,22 @@ function world(){
   for(const k of o.cl){g.fillStyle=`rgba(255,255,255,${(k.l*.75).toFixed(2)})`;g.beginPath();g.arc(k.x,k.y,k.r,0,7);g.fill()}man(o.x,o.py,0,o.rot)
  }
  [...o.T].sort((a,b)=>a.y-b.y).forEach(t=>seen(t.y)&&tree(t));
+ if(has("dog")){if(o.mode==="win")pup(W/2+18,END+6,0);else if(o.tr.length>14&&/run|slide/.test(o.mode)){const q=o.tr[o.tr.length-14];pup(q[0]+9,q[1],o.mode==="run"?o.t:0)}}
  if(o.mode==="run"&&(o.inv<=0||(o.t/3|0)%2)){const z=o.z||0,p=o.air>0?1-o.air/o.at:0;if(z){g.fillStyle="rgba(30,50,90,.35)";g.beginPath();g.ellipse(o.x,o.y+5,7-z*.1,3,0,0,7);g.fill()}g.save();g.translate(o.x,o.y-z);g.scale(1+z/70,1+z/70);man(0,0,z?0:o.vx,o.air>0&&o.trick&&!calm?o.trick[1]*p*6.283:0);if(o.air>0&&o.trick&&!o.trick[1]){R("#222",-11,2,9,1.7);R("#222",2,2,9,1.7)}g.restore();if(o.puff>0)for(let i=0;i<12;i++)R("#fff",o.x-14+rnd()*28,o.y-2+rnd()*8,3,3);if(o.fast>.4&&!z)for(let i=0;i<5;i++)R("#fff",o.x-8+rnd()*16,o.y-16-rnd()*14,2.4,2.4);if(Math.abs(o.vx)>1.2)for(let i=0;i<4;i++)R("#cfe0f5",o.x-Math.sign(o.vx)*(4+rnd()*9),o.y-3+rnd()*8,2,2)}
  if(o.mode==="win")man(W/2,END+8,0);
  g.restore()}
 function hud(){
  const o=G;R("rgba(0,0,80,.88)",0,0,W,17);T(BAND[o.band<0?0:o.band].toUpperCase()+" MTN",5,12,8.5,"#fff","left",null);T(Math.round(clamp(END-o.y,0,END)).toLocaleString()+" ft to go",W-5,12,8.5,"#ffff66","right",null);
- const bn=Math.max(0,o.band);strip(bn,17,11);if(shade&&o.mode==="run"){g.globalAlpha=.92;R("#fff",3,H-68,38,38);ros(22,H-49,17,bn);g.globalAlpha=1}
- if(o.bt>0&&o.mode==="run"&&o.mt<=0){T(BAND[o.band].toUpperCase()+" ELEVATIONS",W/2,43,11,"#fff","center")}
+ const bn=Math.max(0,o.band);strip(bn,17,11);if(shade&&o.mode==="run"){g.globalAlpha=.92;R("#fff",3,H-41,38,38);ros(22,H-22,17,bn);g.globalAlpha=1}
+ if(o.bt>0&&o.mode==="run"&&o.mt<=0){T(BAND[o.band].toUpperCase()+" ELEVATIONS",W/2,62,11,"#fff","center")}
  if(o.mode==="run"){
   if(o.fast>.15&&!calm){g.globalAlpha=Math.min(1,o.fast)*.8;for(let i=0;i<9;i++){const y=250-((o.t*9+i*61)%250);R("#fff",i%2?3+i*2:W-6-i*2,y,1.6,26)}g.globalAlpha=1}
-  if(o.fast>.15){g.globalAlpha=Math.min(1,o.fast);R("#ff2020",0,17,3,H-17);R("#ff2020",W-3,17,3,H-17);g.globalAlpha=1}
-  const a=Math.round(o.deg),c=a<30?"#40e060":a<35?"#ffb020":"#ff4040";R("#000",3,H-29,52,26);R(c,4,H-28,50,24);T(a+"\u00B0",29,H-14,13,"#000","center",null);T(a<30?"MELLOW":"STEEP",29,H-6,7,"#000","center",null);
+  if(o.fast>.15){g.globalAlpha=Math.min(1,o.fast);R("#ff2020",0,49,3,H-49);R("#ff2020",W-3,49,3,H-49);g.globalAlpha=1}
+  const a=Math.round(o.deg),c=a<30?"#40e060":a<35?"#ffb020":"#ff4040";/* slope angle: right above the skier, where you're already looking */R("#000",0,28,W,21);R(c,0,28,W,20);T(`${a}\u00B0 ${a<30?"MELLOW":"STEEP"}`,W/2,43.5,15,"#000","center",null);
   R("#000",W-55,H-29,52,26);R("#ffff66",W-54,H-28,50,24);T(Math.round(o.pts).toLocaleString(),W-29,H-14,o.pts<9999?12:10,"#000","center",null);T("STOKE",W-29,H-6,7,"#000","center",null)}
  if(o.m>.03||o.mode==="slide"){const m=o.mode==="slide"?1:Math.min(1,o.m);R("#000",W/2-41,H-17,82,11);R("#fff",W/2-40,H-16,80,9);R(m>.6?"#e00000":"#ff9900",W/2-40,H-16,80*m,9);T("SKETCHY",W/2,H-20,8.5,"#ffff66","center")}
- if(o.mode==="slide"&&o.t<60){T(PROB[o.s.p.id].k==="loose"?"IT'S RUNNING!":PROB[o.s.p.id].k==="cornice"?"CRACK!":"IT'S SLIDING!",W/2,44,18,"#ff4040","center","#fff")}
- else if(o.mode==="run"&&o.mt>0)T(o.msg,W/2,44,Math.min(15,185/o.msg.length*1.35),o.m>.1?"#ff4040":"#ffff66","center",o.m>.1?"#fff":"#000")}
+ if(o.mode==="slide"&&o.t<60){T(PROB[o.s.p.id].k==="loose"?"IT'S RUNNING!":PROB[o.s.p.id].k==="cornice"?"CRACK!":"IT'S SLIDING!",W/2,62,18,"#ff4040","center","#fff")}
+ else if(o.mode==="run"&&o.mt>0)T(o.msg,W/2,63,Math.min(15,185/o.msg.length*1.35),o.m>.1?"#ff4040":"#ffff66","center",o.m>.1?"#fff":"#000")}
 /* ---------- why this slope: checked against the report ---------- */
 function reasons(){
  const o=G,s=o.s,p=s.p,q=PROB[p.id],L=[];
@@ -1427,7 +1460,7 @@ function reasons(){
  if(s.ate)L.push(["It was tempting","You went for the pastries. In real life it's fresh powder."]);
  return L}
 function why(){
- const o=G;R("#ffffe1",0,0,W,H);R("#d00000",0,0,W,34);T("CAUGHT!",W/2,15,14,"#fff","center",null);T(o.pts>=1?`It took all ${Math.round(o.pts).toLocaleString()} of your stoke`:"Why that slope got you",W/2,28,9.5,"#ffff66","center",null);
+ const o=G;R("#ffffe1",0,0,W,H);R("#d00000",0,0,W,34);T("CAUGHT!",W/2,15,14,"#fff","center",null);T(o.pts>=1?`Lost: ${Math.round(o.pts).toLocaleString()} stoke${o.bur?" and "+pastry(o.bur):""}`:"Why that slope got you",W/2,28,9.5,"#ffff66","center",null);
  let y=50;for(const[a,b]of reasons().slice(0,5)){if(y>(D.P.length>1?178:206))break;R("#d00000",8,y-7.5,8,8);T(a,21,y,10.5,"#000080","left",null);y=wrap(b,21,y+11.5,W-28,8.6,"#000",10.8)+4}
  const al=D.P.filter(p=>p!==o.s.p);if(al.length){R("#000",0,H-52,W,30);R("#ffff00",0,H-51,W,28);T("ALSO OUT THERE, JUST AS IMPORTANT:",W/2,H-40,8,"#000","center",null);T(al.map(p=>PROB[p.id].n.toUpperCase()).join(" + "),W/2,H-27,al.length>1?9:12,"#d00000","center",null)}
  R("#000080",0,H-22,W,22);T("TAP TO SEE INSIDE THE SNOW",W/2,H-8,9,"#fff","center",null)}
@@ -1461,11 +1494,11 @@ function cut(){
  if(st===2&&slab)T(p.id===9?"WHOLE SNOWPACK":"CROWN",p.id===9?6:20,52,9,"#fff");
  R("#ffffe1",0,180,W,H-180);R("#000",0,180,W,1.5);wrap(q.cap[st],8,195,W-16,10,"#000",13);T("TAP FOR THE DAY'S BIG ISSUES",W/2,H-5,8.5,"#d00000","center",null)}
 function win(){
- const o=G;world();g.translate(0,84);R("#000",13,43,W-26,118);R("#ffffe1",15,45,W-30,114);T("MADE IT HOME",W/2,64,15,"#208040","center",null);
- let y=82;const ln=(s,c="#000")=>{y=wrap(s,24,y,W-48,9.5,c,12.5)+2};
- ln(`${o.pts.toLocaleString()} stoke${o.clean?", doubled for a mellow run":""}. ${o.rec?"New best!":best?`Best: ${best.toLocaleString()}.`:""}`,"#000080");
- if(o.st)ln(`You skied ${o.st} steep slope${o.st>1?"s":""} and got away with it.${(k=>k?` ${k} ${k>1?"were":"was"} ready to slide.`:"")(o.S.filter(s=>s.in&&s.hot&&s.tch>1).length)} Lucky isn't safe.`,"#d00000");else ln("You stayed off every steep slope that could slide.");
- ln(`${o.bur} Wild Crumb pastr${o.bur===1?"y":"ies"}${o.bonk?`, ${o.bonk} bonk${o.bonk>1?"s":""}`:""}${o.soft?`, ${o.soft} mellow pow lap${o.soft>1?"s":""}`:""}.`);T("TAP FOR THE DAY'S BIG ISSUES",W/2,153,8.5,"#d00000","center",null)}
+ const o=G;world();g.translate(0,66);R("#000",13,43,W-26,136);R("#ffffe1",15,45,W-30,132);T("MADE IT HOME",W/2,64,15,"#208040","center",null);
+ let y=82;const ln=(s,c="#000")=>{y=wrap(s,22,y,W-42,8.6,c,11)+2};
+ ln(`${o.pts.toLocaleString()} stoke${o.clean?" (doubled)":""}. ${o.rec?"New best!":best?`Best: ${best.toLocaleString()}.`:""}`,"#000080");
+ if(o.st)ln(`You skied ${o.st} steep slope${o.st>1?"s":""} and got away with it.${(k=>k?` ${k} ${k>1?"were":"was"} ready to slide.`:"")(o.S.filter(s=>s.in&&s.hot&&s.tch>1).length)} Lucky isn't safe.`,"#d00000");else ln("You never touched a steep slope.");
+ ln(`${pastry(o.earn)} banked${o.clean&&o.earn?" (doubled)":""}. ${gear.p.toLocaleString()} total.`);if(o.bonus)ln(`Daily bonus: +${o.bonus}! Day ${gear.str}.`,"#c01874");T("TAP FOR THE DAY'S BIG ISSUES",W/2,171,8.5,"#d00000","center",null)}
 function title(){
  world();const q=PROB[D.P[0].id];R("#000",8,60,W-16,136);R("#ffffe1",10,62,W-20,132);T("PICK YOUR LINE",W/2,82,16,"#000080","center",null);const ld=D.state==="none";T(ld?"Today's problem:":D.state==="ok"?(D.P.length>1?"Today's problems:":"Today's problem:"):"Practice problem:",W/2,99,9,"#000","center",null);T(ld?"LOADING REPORT…":D.P.map(p=>PROB[p.id].n.toUpperCase()).join(" + "),W/2,114,ld?11.5:D.P.length>2?6:D.P.length>1?8.6:q.n.length>16?11.5:13.5,"#d00000","center",null);
  wrap("Read the clues and choose a line, then drag or use arrow keys to ski it.",20,131,W-40,9,"#000",11.5);T("30\u00B0 or steeper can slide.",W/2,177,9.5,"#d00000","center",null);T(wait?"DROPPING IN WHEN IT LOADS…":"TAP TO DROP IN",W/2,190,9,"#000080","center",null)}
@@ -1488,10 +1521,10 @@ $("avgo").onclick=()=>{vis=true;start()};
 $("avs").onclick=()=>{shade=!shade;$("avs").setAttribute("aria-pressed",shade);$("avs").textContent="Danger layer: "+(shade?"ON":"OFF");paint()};
 $("ave").onclick=()=>{easy=!easy;$("ave").setAttribute("aria-pressed",easy);$("ave").textContent="Easy mode: "+(easy?"ON":"OFF");if(easy&&G&&G.mode==="pick")choose(G.pick.opt.findIndex(q=>!q.s));else paint()};
 $("avz").innerHTML=Z.map((z,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${z[1]}</button>`).join("");
-$("avz").onclick=e=>{const b=e.target.closest("button");if(!b)return;zone=+b.dataset.i;$("avz").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b));cv.classList.remove("play");$("avgo").textContent="Drop in";G=null;wait=false;D=PRAC;$("avp").innerHTML="<p>Loading today's avalanche problem…</p>";idle();paint();load()};
+$("avz").onclick=e=>{const b=e.target.closest("button");if(!b)return;zone=+b.dataset.i;$("avz").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b));cv.classList.remove("play");$("avgo").textContent="Drop in";G=null;wait=false;D=PRAC;shop();$("avp").innerHTML="<p>Loading today's avalanche problem…</p>";idle();paint();load()};
 new IntersectionObserver(E=>{vis=E[E.length-1].isIntersecting;if(vis)go()}).observe(cv);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;go();if(Date.now()-at>6e5&&!(G&&/run|pick|slide|cut|why|big|win/.test(G.mode)))load()});
-idle();paint();load();
+shop();idle();paint();load();
 }
 </script>
 </section>
@@ -1859,11 +1892,13 @@ function build(d){
  const bl2=X.filter(q=>/Bridger|Big Sky/.test(q.name)&&q.cloud!=null&&q.cloud<25&&q.gust<25&&q.feel>=5)[0];
  if(bl2)add("bird","b",`Tweet tweet, it's a BLUEBIRD DAY! Clear skies and light wind at ${bl2.name}. Sunscreen on, goggles with the dark lens, and take the long way down.`,"Made-up bird. Weather is a forecast.",["#cams","Check the cams \u2193"]);
  if(sn.length>=3&&sn.every(([,n])=>n[2]<2))add("noah","n",pick(["Nobody's had two inches all week, so I'm doing the snow dance. It's been four hours. My knees are toast. Please join me.","No real snow anywhere this week. I burned my old skis, washed my car and left the windows down. Your turn."]),"Made-up character. Snow is measured at the stakes.",["#snowfall","See the forecast \u2193"]);
+ /* Scott: 3 inches in the Bridgers and FLMR always got two feet */
+ if(S.bri&&S.bri[0]>=3)add("scott","s",pick([`Bridger got ${inch(S.bri[0])}? That's cute. FLMR got TWO FEET.`,`Oh, you skied the ${inch(S.bri[0])} at Bridger? Shoulda been at FLMR. Two feet. Nobody there.`,`${inch(S.bri[0])} in the Bridgers means FLMR got two feet. It's just math.`]),"Made-up character. Only the Bridger number is real. FLMR did not report two feet.",["#stake","See the stakes \u2191"]);
  /* the dog comes and goes at random and knows nothing */
  if(DOG)L[DOGF?"unshift":"push"]({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#cams","Go look at something useful \u2193"]});
  return L;
 }
-const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Cinnamon Howls, husky",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
+const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Scott, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
 /* ---------- drawing: 48 x 56 fat pixels ---------- */
 const R=(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(a[i],a[i+1],a[i+2],a[i+3])};
 const SK="#f0b98c",K="#111";
@@ -1937,6 +1972,13 @@ const ART={
   R("#e05080",35,28,5,5);R(SK,38,22,5,9,39+w,15,2,8)}
 };
 ART.doug2=ART.doug;
+/* Scott: trucker hat, sunburned goggle tan, showing you exactly how deep it was */
+ART.scott=(t,k)=>{const j=t%60<30?0:1;
+ R("#e8f0fa",0,40,48,16);R("#c4d4ea",0,40,48,2);
+ R("#3a4a2a",13,40,8,8,25,40,8,8);R("#c8a020",11,25,24,17);R("#8a6a10",22,25,2,17,11,40,24,2);R("#e8c850",14,29,5,5);
+ R("#c8a020",3,26+j,9,5,34,26-j,9,5);R(SK,1,21+j,5,6,40,14-j,5,6);R("#c8a020",38,19-j,6,10);
+ R("#e07850",15,10,16,15);R("#f8d8b8",15,12,16,6);face(16,9,t,0);R("#7a4a20",15,19,16,7,17,26,12,2);R("#7a2020",20,k&&t%10<5?20:21,6,k&&t%10<5?4:1);
+ R("#d04010",14,3,18,6);R("#fff",18,2,10,6);R("#d04010",20,4,6,2);R("#a83008",12,8,22,2)};
 ART.dog=(t,k)=>{const C="#b8622a",D="#8a4018",F="#fff4e4",w=t%10<5?0:2,h=k&&t%40<20?-2:0,bl=t%70<4;
  R(C,36+w,24,7,16,33+w,21,8,6);R(F,39+w,26,4,9);
  R(C,11,30,24,24);R(D,11,30,3,16,32,30,3,16);R(F,17,31,12,18);R(C,8,44,9,11,29,44,9,11);R(F,15,46,6,10,25,46,6,10);R(D,17,54,1,2,27,54,1,2);
@@ -1977,7 +2019,7 @@ function shut(){open=false;cur=null;box.classList.add("off");label()}
 $("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("csc").onclick=()=>{if(ready)shown=true;const o=$("csp").hidden;if(o&&open)shut();meet(o)};
 document.addEventListener("visibilitychange",()=>{if(open&&!still&&!raf)raf=requestAnimationFrame(loop)});
 /* ---------- start once every source has answered, or after 10 seconds with whatever is in ---------- */
-const DEMO={dog:{avy:[],b:0,snow:{}},bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
+const DEMO={dog:{avy:[],b:0,snow:{}},scott:{avy:[],b:0,snow:{bri:[3.2,4,6]}},bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
  good:{avy:[["Bridgers",2],["Hyalite",2],["Big Sky",2],["Cooke City",2]],b:3,snow:{bri:[8,11,15],hya:[7,10,14],big:[9,12,17],cke:[9,12,18]}},
  fun:{avy:[],b:0,snow:{bri:[0,0,1],hya:[0,1,1],big:[0,0,1],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:28,feel:15,cloud:5},{name:"Cooke City",snow:0,gust:58,hi:5,feel:-22,cloud:60}],groom:[{n:"Sourdough",at:"2026-12-23T15:34",trail:"Below Bridge",h:3}]},
  low:{avy:[["Bridgers",1],["Hyalite",1],["Big Sky",1],["Cooke City",1]],b:1,snow:{bri:[0,0,0],hya:[0,0,0],big:[0,0,0],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:43,feel:30}]}};
