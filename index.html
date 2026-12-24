@@ -717,8 +717,8 @@ const dd=(o,d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"nu
 window.winds=()=>{
  if(!("stn" in CD))return;const S=CD.stn;if(!S){$("chw").innerHTML="<b>Winds:</b> couldn't reach the wind stations right now.";return}
  const L=[["Bridgers",/^Ridge/,"Bridger Ridge"],["Hyalite",/^Flanders/,"Hyalite (Flanders)"],["Big Sky",/^Lone Mtn/,"Lone Mountain summit"],["Cooke City",/^Lulu/,"Cooke City (Lulu Pass)"],["W Yellowstone/Lionhead",/^Lionhead/,"Lionhead"]].map(([g,re,n])=>{
-  const s=S.find(q=>q.range===g&&re.test(q.name))||S.find(q=>re.test(q.name)),ok=s&&s.wind!=null&&s.wind>=0&&s.wind<150;
-  return ok?`<br><b style="color:#000">${n}:</b> ${s.wind<1?"calm":`${s.dir} ${Math.round(s.wind)} mph`}${s.gust?`, gusted to ${s.gust>=40?`<span class="hi">${Math.round(s.gust)}</span>`:Math.round(s.gust)}`:""}`:""}).filter(Boolean);
+  const fine=q=>q.wind!=null&&q.wind>=0&&q.wind<150&&(q.wind<1||q.dir),A=S.filter(q=>q.range===g),m=A.find(q=>re.test(q.name)&&fine(q)),s=m||A.filter(fine).sort((a,b)=>b.elev-a.elev)[0],ok=!!s;if(ok&&!m)n=`${g.replace("W Yellowstone/","")} (${esc(s.name)})`;
+  return !ok?(A.length?`<br><b style="color:#000">${n}:</b> sensor isn't reading right`:""):`<br><b style="color:#000">${n}:</b> ${s.wind<1?"calm":`${s.dir} ${Math.round(s.wind)} mph`}${s.gust?`, gusted to ${s.gust>=40?`<span class="hi">${Math.round(s.gust)}</span>`:Math.round(s.gust)}`:""}`}).filter(Boolean);
  $("chw").innerHTML="<b>Winds, measured:</b>"+(L.length?L.join("")+"<br><small>Speed and direction are the latest reading. Gusts are the last 24 hours.</small>":" no wind stations are reporting right now.");
 };
 /* the Ridge: Bridger posts no Ridge status, so go by Schlasman's, the lift that serves Ridge terrain, plus today's hazards */
