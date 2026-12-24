@@ -1117,12 +1117,12 @@ const PROB={
 const Z=[["Bridger Range","Bridgers"],["Northern Gallatin Range","Hyalite"],["Northern Madison Range","Big Sky"],["Cooke City","Cooke City"]];
 const allLoc=b=>b.flatMap(x=>ASP.map(a=>a+" "+x)),force=PROB[new URLSearchParams(location.search).get("avy")]?+new URLSearchParams(location.search).get("avy"):0;
 const PRAC={P:[{id:4,lik:"",size:[],loc:allLoc(["upper","middle"])}],dg:[0,0,0],state:"none"};
-let zone=0,D=PRAC,list=null,at=0,busy=false,shade=true,G=null,vis=false,raf=0,last=0;
+let zone=0,D=PRAC,list=null,at=0,wait=false,shade=true,G=null,vis=false,raf=0,last=0;
 const day=d=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d),utc=s=>{const d=s?new Date(s+(/Z$|[+-]\d\d:?\d\d$/.test(s)?"":"Z")):null;return d&&!isNaN(d)?d:null};
-const get=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const get=u=>fetch(u,{cache:"no-store",signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined}).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* ---------- today's problem ---------- */
 async function load(){
- const z=zone;at=Date.now();busy=true;let out;
+ const z=zone;at=Date.now();let out;
  try{
   const n=Date.now();if(!list||n-list.t>6e5)list={t:n,L:await get(`https://api.avalanche.org/v2/public/products?avalanche_center_id=GNFAC&date_start=${day(new Date(n-3*864e5))}&date_end=${day(new Date(n+864e5))}`)};
   const p=list.L.filter(p=>p.product_type==="forecast"&&utc(p.published_time)&&(p.forecast_zone||[]).some(q=>q.name===Z[z][0])).sort((a,b)=>utc(b.published_time)-utc(a.published_time))[0];
@@ -1133,7 +1133,7 @@ async function load(){
  }catch(e){list=null;out={...PRAC,state:"fail"}}
  if(z!==zone)return;
  if(force)out={...out,P:[{id:force,lik:"",size:[],loc:allLoc(["upper","middle"])}],state:"preview"};
- busy=false;D=out;panel();if(!G||G.mode!=="run"&&G.mode!=="slide"){if(!G||G.mode==="idle")idle();paint()}
+ D=out;if(wait){wait=false;start();return}if(!G||!/run|slide|cut/.test(G.mode)){panel();if(!G||G.mode==="idle")idle();paint()}
 }
 function rose(loc){
  const R=[18,33,48],pt=(r,a)=>[59+r*Math.sin(a),59-r*Math.cos(a)].map(x=>x.toFixed(1)).join(" ");let s="";
@@ -1172,6 +1172,8 @@ function build(){
 function edge(s,y){const t=(y-s.y)/s.h;if(t<0||t>1)return null;const k=13*Math.pow(Math.abs(t*2-1),3);return[s.l<=0?-3:s.l+k+2*Math.sin(y*.21+s.f),s.r>=W?W+3:s.r-k-2*Math.sin(y*.17+s.f)]}
 function idle(){G={mode:"idle",...build(),x:W/2,y:62,cam:0,v:0,vx:0,m:0,tr:[],t:0}}
 function start(){
+ /* the avalanche center can be slow: hold the start until its report is in */
+ if(D.state==="none"){wait=true;if(!G)idle();paint();return}
  if(Date.now()-at>6e5||D.t&&D.state==="ok"&&day(D.t)!==day(new Date()))load();
  G={mode:"run",...build(),x:W/2,tx:null,y:40,cam:-22,v:1.2,vx:0,m:0,tr:[],t:0,bur:0,bait:0,soft:0,luck:0,bonk:0,inv:0,msg:"",mt:0,band:-1,bt:0,keys:0};
  cv.classList.add("play");$("avgo").textContent="Start over";panel();const r=cv.getBoundingClientRect();if(r.top<44||r.bottom>innerHeight)cv.scrollIntoView({block:"center"});go()}
@@ -1297,8 +1299,8 @@ function win(){
  if(o.luck)ln(`You crossed ${o.luck} steep slope${o.luck>1?"s":""} outside today's listed terrain. Lucky isn't the same as safe.`,"#d00000");else ln("You stayed off every steep slope and out from under them. That's the whole trick.");
  ln(`${o.bur} burrito${o.bur===1?"":"s"}${o.bonk?`, ${o.bonk} bonk${o.bonk>1?"s":""}`:""}${o.soft?`, ${o.soft} mellow pow lap${o.soft>1?"s":""}`:""}.`);T("TAP TO SKI AGAIN",W/2,153,8.5,"#d00000","center",null)}
 function title(){
- world();const q=PROB[D.P[0].id];R("#000",8,60,W-16,136);R("#ffffe1",10,62,W-20,132);T("PICK YOUR LINE",W/2,82,16,"#000080","center",null);T(D.state==="ok"?"Today's problem:":"Practice problem:",W/2,99,9,"#000","center",null);T(q.n.toUpperCase(),W/2,114,q.n.length>16?11.5:13.5,"#d00000","center",null);
- wrap("Drag your finger or use the arrow keys. Signs show each slope's angle and the way it faces.",20,131,W-40,9,"#000",11.5);T("30\u00B0 or steeper can slide.",W/2,177,9.5,"#d00000","center",null);T("TAP TO DROP IN",W/2,190,9,"#000080","center",null)}
+ world();const q=PROB[D.P[0].id];R("#000",8,60,W-16,136);R("#ffffe1",10,62,W-20,132);T("PICK YOUR LINE",W/2,82,16,"#000080","center",null);const ld=D.state==="none";T(ld?"Today's problem:":D.state==="ok"?"Today's problem:":"Practice problem:",W/2,99,9,"#000","center",null);T(ld?"LOADING REPORT…":q.n.toUpperCase(),W/2,114,ld||q.n.length>16?11.5:13.5,"#d00000","center",null);
+ wrap("Drag your finger or use the arrow keys. Signs show each slope's angle and the way it faces.",20,131,W-40,9,"#000",11.5);T("30\u00B0 or steeper can slide.",W/2,177,9.5,"#d00000","center",null);T(wait?"DROPPING IN WHEN IT LOADS…":"TAP TO DROP IN",W/2,190,9,"#000080","center",null)}
 function paint(){if(!G)return;g.setTransform(3,0,0,3,0,0);if(G.mode==="idle")title();else if(G.mode==="cut")cut();else if(G.mode==="win")win();else{world();hud()}}
 function frame(n){raf=0;if(!vis||document.hidden||!G||G.mode==="idle"||G.mode==="win"){paint();return}const dt=clamp((n-last)/33.3,0,2);last=n;if(G.mode==="run")run(dt);else if(G.mode==="slide")sliding(dt);else G.t+=dt*.8;paint();raf=requestAnimationFrame(frame)}
 function go(){if(!raf&&vis&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
@@ -1314,7 +1316,7 @@ addEventListener("keyup",e=>{if(G&&dir(e)===G.keys)G.keys=0});
 $("avgo").onclick=()=>{vis=true;start()};
 $("avs").onclick=()=>{shade=!shade;$("avs").setAttribute("aria-pressed",shade);$("avs").textContent="Slope shading: "+(shade?"ON":"OFF");paint()};
 $("avz").innerHTML=Z.map((z,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${z[1]}</button>`).join("");
-$("avz").onclick=e=>{const b=e.target.closest("button");if(!b)return;zone=+b.dataset.i;$("avz").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b));cv.classList.remove("play");$("avgo").textContent="Drop in";G=null;load()};
+$("avz").onclick=e=>{const b=e.target.closest("button");if(!b)return;zone=+b.dataset.i;$("avz").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b));cv.classList.remove("play");$("avgo").textContent="Drop in";G=null;wait=false;D=PRAC;$("avp").innerHTML="<p>Loading today's avalanche problem…</p>";idle();paint();load()};
 new IntersectionObserver(E=>{vis=E[E.length-1].isIntersecting;if(vis)go()}).observe(cv);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;go();if(Date.now()-at>6e5&&!(G&&/run|slide|cut/.test(G.mode)))load()});
 idle();paint();load();
