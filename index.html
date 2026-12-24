@@ -115,6 +115,9 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .st tbody td.w0,.stkey .w0{background:#9fdc9f;color:#000}.st tbody td.w1,.stkey .w1{background:#ffef7a;color:#000}.st tbody td.w2,.stkey .w2{background:#ffa53d;color:#000}.st tbody td.w3,.stkey .w3{background:#d92020;color:#fff}
 .st tbody td.s0,.stkey .s0{background:#dcebff;color:#000}.st tbody td.s1,.stkey .s1{background:#9cc8ff;color:#000}.st tbody td.s2,.stkey .s2{background:#3d8bf0;color:#000}.st tbody td.s3,.stkey .s3{background:#1741b0;color:#fff}.st tbody td.s4,.stkey .s4{background:#5a0fa0;color:#fff}.st tbody td.s1,.st tbody td.s2{font-weight:700}.st tbody td.s3,.st tbody td.s4{font-weight:700;font-size:1.25em}
 #wxsum{font:13.5px/1.55 Tahoma,Verdana,sans-serif;padding:7px 10px}#wxsum p{margin:0}#wxranges:empty{display:none}.stkey{display:flex;padding:6px 0;flex-wrap:wrap;font-size:12px;gap:6px 14px}.stkey .ky{color:#000;display:flex;flex-wrap:wrap;gap:3px;align-items:center}.stkey i{font-style:normal;padding:1px 6px;border:1px solid #777}
+.bcv{background:#000;color:#fff}.bcv>p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:16px;text-align:center}.bcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bcb{display:flex;gap:6px;flex:none}.bcb button{background:#c0c0c0;border:2px outset #fff;min-width:48px;min-height:42px;font-size:16px;color:#000;cursor:pointer}.bcb button:active{border-style:inset}.red{color:#d00000}.lv{font:bold 10px Tahoma,Verdana,sans-serif;background:#d00000;color:#fff;padding:1px 4px;font-style:normal}#bridger .chips{padding-bottom:12px}
+.bbc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scroll-snap-type:x proximity}.bbd{flex:1 0 112px;border:2px outset #fff;background:#e4e4e4;color:#000;padding:5px;display:flex;flex-direction:column;gap:2px;font:12px/1.3 Tahoma,Verdana,sans-serif;scroll-snap-align:start}.bbd svg{width:100%;display:block;border:1px solid #000}.bbd strong{font-size:14px}.bbd.l2{background:#cfe4ff}.bbd.l3{background:#ffff66;border:3px solid #d00000}.bbd.far{opacity:.82}.bbd small{font-size:12px}.bbt{border-collapse:collapse;margin:0 0 7px}.bbt td,.bbt th{border:1px solid #888;padding:3px 9px;text-align:left}.lnk{background:none;border:0;padding:0;color:#0000ee;text-decoration:underline;font:inherit;cursor:pointer;text-align:left}
+.btv .stwrap{margin:0 8px 8px}.bst thead .nm{z-index:3}.bst thead th{white-space:normal}.st thead .hu2{background:#e3d3f5;color:#000}.st tbody td.hu2{background:#f5effc}.bgr{background:#fff;color:#000;border:2px inset #fff;margin:0 8px 8px;padding:8px 10px;font-size:14px}.bgr p{margin:4px 0 8px}.bgr h4{margin:8px 0 2px;font-size:13px}.bdy{display:flex;align-items:center;gap:8px;margin:4px 0}.bdy span{width:92px;flex:none}.bdy i{height:16px;background:#1741b0;min-width:2px}.bsl{display:block;margin:0 8px 8px;font:bold 13px Tahoma,Verdana,sans-serif}.bsl select{font:14px Tahoma,Verdana,sans-serif;padding:7px;margin-left:4px}
 .stmsg{margin:0;padding:10px 12px;font-size:13.5px}
 .st{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:13px/1.25 Tahoma,Verdana,sans-serif}
 .st th,.st td{padding:6px 9px;border-right:1px solid #c0c0c0;border-bottom:1px solid #c0c0c0;text-align:right;white-space:nowrap;background:#fff}
@@ -167,7 +170,7 @@ take();addEventListener("hashchange",()=>{if(/^#me=/.test(location.hash))locatio
 <div class="big" id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden></div>
 <div class="pow" id="pow" role="status" hidden></div>
 <nav>
-<a href="#stake">Stake</a><a href="#changes">Summary</a><a href="#wxall">Weather</a><a href="#fulltable">Station table</a><a href="#cams">Cams</a><a href="#nordic">Nordic</a><a href="#avygame">Avy game</a>
+<a href="#stake">Stake</a><a href="#changes">Summary</a><a href="#wxall">Weather</a><a href="#fulltable">Station table</a><a href="#bridger">Bridger</a><a href="#nordic">Nordic</a><a href="#avygame">Avy game</a>
 </nav>
 <main>
 
@@ -1154,7 +1157,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <div class="hu" id="hunws"><h3>Weather alerts</h3><p>Checking the National Weather Service…</p></div>
 <div class="hu" id="huavy"><h3>Avalanche danger</h3><p>Checking the avalanche center…</p></div>
 <div class="hu" id="hucc" hidden></div>
-<div class="hu" id="hubb"><h3>Bridger Bowl closures and delays</h3><div id="bbt"><p>Checking Bridger's snow report…</p></div><div class="hubtn"><a href="https://bridgerbowl.com/weather">Full snow report ↗</a><a href="tel:+14065862389">Snow phone</a><a href="https://www.instagram.com/bridgerbowl/">Instagram ↗</a><a href="https://www.facebook.com/Bridger-Bowl-219783875638">Facebook ↗</a></div></div>
+<div class="hu" id="hubb"><h3>Bridger Bowl closures and delays</h3><div id="bbt"><p>Checking Bridger's snow report…</p></div><div class="hubtn"><a href="#bridger">Bridger cams, tables and BBC ↓</a><a href="https://bridgerbowl.com/weather">Full snow report ↗</a><a href="tel:+14065862389">Snow phone</a><a href="https://www.instagram.com/bridgerbowl/">Instagram ↗</a><a href="https://www.facebook.com/Bridger-Bowl-219783875638">Facebook ↗</a></div></div>
 <div class="hu" id="huev"><h3>Coming up</h3></div>
 <details class="src"><summary>Sources</summary><p><b>Weather alerts:</b> National Weather Service, live, checked at each forecast point.</p><p><b>Avalanche danger:</b> Gallatin National Forest Avalanche Center (GNFAC), read through avalanche.org. Rechecked every 10 minutes while the page is open.</p><p><b>Bridger Bowl:</b> alerts, message and lift status from Bridger's own snow report. A saved copy updates about every half hour in the morning and hourly in the afternoon.</p><p><b>Events:</b> Crosscut, BSF and Bridger Bowl calendars.</p><p id="evchk">Event dates checked Dec 22.</p><p class="sl"><a href="https://www.weather.gov/tfx/">NWS Great Falls ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://www.crosscutmt.org/events-calendar">Crosscut ↗</a> <a href="https://www.bridgerskifoundation.org/events/main">BSF ↗</a> <a href="https://bridgerbowl.com/events">Bridger ↗</a></p></details>
 </div>
@@ -1307,14 +1310,100 @@ addEventListener("load",()=>open(location.hash.slice(1)));
 
 
 
+<section id="bridger">
+<h2>Bridger Bowl</h2>
+<div class="card">
+<div class="hu" id="bbs"><h3>From the mountain</h3><div id="bbm"><p>Loading Bridger's report…</p></div></div>
+</div>
+<div class="card" id="bbcard">
+<div class="hu"><h3>BBC forecast: the Bridger Bowl Cloud</h3>
+<p id="bbcn">Checking the setup…</p>
+<div class="bbc" id="bbc"></div>
+<details class="src"><summary>How this works</summary><p>The BBC is the cloud that parks on the Bridgers and snows while town gets next to nothing. Nobody puts out an official forecast for it, so this one is homemade.</p><p>It looks at the forecast air around 10,000 feet: how damp it is, which way it's blowing and how hard. Damp west to northwest wind at 20 mph or more is the setup.</p><p>We checked it against 660 days from four recent winters. A "BBC day" meant the Brackett Creek SNOTEL picked up at least 0.3" of water, often 3" or more of snow, while town got less than a third of that.</p><table class="bbt"><tr><th>Setup</th><th>BBC days</th></tr><tr><td>Good setup</td><td>22 of 44</td></tr><tr><td>Could happen</td><td>23 of 94</td></tr><tr><td>Long shot</td><td>13 of 169</td></tr><tr><td>Nope</td><td>11 of 353</td></tr></table><p>That test used same-day forecasts, so trust days further out less. It guesses whether, not how much.</p><p class="sl"><a href="https://outsidebozeman.com/activities/skiing/alpine/bbc-news">About the BBC ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo, NOAA GFS ↗</a></p></details></div>
+</div>
+<div class="card">
+<div class="chips" id="bcc" role="group" aria-label="Pick a Bridger cam"></div>
+<div class="video bcv" id="bcv"></div>
+<div class="cap"><span id="bcn"></span><span class="bcb"><button type="button" id="bcp" aria-label="Previous cam">◀</button><button type="button" id="bcx" aria-label="Next cam">▶</button></span></div>
+</div>
+<div class="card">
+<div class="chips" id="btc" role="group" aria-label="Pick a Bridger table"></div>
+<div id="btv" class="btv"><p class="stmsg">Loading tables…</p></div>
+<details class="src"><summary>Sources</summary><p id="bts"></p><p>Station readings, grooming, lift status and cams all come from Bridger Bowl. This page saves a copy about every half hour during the day. Red Chair and Sunnyside are Bridger's live YouTube streams, and the other cams are still pictures that Bridger replaces every few minutes.</p><p class="sl"><a href="https://bridgerbowl.com/weather/live">Live weather ↗</a> <a href="https://bridgerbowl.com/weather/tables">Tables ↗</a> <a href="https://bridgerbowl.com/weather/grooming-report">Grooming ↗</a> <a href="https://bridgerbowl.com/weather/webcams">Cams ↗</a></p></details>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),TZ="America/Denver",esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DR=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"],cp=d=>d==null?"–":`${DR[Math.round(d/22.5)%16]} (${Math.round(d)})`;
+const when=t=>new Date(t).toLocaleString("en-US",{timeZone:TZ,weekday:"short",hour:"numeric",minute:"2-digit"}),today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(new Date());
+let B=null;
+/* ---- cams: [name, still file or YouTube id, what you're looking at] ---- */
+const CAM=[["Red Chair","y:AHARPwavQ_0","Live. Snow stake at the top of the Bridger Lift"],["Sunnyside","y:u44mZvwngcY","Live. Sunnyside, at the base"],["Ridge south","ridge_south","From the Ridge, looking south"],["Ridge east","ridge_east","From the Ridge, looking down on the ski area"],["Ridge west","ridge_west","From the Ridge toward the valley. Watch here for the BBC rolling in"],["Bridger Lift","bridger_lift","Top of the Bridger Lift"],["Alpine Cabin","alpine_cabin","Alpine Cabin, looking up at the Ridge"],["Apron","apron","Alpine Apron"],["Deer Park","dpc","Deer Park"],["Sunnyside Lift","quad","Sunnyside Lift line"],["Base area","parking_lot","Base area and parking"],["Upper lot","RidgeParkingLot","The parking lots, from the Ridge"]];
+let ci=0,near=false;
+const cam=(i,go)=>{ci=(i+CAM.length)%CAM.length;const[n,f,d]=CAM[ci],v=$("bcv");
+ $("bcc").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===ci));
+ const at=((B&&B.more&&B.more.cams||{}).by||{})[f],lag=at&&new Date(B.more.cams.at)-new Date(at)>3*36e5;
+ $("bcn").innerHTML=`<b>${esc(n)}</b> ${ci+1} of ${CAM.length}<br>${esc(d)}${lag?`<br><b class="red">This cam looks stuck. Last new picture: ${esc(when(at))}</b>`:""}`;
+ if(!near)return;
+ if(f.startsWith("y:")){if(v.dataset.f!==f)v.innerHTML=`<iframe src="https://www.youtube.com/embed/${f.slice(2)}?autoplay=1&mute=1&playsinline=1" title="${esc(n)} live cam, Bridger Bowl" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}
+ else{const u=`https://webcam-images.s3-us-west-1.amazonaws.com/${f}.jpg?t=${Math.floor(Date.now()/12e4)}`,g=new Image();g.alt=`${n} cam, Bridger Bowl. ${d}`;if(v.dataset.f!==f)v.innerHTML="<p>Loading the picture…</p>";
+  g.onload=()=>{if(CAM[ci][1]!==f)return;v.innerHTML="";const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.append(g);v.append(a)};g.onerror=()=>{if(CAM[ci][1]===f)v.innerHTML="<p>This cam isn't loading right now. Try another one.</p>"};g.src=u}
+ v.dataset.f=f};
+$("bcc").innerHTML=CAM.map((c,i)=>`<button type="button" data-i="${i}">${c[1][0]==="y"&&c[1][1]===":"?'<i class="lv">LIVE</i> ':""}${c[0]}</button>`).join("");
+$("bcc").onclick=e=>{const b=e.target.closest("button");if(b)cam(+b.dataset.i)};$("bcp").onclick=()=>cam(ci-1);$("bcx").onclick=()=>cam(ci+1);
+{let x0=null;const v=$("bcv");v.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});v.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x0;if(x0!=null&&Math.abs(d)>50)cam(ci+(d<0?1:-1));x0=null},{passive:true})}
+cam(0);
+/* nothing loads until you're close, and stills refresh while you're looking */
+new IntersectionObserver((E,o)=>{if(E.some(e=>e.isIntersecting)){near=true;o.disconnect();cam(ci)}},{rootMargin:"500px"}).observe($("bcv"));
+setInterval(()=>{if(near&&!document.hidden&&!CAM[ci][1].startsWith("y:"))cam(ci)},12e4);
+/* ---- tables ---- */
+const n0=x=>x==null?"–":Math.round(x),n1=x=>x==null?"–":+(+x).toFixed(1),
+ tt=n=>n==null?"":n>40?" t4":n>30?" t3":n>15?" t2":n>5?" t1":" t0",tw=n=>n==null?"":n>=40?" w3":n>=25?" w2":n>=15?" w1":" w0",ts=n=>!n||n<=0?"":n>=12?" s4":n>=6?" s3":n>=3?" s2":n>=1?" s1":" s0";
+const HD=`<th class="te">Temp<br>°F</th><th class="sn ed">New snow<br>in</th><th class="sn">Depth<br>in</th><th class="wi ed">Wind<br>mph</th><th class="wi">Gust<br>mph</th><th class="wi">Wind<br>direction</th><th class="hu2 ed">Humidity<br>%</th>`;
+const cells=q=>`<td class="te${tt(q[0])}">${n0(q[0])}</td><td class="sn ed${ts(q[5])}">${n1(q[5])}</td><td class="sn">${n1(q[6])}</td><td class="wi ed${tw(q[1])}">${n0(q[1])}</td><td class="wi${tw(q[2])}">${n0(q[2])}</td><td class="wi">${cp(q[3])}</td><td class="hu2 ed">${n0(q[4])}</td>`;
+const wrap=(h,b,l)=>`<div class="stwrap" tabindex="0" role="region" aria-label="${l}"><table class="st bst"><thead><tr><th class="nm">${h}</th>${HD}</tr></thead><tbody>${b}</tbody></table></div>`;
+const old=(p,h)=>p&&Date.now()-new Date(p.at)>h*36e5?`<p class="stmsg"><b>These are from ${esc(when(p.at))}.</b> Nothing newer has been saved.</p>`:"";
+const none="<p class=\"stmsg\">Nothing saved for this one yet. Try Bridger's own page, linked under Sources.</p>",ORD=["ridge","bridger","schlasmans","midway","deerpark","apron","alpine","cabin","snowflake","base"];
+let tab=0,sta="ridge";
+const TB=[["Right now",m=>{const L=m.live;if(!L)return none;const l=[...L.list].sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));return old(L,3)+wrap("Station",l.map(s=>`<tr><th class="nm" scope="row">${esc(s.name)}</th>${cells(s.now)}</tr>`).join(""),"Bridger stations right now")}],
+["Last 24 hours",m=>{const H=m.hours;if(!H)return none;const ids=ORD.filter(i=>H.by[i]);if(!ids.includes(sta))sta=ids[0];const nm=i=>((m.live&&m.live.list||[]).find(s=>s.id===i)||{name:i}).name;
+ return old(H,3)+`<label class="bsl">Station <select id="bsl">${ids.map(i=>`<option value="${i}"${i===sta?" selected":""}>${esc(nm(i))}</option>`).join("")}</select></label>`+wrap("Hour",H.by[sta].map(q=>{const h=+q[0].slice(11,13),d=new Date(q[0].slice(0,10)+"T12:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});return`<tr><th class="nm" scope="row">${h%12||12} ${h<12?"am":"pm"}<small>${d}</small></th>${cells([q[1],q[2],q[3],q[4],q[5],q[6],q[7]])}</tr>`}).join(""),"Last 24 hours at one station")}],
+["Groomed runs",m=>{const g=m.groom;if(!g)return none;const col=(t,c,a)=>a.length?`<h4><span class="pill ${c}">${t}</span> ${a.length} run${a.length>1?"s":""}</h4><p>${a.map(esc).join(", ")}</p>`:"";return old(g,20)+`<div class="bgr"><p><b>${esc(g.date)}</b>${g.message?": "+esc(g.message):""}</p>${col("MORNING","p0",g.AM)}${col("LAST NIGHT","p1",g.PM)}${col("NOT GROOMED","p3",g.no)}</div>`}],
+["Daily snow",(m,b)=>{const w=[...(b.week||[])].reverse();if(!w.length)return none;const mx=Math.max(6,...w.map(x=>x.snow));return`<div class="bgr"><p>New snow in each morning report</p>${w.map(x=>`<div class="bdy"><span>${new Date(x.date+"T12:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})}</span><i style="width:${Math.round(x.snow/mx*52)}%"></i><b>${x.snow}"</b></div>`).join("")}<p><b>${+w.reduce((s,x)=>s+x.snow,0).toFixed(1)}"</b> in ${w.length} days</p></div>`}]];
+$("btc").innerHTML=TB.map((q,i)=>`<button type="button" data-i="${i}">${q[0]}</button>`).join("");
+const table=()=>{$("btc").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===tab));if(!B)return;$("btv").innerHTML=TB[tab][1](B.more||{},B);const s=$("bsl");if(s)s.onchange=()=>{sta=s.value;table();$("bsl").focus()}};
+$("btc").onclick=e=>{const b=e.target.closest("button");if(b){tab=+b.dataset.i;table()}};table();
+/* ---- the cloud ---- */
+const LV=[["Nope","about 1 in 30"],["Long shot","about 1 in 13"],["Could happen","about 1 in 4"],["Good setup","about 1 in 2"]];
+const lvl=x=>{const w=x.dir>=240&&x.dir<310&&x.spd>=20;return x.rh>=84&&w?3:x.rh>=75&&w?2:x.rh>=65&&x.dir>=230&&x.dir<320?1:0};
+const why=x=>[x.rh>=84?"very damp":x.rh>=75?"damp":x.rh>=65?"a little damp":"too dry",`${DR[Math.round(x.dir/22.5)%16]} wind ${Math.round(x.spd)} mph`].join(", ");
+const pic=l=>`<svg viewBox="0 0 80 46" aria-hidden="true" shape-rendering="crispEdges"><rect width="80" height="46" fill="${["#58a8f0","#7ab4e4","#8fa9c4","#6d7f98"][l]}"/>${l===0?'<rect x="62" y="5" width="9" height="9" fill="#ffe600"/>':""}<path d="M0 46V34l10-6 8-10 7 5 8-13 8 8 7-6 9 11 7-4 8 9 8 4v14z" fill="#3a4a60"/><path d="M18 18l7 5 8-13 8 8 7-6 5 6-5 2-6 2-8-3-7 6-8-1z" fill="#fff"/>${l?`<g fill="#fff" opacity="${[0,.8,.92,1][l]}"><rect x="${[0,26,14,2][l]}" y="${[0,8,7,6][l]}" width="${[0,20,48,76][l]}" height="${[0,6,11,18][l]}"/><rect x="${[0,30,22,10][l]}" y="${[0,5,3,2][l]}" width="${[0,11,30,58][l]}" height="5"/></g>`:""}${l>1?[12,24,33,45,56,66].slice(0,l*2).map((x,i)=>`<rect x="${x}" y="${28+i%3*5}" width="2" height="2" fill="#fff"/>`).join(""):""}</svg>`;
+let DY=null;
+const cloud=()=>{const L=DY;if(!L)return;const t=today(),W=L.filter(x=>x.d>=t),mx=Math.max(...W.map(x=>x.l)),n=mx>=2?W.find(x=>x.l===mx):null,r=((B&&B.more&&B.more.live||{}).list||[]).find(s=>s.id==="ridge"),fresh=r&&Date.now()-new Date(B.more.live.at)<3*36e5;
+ $("bbcn").innerHTML=(n?`<b>${LV[n.l][0]} ${n.d===t?"today":n.n}.</b> In past winters, days like this turned into a BBC ${LV[n.l][1]} times.`:"<b>No good BBC setup in the next week.</b>")+(fresh&&r.now[4]!=null?` On the Ridge at last check: humidity ${n0(r.now[4])}%${r.now[1]!=null?`, ${cp(r.now[3])} wind ${n0(r.now[1])} mph`:""}.`:"")+` <button type="button" class="lnk" id="bbw">Look for it on the Ridge west cam</button>`;
+ $("bbw").onclick=()=>{near=true;cam(CAM.findIndex(c=>c[1]==="ridge_west"));$("bcv").scrollIntoView({block:"center"})};
+ $("bbc").innerHTML=L.filter(x=>x.d>=t).slice(0,7).map((x,i)=>`<div class="bbd l${x.l}${i>2?" far":""}"><b>${i?x.s:"Today"}</b>${pic(x.l)}<strong>${LV[x.l][0]}</strong><small>${LV[x.l][1]}</small><small>${why(x)}</small></div>`).join("")};
+const load=()=>fetch("https://api.open-meteo.com/v1/forecast?latitude=45.817&longitude=-110.916&hourly=wind_direction_700hPa,wind_speed_700hPa,relative_humidity_700hPa&models=gfs_seamless&wind_speed_unit=mph&timezone=America%2FDenver&forecast_days=7").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ const h=j.hourly,g={};h.time.forEach((t,i)=>{if(h.wind_direction_700hPa[i]!=null&&h.wind_speed_700hPa[i]!=null&&h.relative_humidity_700hPa[i]!=null)(g[t.slice(0,10)]=g[t.slice(0,10)]||[]).push(i)});
+ DY=Object.entries(g).filter(([d,I])=>I.length>=18).map(([d,I])=>{let u=0,v=0,s=0,q=0;for(const i of I){const a=h.wind_direction_700hPa[i]*Math.PI/180,w=h.wind_speed_700hPa[i];u+=w*Math.sin(a);v+=w*Math.cos(a);s+=w;q+=h.relative_humidity_700hPa[i]}
+  const x={d,dir:(Math.atan2(u,v)*180/Math.PI+360)%360,spd:s/I.length,rh:q/I.length},D=new Date(d+"T12:00Z");x.l=lvl(x);x.s=D.toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});x.n=D.toLocaleDateString("en-US",{weekday:"long",timeZone:"UTC"});return x});
+ if(!DY.length)throw 0;cloud()}).catch(()=>{if(!DY)$("bbcn").textContent="Couldn't get the upper-air forecast right now. Reload to try again."});
+load();setInterval(()=>{if(!document.hidden)load()},36e5);
+/* ---- Bridger's saved report arrives from the Update Bridger job ---- */
+window.bbShow=b=>{B=b;const day=(b.posted||"").slice(0,10),T=today(),cur=Date.now()-new Date(b.checked)<3*36e5&&day===T,L=b.lifts||[],P=[["Open",/open/,"p0"],["On hold",/hold|delay|standby/,"p1"],["Closed",/clos/,"p3"]];
+ const posted=day?new Date(b.posted.replace(" ","T")+"Z").toLocaleString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"",dep=(b.more&&b.more.live&&b.more.live.list||[]).filter(s=>s.now[6]>0).map(s=>`${esc(s.name)} ${n0(s.now[6])}"`);
+ $("bbm").innerHTML=(b.message?`<p>${esc(b.message)}</p><p class="avc">Bridger's report, ${esc(posted)}${b.surface&&b.surface.length?`. Snow surface: ${esc(b.surface.join(", ").toLowerCase())}`:""}</p>`:"")
+  +`<p><b>Lifts${cur?"":`, as of ${esc(when(b.checked))}`}</b></p><p>${P.map(([n,re,c])=>{const q=L.filter(l=>re.test(l.status));return q.length?`<span class="pill ${c}">${n.toUpperCase()}</span>${q.map(l=>esc(l.name)).join(", ")}<br>`:""}).join("")}</p>`+(dep.length?`<p><b>Snow depth:</b> ${dep.join(", ")}</p>`:"");
+ $("bts").textContent=`Last checked ${when(b.checked)}.`;table();cloud();cam(ci)};
+if(window.BBRAW)bbShow(BBRAW);
+}
+</script>
+</section>
+
 <section id="cams">
-<h2>Cams</h2>
-<div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/AHARPwavQ_0?autoplay=1&mute=1&playsinline=1" title="Red Chair live cam" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-<div class="cap"><span>Red Chair, top of the Bridger Lift</span></div></div>
-<div class="card"><div class="video"><iframe src="https://www.youtube.com/embed/u44mZvwngcY?mute=1&playsinline=1" title="Sunnyside live cam" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-<div class="cap"><span>Sunnyside, Bridger Bowl</span></div></div>
+<h2>Big Sky cam</h2>
 <div class="card"><div class="video"><iframe src="https://camstreamer.com/embed/hcsmYlCWjirEU86zfXwaFGyX7w6GL3xJ3M3TkbZf" title="Big Sky Lone Peak Tram live cam" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-<div class="cap"><span>Lone Peak Tram, Big Sky</span></div><details class="src"><summary>Sources</summary><p>Red Chair and Sunnyside are live YouTube streams from Bridger Bowl. The Lone Peak Tram cam is Big Sky Resort's own live stream.</p><p class="sl"><a href="https://www.bigskyresort.com/current-conditions/webcams">All Big Sky cams ↗</a> <a href="https://www.youtube.com/watch?v=AHARPwavQ_0">Red Chair ↗</a> <a href="https://www.youtube.com/watch?v=u44mZvwngcY">Sunnyside ↗</a> <a href="https://bridgerbowl.com/weather/webcams">All Bridger cams ↗</a></p></details></div>
+<div class="cap"><span>Lone Peak Tram, Big Sky</span></div><details class="src"><summary>Sources</summary><p>The Lone Peak Tram cam is Big Sky Resort's own live stream.</p><p class="sl"><a href="https://www.bigskyresort.com/current-conditions/webcams">All Big Sky cams ↗</a></p></details></div>
 </section>
 
 
@@ -1987,9 +2076,9 @@ function bridger(){fetch("bridger.json",{cache:"no-cache"}).then(r=>{if(!r.ok)th
  $("hubb").classList.toggle("hot",up.length>0);
  $("bbt").innerHTML=up.map(a=>`<p><b>\u26A0 ${esc(a.title)}</b>${a.text&&a.text!==a.title?": "+esc(a.text.startsWith(a.title)?a.text.slice(a.title.length).trim():a.text):""}</p>`).join("")+(up.length?"":"<p>No delay or closure alerts posted.</p>")
   +(live?`<p>${hold?`<span class="pill p1">ON HOLD</span>${hold}<br>`:""}${shut?`<span class="pill p3">CLOSED</span>${shut}<br>`:""}<span class="pill p0">OPEN</span>${open} of ${b.lifts.length} lifts</p>`:"<p>No current lift status. Check Bridger directly.</p>")
-  +(b.message?`<p><b>Bridger says</b> (${esc(when)}): ${esc(b.message)}</p>`:"")+`<p class="avc">Lifts and alerts checked ${esc(fmtT(new Date(b.checked)))}</p>`;
- cast("bbw",b.week||null);cast("bb",day===T?b:null);
-}).catch(()=>{$("bbt").innerHTML="<p>Couldn't load Bridger's report. Check it directly.</p>"})}
+  +`<p class="avc">Lifts and alerts checked ${esc(fmtT(new Date(b.checked)))}</p>`;
+ window.BBRAW=b;window.bbShow&&bbShow(b);cast("bbw",b.week||null);cast("bb",day===T?b:null);
+}).catch(()=>{$("bbt").innerHTML="<p>Couldn't load Bridger's report. Check it directly.</p>";if(!window.BBRAW){$("bbm").innerHTML="<p>Couldn't load Bridger's report. Check it directly.</p>";$("btv").innerHTML='<p class="stmsg">Couldn\'t load the tables right now. Try the links under Sources.</p>'}})}
 bridger();setInterval(()=>{if(!document.hidden)bridger()},6e5);
 /* ---------- events: [start,end,who,what,time,link] ---------- */
 const CC="https://www.crosscutmt.org/events-calendar",BS="https://www.bridgerskifoundation.org/events/main",BB="https://bridgerbowl.com/events";
@@ -2241,7 +2330,7 @@ const W=["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"],GN=["https://www.m
 const esc=s=>String(s??"").replace(/[<>&]/g,""),and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1],inch=n=>+n.toFixed(1)+'"';
 const DOGQ=new URLSearchParams(location.search).get("cast")==="dog",DOG=DOGQ||Math.random()<.05,bark=()=>{const B=["Awooooooooo.","Woo. Woo woo. Awoo?","Borf.","Mrrrrow-woo-woo-woo-woo.","Hrrrmph. *sneeze*","Arararararararoo!","*long, dramatic sigh*","Boof. Boof boof. ...Boof.","Rrrrroooo-roo-roo. Roo.","*sniff sniff sniff* Wuff.","AWOOOO! *tilts head* Awoo.","Mlem."];return B[Math.random()*B.length|0]};
 /* Laika points at a different part of the page every time: [section, weather tab to open first] */
-const DOGTO=[["#nordic"],["#wxall","stations"],["#avygame"],["#snowfall"],["#alerts"],["#cams"],["#wxall","weather"],["#changes"],["#stake"],["#links"],["#wxall","today"]];
+const DOGTO=[["#nordic"],["#wxall","stations"],["#avygame"],["#snowfall"],["#alerts"],["#bridger"],["#wxall","weather"],["#changes"],["#stake"],["#links"],["#wxall","today"]];
 let dogN=Math.random()*DOGTO.length|0;try{const s=localStorage.getItem("dogto");if(s!==null&&+s>=0)dogN=+s%DOGTO.length}catch(e){}
 const dogGo=()=>{let q;for(let j=0;j<DOGTO.length;j++){q=DOGTO[dogN];dogN=(dogN+1)%DOGTO.length;const e=document.querySelector(q[0]);if(e&&e.getClientRects().length)break}try{localStorage.setItem("dogto",dogN)}catch(e){}return q};
 /* a steady coin flip for the day, so the same faces don't show up every morning */
@@ -2308,7 +2397,7 @@ function build(d){
  /* Smoondog: 3 inches in the Bridgers and FLMR always got two feet */
  if(S.bri&&S.bri[0]>=3)add("scott","s",pick([`Bridger got ${inch(S.bri[0])}? That's cute. FLMR got TWO FEET. I'd show you the video, but my phone died. It always dies up there.`,`Oh, you skied the ${inch(S.bri[0])} at Bridger? *laughs way too long* Shoulda been at FLMR. Two feet. Nobody there. Don't tell anyone. I've told eleven people.`,`${inch(S.bri[0])} in the Bridgers means FLMR got two feet. It's just math. I don't make the rules, I just get the goods.`,`I can't say where I was today. *leans in* It was FLMR. Bridger got ${inch(S.bri[0])}. We got two feet. You didn't hear it from me. It was me.`]),"Made-up character. Only the Bridger number is real. FLMR did not report two feet.",["#stake","See the stakes \u2191"]);
  /* the dog is a rare find, about 1 visit in 20. She goes first and knows nothing */
- if(DOG)L.unshift({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#cams","Go look at something useful \u2193"]});
+ if(DOG)L.unshift({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#bridger","Go look at something useful \u2193"]});
  return L;
 }
 const NAME={nbr:"Earl E. Riser, your neighbor",cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Smoondog, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl",corn:"Cornelius Dogg, corn dog",dusty:"Dusty Bowles, crusty local"};
@@ -2445,7 +2534,7 @@ function lineup(){
  return out}
 const popped=x=>{if(test||x.id==="dog")return;pops.push((AVY(x)?"!":"")+x.id);try{localStorage.setItem("pops",JSON.stringify({d:day(),p:pops}))}catch(e){}};
 /* each person waits by the part of the page they care about and speaks up when you scroll there. HIGH danger and storm alerts don't wait */
-const SPOT={nbr:"stake",doug:"alerts",mom:"alerts",doug2:"alerts",bee:"alerts",rusty:"avygame",tow:"wxall",polly:"wxall",gus:"cams",bird:"cams",noah:"snowfall",cord:"nordic",cole:"changes",corn:"changes",dusty:"changes",scott:"stake",work:"stake",boss:"stake"};
+const SPOT={nbr:"stake",doug:"alerts",mom:"alerts",doug2:"alerts",bee:"alerts",rusty:"avygame",tow:"wxall",polly:"wxall",gus:"bridger",bird:"bridger",noah:"snowfall",cord:"nordic",cole:"bridger",corn:"changes",dusty:"changes",scott:"stake",work:"stake",boss:"stake"};
 const urgent=x=>x.id==="nbr"||x.id==="doug"&&/^doug-a\d*[45]/.test(x.k)||x.k==="tow-al";
 const inView=id=>{const e=$(SPOT[id]);if(!e||!e.getClientRects().length)return true;const b=e.getBoundingClientRect(),v=innerHeight;return b.top<v*.55&&b.bottom>v*.3};
 const playing=()=>!!document.querySelector("canvas.play");
