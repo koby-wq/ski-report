@@ -119,6 +119,35 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <p id="now">Live from each source</p>
 </header>
 <div class="mq"><span id="tk">*** LOADING CONDITIONS... ***</span></div>
+<script>
+/* YOUR SAVE. No accounts: a save link carries it to your other devices and merges both, so nothing gets lost or counted twice.
+   Each device keeps its own tally of pastries earned (e), and what's left is all of them minus the gear you own. */
+{
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,typeof v==="string"?v:JSON.stringify(v))}catch(e){}};
+const COST={suit:20,pit:40,fat:60,twin:90,dog:150,gold:300},num=(v,m=1e7)=>Number.isFinite(+v)?Math.max(0,Math.min(m,Math.floor(+v))):0,dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:"",O=o=>o&&typeof o==="object"?o:{};
+const cost=own=>Object.keys(COST).reduce((n,k)=>n+(own[k]?COST[k]:0),0);
+window.SAVE={
+ dev:()=>{let d=null;try{d=localStorage.getItem("dev")}catch(e){}if(!d||!/^\w{4,12}$/.test(d)){d=Math.random().toString(36).slice(2,10).padEnd(6,"0");put("dev",d)}return d},
+ left:g=>Math.max(0,Object.values(g.e).reduce((a,b)=>a+b,0)-cost(g.own)),
+ link:()=>{const g=J("avgear",{}),s=J("stickers",{});return location.origin+location.pathname+"#me="+btoa(JSON.stringify({g:{e:g.e,own:g.own,off:g.off,day:g.day,str:g.str,paid:g.paid},k:Object.keys(O(s.k)),hi:s.hi,b:+(localStorage.getItem("avbest")||0)})).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+};
+/* saves from before save links existed */
+const g0=J("avgear",null);if(g0&&g0.own&&!g0.e){g0.e={[SAVE.dev()]:num(g0.p)+cost(g0.own)};put("avgear",g0)}
+const take=()=>{
+ const m=/^#me=([\w-]+)$/.exec(location.hash);if(!m)return false;
+ try{
+  const s=JSON.parse(atob(m[1].replace(/-/g,"+").replace(/_/g,"/"))),q=O(s.g),a={own:{},off:{},day:"",str:0,paid:"",...J("avgear",{})};a.e=O(a.e);
+  for(const k in O(q.e))if(/^\w{4,12}$/.test(k))a.e[k]=Math.max(num(a.e[k]),num(q.e[k]));
+  for(const k in COST)if(O(q.own)[k]&&!a.own[k]){a.own[k]=1;if(O(q.off)[k])a.off[k]=1}
+  const d=dt(q.day),n=num(q.str,9999);if(d>a.day){a.day=d;a.str=n}else if(d&&d===a.day)a.str=Math.max(a.str,n);
+  if(dt(q.paid)>a.paid)a.paid=dt(q.paid);a.p=SAVE.left(a);put("avgear",a);
+  const b=J("stickers",{k:{},hi:0});b.k=O(b.k);(Array.isArray(s.k)?s.k:[]).forEach(k=>{if(/^[egl][a-z0-9]{1,8}$/.test(k))b.k[k]=1});b.hi=Math.max(num(b.hi),num(s.hi));put("stickers",b);
+  put("avbest",String(Math.max(num(localStorage.getItem("avbest")),num(s.b))));SAVE.got=true
+ }catch(e){SAVE.bad=true}
+ history.replaceState(null,"",location.pathname+location.search);return true};
+take();addEventListener("hashchange",()=>{if(/^#me=/.test(location.hash))location.reload()});
+}
+</script>
 <script>window.CD={};window.cast=(k,v)=>{CD[k]=v;try{window.snowHist&&snowHist();window.blueLight&&blueLight();window.flakes&&flakes();window.winds&&winds();window.resorts&&resorts();window.castGo&&castGo()}catch(e){console.error(e)}};window.TK={};window.tick=function(){const o=["powder","now",TK.gust?"gust":"wind","snow24","next3"].map(k=>TK[k]).filter(Boolean);document.getElementById("tk").textContent="*** "+o.join(" *** ")+" ***";const sp=document.getElementById("tk");sp.style.animationDuration=(sp.offsetWidth/160).toFixed(1)+"s"};tick();</script>
 <div class="pow" id="pow" role="status" hidden></div>
 <nav>
@@ -224,7 +253,7 @@ function sizeUp(){
  b.fillStyle="#ffd84a";b.fillRect(cx-5,cy-5,4,4);b.fillStyle="#2a1a0c";b.fillRect(cx+3,cy-5,3,7);
  b.fillStyle="#7a4a3a";b.fillRect(cx+4,cy-19,3,8);b.fillStyle="#fff";b.fillRect(cx+3,cy-20,5,2);
  for(let k=0;k<8;k++){b.fillStyle="#fff";b.fillRect(cx-3-k,cy-16+k,7+k*2,1)}
- b.fillStyle="#b8c8e4";for(const[x,y]of[[6,-23],[7,-26],[5,-29],[7,-32],[9,-35]])b.fillRect(cx+x,cy+y,2,2);
+ cab=[cx+5,cy-21];if(still){b.fillStyle="#b8c8e4";for(const[x,y]of[[6,-23],[7,-26],[5,-29],[7,-32],[9,-35]])b.fillRect(cx+x,cy+y,2,2)}
  for(let x=4;x<W;x+=15+(x*7)%17)if(Math.abs(x-cx)>16)pine(x,f3(x)+5+(x%5),20+(x*3)%9,"#0b2b2a","#7f93bd");
  b.fillStyle="#4a3a28";b.fillRect(0,H-BASE,W,BASE);aim();
 }
@@ -246,10 +275,23 @@ function carve(x0,x1,y,vx,force){
    h[x]-=n}}
  if(any){idle=0;fill=0}
 }
+/* the scenery never sits still: stars twinkle, the stove smokes, chairs ride up the hill, wind blows snow along the ground and now and then a star falls */
+let cab=[0,0];
+function alive(){
+ const R=(c,x,y,w,q)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,q)};
+ for(let i=0;i<W/5;i++){const x=(i*47+i*i*13)%W,y=(i*29+i*i*7)%58,s=Math.sin(tk*.06+i*2.1);if(y<46&&s>.55){R("#fff",x,y,1,1);if(s>.85&&i%2===0){R("#a8c0f0",x-1,y,3,1);R("#a8c0f0",x,y-1,1,3);R("#fff",x,y,1,1)}}}
+ const m=tk%420;if(m<26){const x=W*(.25+.5*((tk/420|0)*.37%1))+m*2.6,y=6+m*.9;for(let k=0;k<7;k++){g.globalAlpha=1-k/7;R("#fff",x-k*2.6,y-k*.9,2,1)}g.globalAlpha=1}
+ const lx=q=>q*(W+30)-15,ly=q=>74-q*34,n=Math.max(5,Math.round(W/38));
+ g.globalAlpha=.75;for(let x=0;x<W;x+=1)R("#0a1230",x,ly((x+15)/(W+30)),1,1);g.globalAlpha=1;
+ for(let i=0;i<n;i++){const q=((tk*.0011+i/n)%1),x=lx(q),y=ly(q);R("#0a1230",x,y,1,4);R("#e02020",x-3,y+4,7,1);R("#e02020",x-3,y+4,1,4);R("#e02020",x-3,y+7,7,1);if(i%3){R(i%2?"#ffd800":"#58c8ff",x-1,y+4,2,3);R("#f0c090",x-1,y+2,2,2)}}
+ for(let k=0;k<7;k++){const a=(tk*.32+k*7)%49,q=a/49;g.globalAlpha=(1-q)*.8;const z=2+(q*4|0);R("#c8d6ee",cab[0]+Math.sin(a*.17+k)*2+q*q*16,cab[1]-a*.75,z,z)}g.globalAlpha=1;
+ if(tk%90<8)R("#fff0a0",cab[0]-10,cab[1]+16,4,4);
+ g.globalAlpha=.5;for(let k=0;k<9;k++){const x=(tk*(1+k%3*.4)+k*61)%(W+40)-20;R("#dfe9f7",x,H-BASE-3-(k*7)%26-Math.sin(tk*.05+k)*2,5+k%4*2,1)}g.globalAlpha=1;
+}
 function draw(){
  if(game){$("stkl").classList.add("hid");gameDraw();return}
  $("stkl").classList.toggle("hid",!!(egg||sweep||!loaded||h.reduce((a,b)=>a+b,0)<want.reduce((a,b)=>a+b,0)*.8));
- g.drawImage(bg,0,0);
+ g.drawImage(bg,0,0);if(!still)alive();
  g.fillStyle="#fff";for(const f of fl)if(snowing[Math.min(ST.length-1,f.x*ST.length/W|0)])g.fillRect(f.x|0,f.y|0,f.v>.55?2:1,f.v>.55?2:1);
  hotel();
  const k=ppi(),G=H-BASE,SX=ST.map((_,i)=>Math.round((i+.5)*W/ST.length-8)),step=top<=18?3:top<=36?6:12,Z=G-OLD;
@@ -658,7 +700,7 @@ window.sticker=k=>{if(k==="ldoug2")k="ldoug";if(bag.k[k])return false;bag.k[k]=1
  const n=k[0]==="e"?EN[+k.slice(1)]:k[0]==="l"?LN[k.slice(1)]:STG[+k.slice(1)].n;if(k[0]==="e"&&egg)$("stke").innerHTML=today[2]+`<small>\u2605 NEW STICKER: ${n}</small>`;return n};
 function book(){
  const cell=(k,n,hint)=>`<div class="${bag.k[k]?"got":""}">${bag.k[k]?`<canvas data-k="${k}" width="96" height="72"></canvas>${n}`:`<span>?</span>${hint}`}</div>`;
- $("bk").innerHTML=`<h3>Under the snow</h3><div class="bkg">${EN.map((n,i)=>cell("e"+i,n,"Sweep the snow")).join("")}</div><h3>Main Street to the Ridge</h3><div class="bkg">${STG.map((s,i)=>cell("g"+i,s.n,i?"Ski farther":"Play the game")).join("")}</div><p style="margin:9px 0 0">${count()===ALL?"<b>You got them all. Go outside.</b>":"There's a different surprise under the snow every day, so check back."} ${bag.hi?`Best run: <b>${bag.hi.toLocaleString()} ft</b>.`:""} Locals count too. They're in the button at the bottom of the screen. Stickers are saved on this device.</p>`;
+ $("bk").innerHTML=`<h3>Under the snow</h3><div class="bkg">${EN.map((n,i)=>cell("e"+i,n,"Sweep the snow")).join("")}</div><h3>Main Street to the Ridge</h3><div class="bkg">${STG.map((s,i)=>cell("g"+i,s.n,i?"Ski farther":"Play the game")).join("")}</div><p style="margin:9px 0 0">${count()===ALL?"<b>You got them all. Go outside.</b>":"There's a different surprise under the snow every day, so check back."} ${bag.hi?`Best run: <b>${bag.hi.toLocaleString()} ft</b>.`:""} Locals count too. They're in the button at the bottom of the screen. To take them to another device, use the button in the gear shop.</p>`;
  $("bk").querySelectorAll("canvas").forEach(c=>{const k=c.dataset.k,q=c.getContext("2d");q.imageSmoothingEnabled=false;
   if(k[0]==="l"){if(window.localArt)localArt(q,k.slice(1),96,72);return}
   if(k[0]==="g"){const s=g,o=[W,tk];g=q;q.save();q.scale(.6,.6);q.translate(0,-62);scene(+k.slice(1),40,160,170);q.restore();g=s;return}
@@ -1178,7 +1220,7 @@ let s=0;try{s=+localStorage.getItem("nordic3")||0}catch(e){}show(NG[s]?s:0);
 .avg{padding:8px;color:#000}.avg canvas{display:block;width:100%;max-width:440px;margin:0 auto;background:#eaf2fc;border:2px inset #fff;cursor:pointer;image-rendering:pixelated}.avg canvas.play{touch-action:none;cursor:ew-resize}
 .avr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;justify-content:center}.avr button{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:10px 11px;cursor:pointer}.avr button:active,.avr button[aria-pressed=true]{border-style:inset;background:#a8a8a8;box-shadow:none}.avr #avgo{background:#ffff00}.avr #avgo:active{background:#dddd00}
 .avp{background:#fff;border:2px inset #fff;padding:9px 11px;font-size:14px}.avp h3{margin:0 0 6px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif;color:#d00000}.avp h3 small{display:block;font:bold 12px Tahoma,Verdana,sans-serif;color:#000080;margin-bottom:2px}.avp p{margin:6px 0}.avp .avb{margin:0 0 8px}
-.avd{border:2px solid #000;padding:8px 10px;margin:0 0 12px;background:#ffffe1}.avl{display:grid;gap:3px;margin:0 0 8px}.avl div{display:flex;align-items:stretch}.avl span{width:64px;padding:3px 0;font-weight:bold}.avl b{flex:1;padding:3px 8px;border:1px solid #000}.avs{border:2px inset #fff;background:#fff;padding:9px 11px;margin:0 0 8px}.avs h3{margin:0 0 4px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif;color:#000080}.avs p{margin:4px 0;font-size:14px}.avs .day{background:#ffff99;border:2px dashed #d00000;padding:6px 8px;font-weight:bold}.avsg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.avsg button{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;padding:8px 6px;font:12.5px/1.3 Tahoma,Verdana,sans-serif;text-align:left;cursor:pointer}.avsg button b{display:block;font-size:13.5px}.avsg button i{display:block;margin-top:4px;font-style:normal;font-weight:bold;color:#000080}.avsg button.can{background:#ffff66}.avsg button.on{background:#c8f5c8;border-style:inset}.avsg button[aria-disabled=true]{color:#444}.avsg button[aria-disabled=true] i{color:#444}
+.avd{border:2px solid #000;padding:8px 10px;margin:0 0 12px;background:#ffffe1}.avl{display:grid;gap:3px;margin:0 0 8px}.avl div{display:flex;align-items:stretch}.avl span{width:64px;padding:3px 0;font-weight:bold}.avl b{flex:1;padding:3px 8px;border:1px solid #000}.avs{border:2px inset #fff;background:#fff;padding:9px 11px;margin:0 0 8px}.avsy{margin-top:10px;border-top:2px groove #fff;padding-top:9px}.avsy button{font:bold 14px Tahoma,Verdana,sans-serif;padding:10px 12px;border:2px outset #fff;background:#ffff00;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}.avsy input{width:100%;font-size:16px}.avs h3{margin:0 0 4px;font:bold 17px/1.2 Verdana,Tahoma,sans-serif;color:#000080}.avs p{margin:4px 0;font-size:14px}.avs .day{background:#ffff99;border:2px dashed #d00000;padding:6px 8px;font-weight:bold}.avsg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.avsg button{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;padding:8px 6px;font:12.5px/1.3 Tahoma,Verdana,sans-serif;text-align:left;cursor:pointer}.avsg button b{display:block;font-size:13.5px}.avsg button i{display:block;margin-top:4px;font-style:normal;font-weight:bold;color:#000080}.avsg button.can{background:#ffff66}.avsg button.on{background:#c8f5c8;border-style:inset}.avsg button[aria-disabled=true]{color:#444}.avsg button[aria-disabled=true] i{color:#444}
 .avi{display:flex;gap:9px;border-top:1px dashed #000;padding:8px 0 2px}.avi>b{flex:none;width:24px;height:24px;line-height:24px;text-align:center;background:#000080;color:#fff}.avi h4{margin:0;font:bold 15px Verdana,Tahoma,sans-serif;color:#d00000}.avi p{margin:3px 0}.avcta{display:block;margin:12px 0;padding:38px 10px;background:#ffff00;color:#d00000;border:7px outset #ffd000;box-shadow:3px 3px 0 #000;text-align:center;text-decoration:none;font:bold clamp(34px,10vw,54px)/1.08 Verdana,Tahoma,sans-serif}.avcta:visited{color:#d00000}.avcta:active{border-style:inset}.avcta small{display:block;font:bold 17px/1.35 Tahoma,Verdana,sans-serif;color:#000;margin:12px 0}.avcta.pre{padding:12px 10px;margin:4px 0 8px;border-width:4px;font-size:21px;line-height:1.2}.avcta.pre small{font-size:14px;margin:4px 0 0}.avx{border:2px solid #d00000;padding:0 10px 6px;margin:0 0 12px}.avx h3{margin:0 -10px 8px;padding:7px 10px;background:#d00000;color:#fff}.avx h3 small{color:#ffff66;font-size:12.5px}
 .avf{display:flex;gap:12px;align-items:center}.avf svg{flex:none;width:118px;height:118px}.avf p:first-child{margin-top:0}
 </style>
@@ -1342,21 +1384,26 @@ if(!(o.air>0)){const c=o.S.find(s=>s.tr&&s.tr.k!=="trees"&&o.x>s.tr.l&&o.x<s.tr.
  if(o.m>=1)return slide(who);
  for(const s of o.S)if(s.in&&!s.out&&o.y>s.y+s.h){s.out=1;if(s.hot)say(s.tch>1?"THAT ONE WAS READY TO SLIDE":"IT HELD. THIS TIME.",44)}
  if(o.y>=END){o.mode="win";o.wt=performance.now();o.t=0;o.clean=!o.st;o.pts=Math.round(o.pts)*(o.clean?2:1);o.rec=o.pts>best;if(o.rec){best=o.pts;try{localStorage.setItem("avbest",best)}catch(e){}}finish(true);done(`Made it to the trailhead with ${o.pts} stoke. ${o.st?"You did ski steep terrain and got away with it.":"You stayed off every steep slope."}`);panel();$("avp").insertAdjacentHTML("beforeend",debrief())}}
-/* ---------- pastries, streak and gear: saved on this device only. You only get paid for making it home ---------- */
+/* ---------- pastries, streak and gear: saved on this device, and carried to others by a save link. You only get paid for making it home ---------- */
 const GEAR=[["suit","Hot pink one-piece",20,"Does nothing. Looks incredible."],["pit","Snow study kit",40,"Snow pits show the weak layer twice as long."],["fat","Fat skis",60,"Double stoke on mellow powder."],["twin","Twin tips",90,"Bigger air, doubles and 720s."],["dog","Laika the husky",150,"She runs behind you."],["gold","Gold skis",300,"Everyone at the trailhead will know."]];
-let gear={p:0,own:{},off:{},day:"",str:0,paid:""};try{const s=JSON.parse(localStorage.getItem("avgear"));if(s&&s.own)gear={...gear,...s}}catch(e){}
+let gear={p:0,e:{},own:{},off:{},day:"",str:0,paid:""};try{const s=JSON.parse(localStorage.getItem("avgear"));if(s&&s.own)gear={...gear,...s}}catch(e){}
 const has=k=>!!gear.own[k]&&!gear.off[k],ago=()=>day(new Date(Date.now()-864e5)),streak=()=>gear.day===day(new Date())||gear.day===ago()?gear.str:0;
 const pastry=n=>`${n.toLocaleString()} pastr${n===1?"y":"ies"}`,bonus=s=>10+2*Math.min(s,10);
 function shop(){
  const now=day(new Date()),paid=gear.paid===now,s=streak(),next=gear.day===now?s:s+1;
- $("avshop").innerHTML=`<h3>Gear shop</h3><p>You have <b>${pastry(gear.p)}</b>${s?` and a <b>${s}-day streak</b>`:""}.</p><p class="day">${paid?`Today's bonus is yours. Come back tomorrow for +${bonus(s+1)}.`:`Daily bonus: make it home today for +${bonus(next)} pastries.`}</p><p>Grab pastries on the way down. You only keep them if you make it home, and they double if you never touch a steep slope.</p><div class="avsg">${GEAR.map(([k,n,c,d])=>{const o=gear.own[k],can=!o&&gear.p>=c;return`<button type="button" data-k="${k}" class="${o?(gear.off[k]?"":"on"):can?"can":""}" ${o?`aria-pressed="${!gear.off[k]}"`:can?"":'aria-disabled="true"'}><b>${n}</b>${d}<i>${o?(gear.off[k]?"Yours. Tap to wear":"Wearing it"):can?`Buy for ${c}`:`${c} pastries`}</i></button>`}).join("")}</div>`;
+ $("avshop").innerHTML=`<h3>Gear shop</h3><p>You have <b>${pastry(gear.p)}</b>${s?` and a <b>${s}-day streak</b>`:""}.</p><p class="day">${paid?`Today's bonus is yours. Come back tomorrow for +${bonus(s+1)}.`:`Daily bonus: make it home today for +${bonus(next)} pastries.`}</p><p>Grab pastries on the way down. You only keep them if you make it home, and they double if you never touch a steep slope.</p><div class="avsg">${GEAR.map(([k,n,c,d])=>{const o=gear.own[k],can=!o&&gear.p>=c;return`<button type="button" data-k="${k}" class="${o?(gear.off[k]?"":"on"):can?"can":""}" ${o?`aria-pressed="${!gear.off[k]}"`:can?"":'aria-disabled="true"'}><b>${n}</b>${d}<i>${o?(gear.off[k]?"Yours. Tap to wear":"Wearing it"):can?`Buy for ${c}`:`${c} pastries`}</i></button>`}).join("")}</div><div class="avsy"><button type="button" id="avsv">Send my save to another device</button><p id="avsm" role="status">${SAVE.got?"<b>Got it! Your saves are combined on this device.</b>":SAVE.bad?"<b>That save link didn't work. Nothing changed. Try sending a new one.</b>":"Pastries, gear, stickers and locals all go. Open the link on your other device and the two get combined."}</p></div>`;
  const b=$("avnav");if(b)b.textContent=paid?"Avy game":`Avy game +${bonus(next)}`}
+async function send(){
+ const u=SAVE.link(),m=$("avsm"),ph=matchMedia("(pointer:coarse)").matches;
+ if(ph&&navigator.share){try{await navigator.share({title:"My ski report save",url:u});return}catch(e){if(e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(u);m.innerHTML="<b>Link copied.</b> Text or email it to yourself, then open it on your other device."}
+ catch(e){m.innerHTML='Copy this and open it on your other device: <input readonly aria-label="Save link">';const i=m.querySelector("input");i.value=u;i.select()}}
 const saveGear=()=>{try{localStorage.setItem("avgear",JSON.stringify(gear))}catch(e){}shop()};
 function finish(home){
  const o=G,now=day(new Date());if(gear.day!==now){gear.str=gear.day===ago()?gear.str+1:1;gear.day=now}
- o.earn=o.bonus=0;if(home){o.earn=o.bur*(o.clean?2:1);if(gear.paid!==now){gear.paid=now;o.bonus=bonus(gear.str)}gear.p+=o.earn+o.bonus}saveGear()}
-$("avshop").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g0=GEAR.find(q=>q[0]===b.dataset.k),k=g0[0];
- if(gear.own[k]){if(gear.off[k])delete gear.off[k];else gear.off[k]=1}else if(gear.p>=g0[2]){gear.p-=g0[2];gear.own[k]=1}else return;
+ o.earn=o.bonus=0;if(home){o.earn=o.bur*(o.clean?2:1);if(gear.paid!==now){gear.paid=now;o.bonus=bonus(gear.str)}const id=SAVE.dev();gear.e[id]=(gear.e[id]||0)+o.earn+o.bonus;gear.p=SAVE.left(gear)}saveGear()}
+$("avshop").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="avsv"){send();return}const g0=GEAR.find(q=>q[0]===b.dataset.k),k=g0[0];
+ if(gear.own[k]){if(gear.off[k])delete gear.off[k];else gear.off[k]=1}else if(gear.p>=g0[2]){gear.own[k]=1;gear.p=SAVE.left(gear)}else return;
  saveGear();const n=$("avshop").querySelector(`[data-k="${k}"]`);if(n)n.focus({preventScroll:true});paint()};
 /* the husky, running */
 function pup(x,y,t){const C="#b8622a",F="#fff4e4",l=calm?0:Math.sin(t*.8)*2;R("rgba(30,50,90,.25)",x-5,y+3,10,2);R(C,x-3,y-8,6,10);R(F,x-1,y-8,2,8);R(C,x-3,y+1+l,2,3);R(C,x+1,y+1-l,2,3);R(C,x-1+l*.6,y-13,2.4,6);R(F,x-1+l*.6,y-14,2.4,2);R(C,x-3.5,y-1,7,5);R(F,x-2,y+1,4,4);R("#111",x-.8,y+4,1.6,1.4);R("#8a4018",x-3.5,y-3,2,3);R("#8a4018",x+1.5,y-3,2,3)}
@@ -1941,6 +1988,7 @@ load();
 .csb h3 button{padding:3px 9px;box-shadow:none}.csb button:active,.csc:active{border-style:inset}
 .csc{position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:7;background:#ffff00;min-height:38px}footer{padding-bottom:70px}
 .csp{position:fixed;right:8px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:7;width:min(470px,calc(100vw - 16px));max-height:min(560px,68vh);overflow:auto;background:#ffffe1;color:#000;border:3px outset #fff;box-shadow:3px 3px 0 #000;font-size:13px}.csp[hidden]{display:none}
+@media(max-width:600px){.csc{right:18px;bottom:calc(30px + env(safe-area-inset-bottom))}.cst{bottom:calc(74px + env(safe-area-inset-bottom))}.csp{bottom:calc(78px + env(safe-area-inset-bottom));max-height:min(560px,62vh)}body>footer{margin-bottom:96px}}
 .csp h3{position:sticky;top:0;margin:0;padding:4px 4px 4px 8px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 13px Tahoma,Verdana,sans-serif}.csp h3 button{background:#c0c0c0;border:2px outset #fff;font:bold 12.5px Tahoma,Verdana,sans-serif;padding:5px 11px;cursor:pointer}
 .csp p{margin:8px 9px}.csp .bkg{margin:0 9px 10px}.csp .bkg button{background:#ffff99;border:2px solid #d00000;padding:5px 3px;text-align:center;font:bold 11.5px/1.25 Tahoma,Verdana,sans-serif;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}.csp .bkg small{display:block;font-weight:400}
 @media(max-width:480px){.cst canvas{width:108px;height:126px}.csb{font-size:13.5px}}
