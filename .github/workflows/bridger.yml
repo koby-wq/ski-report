@@ -1,24 +1,38 @@
 name: Update Bridger
+# GitHub skips a lot of scheduled runs. So instead of one update per run, each run stays up and
+# refreshes every half hour for about 5 hours. The next one waits in line and takes over.
 on:
   schedule:
-    - cron: "7,37 12-17 * * *" # every half hour, about 5am to 11am Mountain
-    - cron: "7 18-23 * * *" # then hourly until about 5pm
+    - cron: "7,37 0-3,11-23 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/update-bridger.mjs, .github/workflows/bridger.yml]
 permissions:
   contents: write
-concurrency: update-events
+concurrency:
+  group: bridger-loop
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/update-bridger.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bridger.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Update Bridger"
-          git pull --rebase
-          git push
+          save() {
+            git add bridger.json grooming.json
+            git diff --cached --quiet || git commit -qm "Update Bridger and grooming"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && return 0; git rebase --abort 2>/dev/null || true; sleep 10; done
+            echo "::warning::could not push this time"
+          }
+          for n in $(seq 0 9); do
+            node scripts/update-bridger.mjs || true
+            if [ $((n % 4)) -eq 0 ]; then node scripts/update-grooming.mjs || true; fi
+            save
+            h=$(TZ=America/Denver date +%-H)
+            if [ "$h" -lt 5 ] || [ "$h" -ge 21 ]; then echo "Done for the night"; break; fi
+            if [ "$n" -lt 9 ]; then sleep 1800; fi
+          done
