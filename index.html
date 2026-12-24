@@ -171,8 +171,9 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .stkt{width:100%;border-collapse:collapse;background:#fff;margin:0 0 9px;font-size:12.5px}.stkt th,.stkt td{border:1px solid #c0c0c0;padding:4px 5px;text-align:right}.stkt th:first-child{text-align:left}
 .shv{background:#ffffe1;color:#000;border-bottom:2px solid #808080;padding:8px 10px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center}.shv.yes{background:#ff0;color:#d00000;font-size:16px}
 .src{border-top:2px groove #fff;padding:4px 10px;font-size:13px;line-height:1.4;color:#222}.src summary{cursor:pointer;width:max-content;padding:7px 14px 7px 0;color:#333;font-weight:bold}.src p{margin:0 0 7px}.src p:empty{display:none}.src .sl{display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:5px}.src a{font-weight:600}
-.stkw{position:relative}.stke{position:absolute;left:8px;right:8px;top:8px;margin:auto;width:fit-content;max-width:430px;background:#ffffe1;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;padding:7px 11px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center;pointer-events:none}.stke[hidden]{display:none}
-@media(max-width:480px){.stkl .flg em{font-size:10px;letter-spacing:-.5px}.stkr i{font-size:11px;letter-spacing:-.4px}.stkr small{font-size:10.5px}.stkl .wk{font-size:23px}.stkl .nw{font-size:10.5px;padding:1px 3px}.stkl .nw.on{font-size:12.5px}.stkl .sg{font-size:11px;letter-spacing:-.2px}.stkk{font-size:11.5px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stke{font-size:12.5px}}
+.stkw{position:relative}.stkh{position:absolute;top:6px;z-index:3;width:226px;background:#ffffe1;color:#000;border:2px outset #fff;box-shadow:3px 3px 0 #000;font:13px/1.3 Tahoma,Verdana,sans-serif;pointer-events:none}.stkh[hidden]{display:none}.stkh h4{margin:0;padding:4px 8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 13.5px/1.3 Tahoma,Verdana,sans-serif}.stkh p{margin:5px 8px}.stkh .k{display:grid;grid-template-columns:auto 1fr auto;gap:2px 7px;align-items:center;margin:6px 8px;padding-bottom:6px;border-bottom:1px dashed #000}.stkh .k u{width:11px;height:11px;border:1px solid #000}.stkh .d{display:flex;justify-content:space-between;gap:8px;margin:5px 8px}.stkh .d small{display:block;font-size:12px;color:#444}.stkh .d>b{color:#d00000;font-size:15px}
+.stkr i{cursor:help}.stkl>div.hot::after{content:"";position:absolute;inset:0;background:rgba(255,255,120,.13);border:2px dashed #ff0;box-sizing:border-box}.stke{position:absolute;left:8px;right:8px;top:8px;margin:auto;width:fit-content;max-width:430px;background:#ffffe1;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;padding:7px 11px;font:bold 14px/1.35 Verdana,Tahoma,sans-serif;text-align:center;pointer-events:none}.stke[hidden]{display:none}
+@media(max-width:480px){.stkh{font-size:12px;width:165px}.stkh h4{font-size:12.5px;padding:3px 6px}.stkh .k,.stkh .d,.stkh p{margin-left:6px;margin-right:6px}.stkh .d small{font-size:11px}.stkl .flg em{font-size:10px;letter-spacing:-.5px}.stkr i{font-size:11px;letter-spacing:-.4px}.stkr small{font-size:10.5px}.stkl .wk{font-size:23px}.stkl .nw{font-size:10.5px;padding:1px 3px}.stkl .nw.on{font-size:12.5px}.stkl .sg{font-size:11px;letter-spacing:-.2px}.stkk{font-size:11.5px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stke{font-size:12.5px}}
 .stkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 8px 8px;font-size:13px}
 .stkb button{font:bold 13px Tahoma,Verdana,sans-serif;padding:8px 10px;border:2px outset #fff;background:#c0c0c0;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}
 .stkb button:active{border-style:inset}
@@ -180,7 +181,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 <section id="stake">
 <h2>Snow stakes</h2>
 <div class="card">
-<div class="stk"><div class="blu" id="blu" role="status" hidden></div><div class="shv" id="shv" hidden></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stkl" id="stkl"></div><div class="stke" id="stke" role="status" hidden></div></div><div class="stkr" id="stkr"></div><div class="stkk"><span><b>Bar height = last 7 days</b></span><span><u style="background:#fff"></u>Last 24 hr</span><span><u style="background:#7fe3ff"></u>24 to 48 hr ago</span><span><u style="background:#2f86f0"></u>Earlier this week</span></div></div>
+<div class="stk"><div class="blu" id="blu" role="status" hidden></div><div class="shv" id="shv" hidden></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stkl" id="stkl"></div><div class="stkh" id="stkh" role="status" hidden></div><div class="stke" id="stke" role="status" hidden></div></div><div class="stkr" id="stkr"></div><div class="stkk"><span><b>Bar height = last 7 days.</b> Hover or tap a bar to see when it fell.</span><span><u style="background:#fff"></u>Last 24 hr</span><span><u style="background:#7fe3ff"></u>24 to 48 hr ago</span><span><u style="background:#2f86f0"></u>Earlier this week</span></div></div>
 <div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd">Dump it back</button><button type="button" id="stkg">Shake it</button><button type="button" id="stkb" aria-expanded="false" aria-controls="bk">Sticker book</button><button type="button" id="stkp" hidden>Pause motion</button><span id="stkm">Swipe the snow to clear it.</span></div>
 <div class="bk" id="bk" hidden></div>
 <details class="src"><summary>Sources</summary><table class="stkt" id="stkt"></table><p><b>The blue light:</b> since the 1980s, a blue beacon on top of the Hotel Baxter downtown has flashed for 24 hours whenever Bridger gets 2 inches of new snow. This one does the same, going by Bridger's own report or the stake. <a href="https://snowbrains.com/blue-light-blinking-bridger-bowl">The story ↗</a></p><p id="stkn">New snow, SNOTEL</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.cocorahs.org/">CoCoRaHS town gauge ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></p></details>
@@ -197,7 +198,7 @@ const OLD=12,CO=["#ffffff","#7fe3ff","#2f86f0","#0f1f80"];
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;let paused=false;try{paused=localStorage.getItem("motion")==="off"}catch(e){}
 const still=calm&&paused;
 const F={" ":"000000000000000",O:"111101101101111",L:"100100100100111",D:"110101101101110",S:"111100111001111",N:"110101101101101",W:"101101111111101",0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
-let g=cv.getContext("2d"),shov=false,drop=null,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
+let tip=-1,td=null,g=cv.getContext("2d"),shov=false,drop=null,tk=0,W=0,h=[],want=[],bits=[],fl=[],bg=null,data={},dep=ST.map(()=>0),D=[],K=[[],[],[]],lay=[0,1,2].map(()=>ST.map(()=>0)),loaded=false,top=48,idle=0,fill=0,swept=0,vis=true,last=0,raf=0;
 const ppi=()=>(H-BASE-OLD-HEAD)/top;
 function num(s,x,y,c){g.fillStyle=c;for(const ch of String(s)){for(let i=0;i<15;i++)if(F[ch][i]==="1")g.fillRect(x+i%3,y+(i/3|0),1,1);x+=4}}
 function sizeUp(){
@@ -336,11 +337,11 @@ const flg=(s,i)=>`<b class="flg"><img src="${flagArt[i]}" alt=""><em>${s[0]}</em
 /* labels on the bars: the week's total on top, new snow as a badge, and each slice named where there's room */
 function table(){
  const v=(s,k)=>{const d=data[s[1]],n=d?d.n[k]:null;return n==null?"\u2013":n===0&&d.tr&&d.tr[k]?"trace":fmt(n)+'"'},k=ppi(),px=y=>Math.round((BASE+OLD+y*k)*PX);
- $("stkr").innerHTML=ST.map((s,i)=>`<i title="${s[0]}">${v(s,3)}<small>season</small>${snowing[i]?"<small class=\"sn\">\u2744 snowing</small>":""}</i>`).join("");
+ $("stkr").innerHTML=ST.map((s,i)=>`<i>${v(s,3)}<small>season</small>${snowing[i]?"<small class=\"sn\">\u2744 snowing</small>":""}</i>`).join("");
  $("stkl").innerHTML=ST.map((s,i)=>{const d=data[s[1]];if(!d)return`<div><span class="flgw" style="bottom:${px(0)+6}px;font-size:12px">${flg(s,i)}no reading</span></div>`;
   const[a,b,c]=d.n,T=dep[i],seg=(hi,lo,cl,tx)=>(hi-lo)*k*PX>=15?`<span class="sg ${cl}" style="bottom:${Math.round((px(hi)+px(lo))/2)}px">${tx}</span>`:"",f=n=>fmt(n)+'"';
   return`<div><span class="flgw" style="bottom:${px(T)+5}px;top:auto">${flg(s,i)}<span class="nw${a>0?" on":""}${blue&&s[0]==="Bridger"?" bl":""}" style="position:static">${a>0?f(a)+" new":d.tr&&d.tr[0]?"trace":"0 new"}</span><span class="wk" style="position:static">${f(c)}</span></span>${seg(T,T-a,"a","24h")}${seg(T-a,T-b,"b","48h")}${seg(T-b,0,"c","")}</div>`}).join("");
- $("stkt").innerHTML=`<tr><th></th><th>24 hr</th><th>48 hr</th><th>7 days</th><th>Season</th></tr>`+ST.map(s=>`<tr><th>${s[0]}</th>${[0,1,2,3].map(k=>`<td>${v(s,k)}</td>`).join("")}</tr>`).join("");
+ tip=-1;$("stkh").hidden=true;$("stkt").innerHTML=`<tr><th></th><th>24 hr</th><th>48 hr</th><th>7 days</th><th>Season</th></tr>`+ST.map(s=>`<tr><th>${s[0]}</th>${[0,1,2,3].map(k=>`<td>${v(s,k)}</td>`).join("")}</tr>`).join("");
 }
 const fmt=n=>n<10?+n.toFixed(1):Math.round(n);
 table();
@@ -844,6 +845,21 @@ cv.addEventListener("pointermove",e=>{if(!p||egg||sweep||game||globe)return;for(
 for(const k of["pointerup","pointercancel"])cv.addEventListener(k,()=>{p=null;gameUp()});
 $("stks").onclick=()=>{if(!loaded||sweep||globe)return;gameOff();if(egg)unhatch();swept=1;if(still){hatch();return}if(h.reduce((a,b)=>a+b,0)<W*3)h=want.slice();callCrew();go()};
 $("stkd").onclick=()=>{sweep=null;globe=null;gameOff();if(egg)unhatch();armed=true;swept=0;if(still){h=want.slice();draw()}else{fill=Math.max(.8,peak()/45);go()}};
+/* point at a bar, or tap it, to see when that snow fell */
+function tell(i){
+ const e=$("stkh"),s=ST[i],d=s&&data[s[1]];if(!d||!loaded||egg||sweep||game||globe||$("stkl").classList.contains("hid"))i=-1;
+ if(i===tip)return;tip=i;[...$("stkl").children].forEach((c,j)=>c.classList.toggle("hot",j===i));e.hidden=i<0;if(i<0)return;
+ const f=n=>n>0&&n<.05?"trace":fmt(n)+'"',[a,b,c]=d.n,L=d.log||[];
+ e.innerHTML=`<h4>${s[0]}: ${f(c)} in 7 days</h4><div class="k"><u style="background:#fff"></u><span>Last 24 hr</span><b>${a===0&&d.tr&&d.tr[0]?"trace":f(a)}</b><u style="background:#7fe3ff"></u><span>24 to 48 hr ago</span><b>${f(Math.max(0,b-a))}</b><u style="background:#2f86f0"></u><span>Earlier this week</span><b>${f(Math.max(0,c-b))}</b></div>${L.length?L.map(q=>`<div class="d"><span><b>${q.lab}</b><small>${q.when}</small></span><b>${q.tr?"trace":f(q.amt)}</b></div>`).join(""):"<p>No new snow this week.</p>"}`;
+ const w=cv.clientWidth,z=w/ST.length,left=i<ST.length/2;e.style.left=left?Math.round((i+1)*z)+"px":"auto";e.style.right=left?"auto":Math.round(w-i*z)+"px"}
+const col=e=>{const r=cv.getBoundingClientRect();return Math.max(0,Math.min(ST.length-1,Math.floor((e.clientX-r.left)/r.width*ST.length)))};
+cv.addEventListener("pointermove",e=>{if(e.pointerType==="touch"){if(td&&Math.hypot(e.clientX-td[0],e.clientY-td[1])>8){td=null;tell(-1)}}else tell(e.buttons?-1:col(e))});
+cv.addEventListener("pointerdown",e=>{td=e.pointerType==="touch"&&!game?[e.clientX,e.clientY,tip]:null});
+cv.addEventListener("pointerup",e=>{if(td){const i=col(e);tell(i===td[2]?-1:i);td=null}});
+cv.addEventListener("pointercancel",()=>{td=null});
+cv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tell(-1)});
+{const R=$("stkr"),at=e=>[...R.children].indexOf(e.target.closest("i"));R.addEventListener("pointerover",e=>{if(e.pointerType!=="touch")tell(at(e))});R.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tell(-1)});R.addEventListener("click",e=>{const i=at(e);if(matchMedia("(hover:none)").matches)tell(i===tip?-1:i)})}
+document.addEventListener("pointerdown",e=>{if(tip>=0&&e.target!==cv&&!$("stkr").contains(e.target))tell(-1)});
 sizeUp();draw();if(new URLSearchParams(location.search).get("game")!=null)setTimeout(gameReady,1500);
 new ResizeObserver(()=>{sizeUp();if(still)h=want.slice();draw()}).observe(cv);
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)go()}).observe(cv);
@@ -854,6 +870,15 @@ const API="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTrip
 const pull=q=>fetch(API+q).then(r=>{if(!r.ok)throw 0;return r.json()}),vals=s=>((s.data[0]||{}).values||[]).filter(v=>v.value!=null&&v.value>=0&&v.value<300);
 /* add up the climbs in depth, skipping wobbles under 2 inches */
 const climbs=v=>{let lo=v[0],hi=null,s=0;for(const x of v){if(hi==null){if(x<lo)lo=x;else if(x-lo>=2)hi=x}else if(x>hi)hi=x;else if(hi-x>=2){s+=hi-lo;lo=x;hi=null}}return hi==null?s:s+hi-lo};
+/* the same climbs, split up by the hour each inch showed up, then grouped by day. Always adds up to the bar */
+const LD=x=>new Date(x).toLocaleDateString("en-US",{timeZone:"America/Denver",weekday:"short",month:"short",day:"numeric"}),HR=x=>new Date(x).toLocaleTimeString("en-US",{timeZone:"America/Denver",hour:"numeric"});
+const fell=(w,tot)=>{let lo=w[0].m,rm=lo,hi=null,buf=[],E=[];
+ for(const{t,m:x}of w){if(hi==null&&x<lo){lo=rm=x;buf=[]}else if(hi!=null&&hi-x>=2){E.push(...buf);lo=rm=x;hi=null;buf=[]}else if(x>rm){buf.push([t,x-rm]);rm=x;if(x-lo>=2)hi=x}}
+ if(hi!=null)E.push(...buf);
+ /* a slow inch that never climbed 2: the bar counts the net change, so do the same here */
+ if(!E.length&&tot>0){rm=w[0].m;for(const{t,m}of w)if(m>rm){E.push([t,m-rm]);rm=m}}
+ const D=new Map();for(const[t,a]of E){const k=LD(t),q=D.get(k)||{lab:k,amt:0,a:t,b:t};q.amt+=a;q.b=t;D.set(k,q)}
+ return[...D.values()].reverse().map(q=>({lab:q.lab,amt:q.amt,when:q.b-q.a<36e5*1.5?`around ${HR(q.b)}`:`${HR(q.a-36e5)} to ${HR(q.b)}`}))};
 /* town: gauge readings cover the 24 hours up to about 7am, the model fills any gap and the hours since */
 const nowT=new Date().toLocaleString("sv-SE",{timeZone:"America/Denver"}).replace(" ","T").slice(0,16);
 const town=()=>Promise.all([
@@ -870,8 +895,10 @@ const town=()=>Promise.all([
  /* the gauge is read about 7am, so each reading covers the 24 hours before it */
  HIST.boz={};for(let i=Math.max(1,N-6);i<N-1;i++){const v=read(i,0),q=v==="T"?.05:v!=null?v:M&&i>N-9?mod(seven(i-1),seven(i)):null;if(q!=null)HIST.boz[days[i]]=Math.round(q*100)/100}
  const w=[1,2,7,N].map(sum),ask=new URLSearchParams(location.search).get("town");if(ask)w.forEach(x=>x[0]+=+ask||0);
+ const log=[];if(since>=.05)log.push({lab:"Today",amt:since,when:"since 7 AM, modeled"});
+ for(let i=N-1;i>=Math.max(1,N-7);i--){const v=read(i,0),md=v==null,a=v==="T"?0:md?(i>N-9?mod(seven(i-1),seven(i)<nowT?seven(i):nowT):0):v;if(a>=.05||v==="T")log.push({lab:LD(days[i]+"T12:00:00Z"),amt:a,tr:v==="T",when:`24 hr up to 7 AM${md?", modeled":""}`})}
  const hr=nowT.slice(0,13)+":00",end=new Date(Date.parse(nowT.slice(0,13)+":00Z")+864e5).toISOString().slice(0,16);
- data.boz={now:Math.round(Math.max(now,w[0][0])),n:w.map(x=>x[0]),tr:w.map(x=>x[1]),next:Math.round(mod(hr,end)*10)/10};
+ data.boz={log,now:Math.round(Math.max(now,w[0][0])),n:w.map(x=>x[0]),tr:w.map(x=>x[1]),next:Math.round(mod(hr,end)*10)/10};
 }).catch(()=>{});
 function shovel(){
  const b=data.boz,e=$("shv");if(!b)return;
@@ -908,7 +935,8 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
   n[1]=Math.max(n[0],n[1]);n[2]=Math.max(n[1],n[2]);
   const q=dy.find(x=>x.stationTriplet===s.stationTriplet),cut=day(-7);
   if(q){const w=vals(q).filter(v=>v.date.slice(0,10)<=cut).map(v=>v.value);if(w.length>1)n[3]=Math.round(n[2]+w.slice(1).reduce((a,x,i)=>a+Math.max(0,x-w[i]),0))}
-  data[parseInt(s.stationTriplet)]={now:Math.round(L.m),n,at:new Date(L.t).toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",hour:"numeric"})};
+  const log=fell(V.filter(v=>v.t>=L.t-168*36e5),n[2]);
+  data[parseInt(s.stationTriplet)]={log,now:Math.round(L.m),n,at:new Date(L.t).toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",hour:"numeric"})};
  }
  shovel();show();snowChanged(ST,data);powder();cast("hist",HIST);
 }).catch(()=>{shovel();show();snowChanged(ST,data);powder();$("stkm").textContent="Couldn't reach SNOTEL right now."});
