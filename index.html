@@ -205,7 +205,7 @@ take();addEventListener("hashchange",()=>{if(/^#me=/.test(location.hash))locatio
 @media(max-width:480px){.stkh{font-size:12px;width:165px}.stkh h4{font-size:12.5px;padding:3px 6px}.stkh .k,.stkh .d,.stkh p{margin-left:6px;margin-right:6px}.stkh .d small{font-size:11px}.stkl .flg em{font-size:10px;letter-spacing:-.5px}.stkr i{font-size:11px;letter-spacing:-.4px}.stkr small{font-size:10.5px}.stkl .wk{font-size:23px}.stkl .nw{font-size:10.5px;padding:1px 3px}.stkl .nw.on{font-size:12.5px}.stkl .sg{font-size:11px;letter-spacing:-.2px}.stkk{font-size:11.5px}.shv{font-size:12.5px}.shv.yes{font-size:14px}.stke{font-size:12.5px}}
 .stkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 8px 8px;font-size:13px}
 .stkb button{font:bold 13px Tahoma,Verdana,sans-serif;padding:8px 10px;border:2px outset #fff;background:#c0c0c0;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}
-.stkb button:active{border-style:inset}.stkb button.wig{animation:wig .5s 5}@keyframes wig{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}.nudg{position:absolute;z-index:2;background:#fff;color:#000;border:2px solid #000;padding:4px 7px;font:bold 12.5px/1.2 Verdana,Tahoma,sans-serif;white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.6);pointer-events:none;animation:nud .35s}.nudg[hidden]{display:none}.nudg::after{content:"";position:absolute;left:14px;bottom:-9px;border:5px solid transparent;border-top:5px solid #000;border-bottom:0;margin-bottom:2px}.nudg.r::after{left:auto;right:14px}@keyframes nud{from{transform:scale(.4)}}.stkb button.got{background:#ffff00;animation:got .5s 6 alternate}@keyframes got{to{background:#ff80c0}}
+.stkb button:active{border-style:inset}.stkb #stks{position:relative}#erm{position:absolute;left:-7px;bottom:100%;width:36px;height:28px;pointer-events:none;display:none;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 -1px 0 #000)}.wig #erm{display:block}.stkb button.wig{animation:wig .5s 5}@keyframes wig{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}.nudg{position:absolute;z-index:2;background:#fff;color:#000;border:2px solid #000;padding:4px 7px;font:bold 12.5px/1.2 Verdana,Tahoma,sans-serif;white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.6);pointer-events:none;animation:nud .35s}.nudg[hidden]{display:none}.nudg::after{content:"";position:absolute;left:14px;bottom:-9px;border:5px solid transparent;border-top:5px solid #000;border-bottom:0;margin-bottom:2px}.nudg.r::after{left:auto;right:14px}@keyframes nud{from{transform:scale(.4)}}.stkb button.got{background:#ffff00;animation:got .5s 6 alternate}@keyframes got{to{background:#ff80c0}}
 .won{position:fixed;left:50%;top:58px;z-index:9;display:flex;align-items:center;gap:12px;width:min(350px,calc(100vw - 24px));padding:9px 12px;background:#ffff66;color:#000;border:4px outset #ffd000;box-shadow:4px 4px 0 #000;text-align:left;cursor:pointer;font-family:Verdana,Tahoma,sans-serif;transform:translate(-50%,-190px);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),visibility 0s .45s}
 .won.in{transform:translate(-50%,0) rotate(-1deg);visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}.won.thru{pointer-events:none}.won canvas{flex:none;width:96px;height:72px;background:#fff;border:2px solid #d00000;image-rendering:pixelated}.won b{display:block;color:#d00000;font-size:15px}.won em{display:block;font:bold 18px/1.2 Verdana,Tahoma,sans-serif;margin:2px 0}.won small{display:block;font-size:12.5px;line-height:1.3}@media print{.won{display:none}}
 </style>
@@ -213,7 +213,7 @@ take();addEventListener("hashchange",()=>{if(/^#me=/.test(location.hash))locatio
 <h2>Snow stakes</h2>
 <div class="card">
 <div class="stk"><div class="blu" id="blu" role="status" hidden></div><div class="shv" id="shv" hidden></div><div class="stkw"><canvas id="stkv" role="img" aria-label="Snow stakes"></canvas><div class="stkl" id="stkl"></div><div class="stkh" id="stkh" role="status" hidden></div><div class="stke" id="stke" role="status" hidden></div><div class="nudg" id="nudg" hidden></div></div><div class="stkr" id="stkr"></div><div class="stkk"><span><b>Bar height = last 7 days.</b> Hover or tap a bar to see when it fell.</span><span><u style="background:#fff"></u>Last 24 hr</span><span><u style="background:#7fe3ff"></u>24 to 48 hr ago</span><span><u style="background:#2f86f0"></u>Earlier this week</span></div></div>
-<div class="stkb"><button type="button" id="stks">Sweep it off</button><button type="button" id="stkd" hidden>Dump it back</button><button type="button" id="stkb" aria-expanded="false" aria-controls="bk">Sticker book</button><span id="stkm">Swipe the snow to clear it.</span></div>
+<div class="stkb"><button type="button" id="stks">Sweep it off<canvas id="erm" width="44" height="34" aria-hidden="true"></canvas></button><button type="button" id="stkd" hidden>Dump it back</button><button type="button" id="stkb" aria-expanded="false" aria-controls="bk">Sticker book</button><span id="stkm">Swipe the snow to clear it.</span></div>
 <div class="bk" id="bk" hidden></div><button type="button" class="won" id="won" aria-live="polite"></button>
 <details class="src"><summary>Sources</summary><table class="stkt" id="stkt"></table><p><b>The blue light:</b> since the 1980s, a blue beacon on top of the Hotel Baxter downtown has flashed for 24 hours whenever Bridger gets 2 inches of new snow. This one does the same, going by Bridger's own report or the stake. <a href="https://snowbrains.com/blue-light-blinking-bridger-bowl">The story ↗</a></p><p id="stkn">New snow, SNOTEL</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.cocorahs.org/">CoCoRaHS town gauge ↗</a> <a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a></p></details>
 </div>
@@ -296,15 +296,19 @@ function nudge(){
  nT++;
  if(!nud&&nT>=(nN?420:130)){const k=ppi(),B=dep.map((d,i)=>[d*k,i]).filter(q=>q[0]>30),q=B.length?B[(nN*2+tk)%B.length]:null;nud={t:0,i:q?q[1]:-1,y:q?H-BASE-OLD-Math.min(q[0]*.42,q[0]-20):0};nN++;
   const e=$("nudg");$("stks").classList.add("wig");if(q){e.textContent=["Psst! Sweep me off.","Dig! Something's under here.","It's getting tight in here.","Seriously. Swipe the snow."][nN-1];const l=(q[1]+.5)/ST.length*100,right=l>55;e.style.cssText=`top:${Math.round(nud.y*PX-52)}px;`+(right?`right:${100-l-4}%`:`left:${l-4}%`);e.className=right?"nudg r":"nudg";e.hidden=false}}
+ if(nud){const c=$("erm"),q=c.getContext("2d");q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,44,34);const u=Math.min(1,nud.t/12,(150-nud.t)/12);q.setTransform(2,0,0,2,22,22+(1-u)*36-Math.abs(Math.sin(nud.t*.2))*3);ermFace((c,a,b,w,h)=>{q.fillStyle=c;q.fillRect(a,b,w,h)},nud.t+20)}
  if(nud&&++nud.t>150){nud=null;nT=0;$("nudg").hidden=true;$("stks").classList.remove("wig")}
+}
+/* his face, shared by the hole in the snow and the button */
+function ermFace(R,t){const lk=t%70<35?-1:1,b=t%46<3;
+ R("#d8e2f0",-6,-9,4,4);R("#d8e2f0",2,-9,4,4);R("#f0a8a0",-5,-8,2,2);R("#f0a8a0",3,-8,2,2);R("#fff",-6,-6,12,10);R("#fff",-5,3,10,6);R("#dfe8f4",-6,3,12,1);
+ if(!b){R("#111",-4+lk,-3,2,3);R("#111",2+lk,-3,2,3);R("#fff",-4+lk,-3,1,1);R("#fff",2+lk,-3,1,1)}else{R("#111",-4+lk,-1,2,1);R("#111",2+lk,-1,2,1)}
+ R("#e8788a",-1+lk,1,2,1);R("#ffc4c4",-6,1,2,1);R("#ffc4c4",4,1,2,1);const w=Math.sin(t*.45)*2|0;R("#fff",5,-3+w,4,4);R("#e0a0a0",7,-3+w,1,1);
 }
 function ermine(){
  if(!nud||nud.i<0)return;const t=nud.t,x=Math.round((nud.i+.5)*W/ST.length),y=Math.round(nud.y),o=Math.min(1,t/10,(150-t)/10),up=t<14?0:Math.min(1,(t-14)/9,(140-t)/9),R=(c,a,b,w,q)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,q)};
  g.fillStyle="#04081c";g.beginPath();g.ellipse(x,y,11*o,8*o,0,0,7);g.fill();g.fillStyle="#fff";for(let i=0;i<9;i++)g.fillRect(Math.round(x+Math.cos(i*.7)*11*o)-1,Math.round(y+Math.sin(i*.7)*8*o)-1,3,2);
- if(up<=0)return;const lk=t%70<35?-1:1,b=t%46<3;g.save();g.beginPath();g.rect(x-11,y-30,22,37);g.clip();g.translate(0,Math.round((1-up)*16-Math.abs(Math.sin(t*.16))*1.5));
- R("#d8e2f0",-6,-9,4,4);R("#d8e2f0",2,-9,4,4);R("#f0a8a0",-5,-8,2,2);R("#f0a8a0",3,-8,2,2);R("#fff",-6,-6,12,10);R("#fff",-5,3,10,6);R("#dfe8f4",-6,3,12,1);
- if(!b){R("#111",-4+lk,-3,2,3);R("#111",2+lk,-3,2,3);R("#fff",-4+lk,-3,1,1);R("#fff",2+lk,-3,1,1)}else{R("#111",-4+lk,-1,2,1);R("#111",2+lk,-1,2,1)}
- R("#e8788a",-1+lk,1,2,1);R("#ffc4c4",-6,1,2,1);R("#ffc4c4",4,1,2,1);const w=Math.sin(t*.45)*2|0;R("#fff",5,-3+w,4,4);R("#e0a0a0",7,-3+w,1,1);g.restore();
+ if(up<=0)return;g.save();g.beginPath();g.rect(x-11,y-30,22,37);g.clip();g.translate(0,Math.round((1-up)*16-Math.abs(Math.sin(t*.16))*1.5)); ermFace(R,t);g.restore();
 }
 /* "Dump it back" only shows once the snow is off */
 function dumpBtn(){
@@ -751,7 +755,7 @@ function drawEgg(){
 let bag={k:{},hi:0};try{const s=JSON.parse(localStorage.getItem("stickers"));if(s&&s.k)bag=s}catch(e){}
 const keep=()=>{try{localStorage.setItem("stickers",JSON.stringify(bag))}catch(e){}};
 const EN=["Sled dude","Bigfoot","Grumpy bear","Denim cowboy","Corduroy moose","Stuck sled","Skijoring","Jackalope","Yard sale","Fluffy cow","Snowcat","Lost wagon","Ice fisherman","Snow snake"];
-const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Laika",scott:"Scott"};
+const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes",dog:"Laika",scott:"Smoondog"};
 const ALL=EN.length+Object.keys(LN).length+6;
 const count=()=>Object.keys(bag.k).length;
 const bookBtn=()=>{$("stkb").textContent=`Sticker book ${count()}/${ALL}`};
@@ -2145,13 +2149,13 @@ function build(d){
  const bl2=X.filter(q=>/Bridger|Big Sky/.test(q.name)&&q.cloud!=null&&q.cloud<25&&q.gust<25&&q.feel>=5)[0];
  if(bl2)add("bird","b",`Tweet tweet, it's a BLUEBIRD DAY! Clear skies and light wind at ${bl2.name}. Sunscreen on, goggles with the dark lens, and take the long way down.`,"Made-up bird. Weather is a forecast.",["#cams","Check the cams \u2193"]);
  if(sn.length>=3&&sn.every(([,n])=>n[2]<2))add("noah","n",pick(["Nobody's had two inches all week, so I'm doing the snow dance. It's been four hours. My knees are toast. Please join me.","No real snow anywhere this week. I burned my old skis, washed my car and left the windows down. Your turn."]),"Made-up character. Snow is measured at the stakes.",["#snowfall","See the forecast \u2193"]);
- /* Scott: 3 inches in the Bridgers and FLMR always got two feet */
+ /* Smoondog: 3 inches in the Bridgers and FLMR always got two feet */
  if(S.bri&&S.bri[0]>=3)add("scott","s",pick([`Bridger got ${inch(S.bri[0])}? That's cute. FLMR got TWO FEET.`,`Oh, you skied the ${inch(S.bri[0])} at Bridger? Shoulda been at FLMR. Two feet. Nobody there.`,`${inch(S.bri[0])} in the Bridgers means FLMR got two feet. It's just math.`]),"Made-up character. Only the Bridger number is real. FLMR did not report two feet.",["#stake","See the stakes \u2191"]);
  /* the dog is a rare find, about 1 visit in 20. She goes first and knows nothing */
  if(DOG)L.unshift({id:"dog",k:"dog-r",t:bark(),s:"Made-up dog. Means nothing.",l:["#cams","Go look at something useful \u2193"]});
  return L;
 }
-const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Scott, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
+const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",dog:"Laika, cinnamon husky",scott:"Smoondog, FLMR insider",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
 /* ---------- drawing: 48 x 56 fat pixels ---------- */
 const R=(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(a[i],a[i+1],a[i+2],a[i+3])};
 const SK="#f0b98c",K="#111";
@@ -2225,12 +2229,12 @@ const ART={
   R("#e05080",35,28,5,5);R(SK,38,22,5,9,39+w,15,2,8)}
 };
 ART.doug2=ART.doug;
-/* Scott: trucker hat, sunburned goggle tan, showing you exactly how deep it was */
+/* Smoondog: trucker hat, clean shaven, showing you exactly how deep it was */
 ART.scott=(t,k)=>{const j=t%60<30?0:1;
  R("#e8f0fa",0,40,48,16);R("#c4d4ea",0,40,48,2);
  R("#3a4a2a",13,40,8,8,25,40,8,8);R("#c8a020",11,25,24,17);R("#8a6a10",22,25,2,17,11,40,24,2);R("#e8c850",14,29,5,5);
- R("#c8a020",3,26+j,9,5,34,26-j,9,5);R(SK,1,21+j,5,6,40,14-j,5,6);R("#c8a020",38,19-j,6,10);
- R("#e07850",15,10,16,15);R("#f8d8b8",15,12,16,6);face(16,9,t,0);R("#7a4a20",15,19,16,7,17,26,12,2);R("#7a2020",20,k&&t%10<5?20:21,6,k&&t%10<5?4:1);
+ R("#c8a020",3,26+j,9,5,34,26-j,9,5);R("#fadcc4",1,21+j,5,6,40,14-j,5,6);R("#c8a020",38,19-j,6,10);
+ R("#fadcc4",15,10,16,15,17,25,12,1);R("#c89a58",14,9,2,6,30,9,2,6);R("#fadcc4",13,15,2,4,31,15,2,4);R("#f4b8a4",16,18,3,2,27,18,3,2);R("#e8c0a4",20,24,6,1);face(16,9,t,0);R("#fadcc4",20,20,7,3);R(k&&t%10<5?"#7a2020":"#b85a50",20,k&&t%10<5?20:21,6,k&&t%10<5?3:1);if(k&&t%10<5)R("#fff",21,20,4,1);
  R("#d04010",14,3,18,6);R("#fff",18,2,10,6);R("#d04010",20,4,6,2);R("#a83008",12,8,22,2)};
 ART.dog=(t,k)=>{const C="#b8622a",D="#8a4018",F="#fff4e4",w=t%10<5?0:2,h=k&&t%40<20?-2:0,bl=t%70<4;
  R(C,36+w,24,7,16,33+w,21,8,6);R(F,39+w,26,4,9);
