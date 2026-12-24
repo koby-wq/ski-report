@@ -757,13 +757,55 @@ function gameStep(dt){
 }
 function crash(n){const ft=Math.round(game.d-game.from*LEN),best=ft>bag.hi&&!new URLSearchParams(location.search).get("stage");if(best){bag.hi=ft;keep()}
  Object.assign(game,{on:false,over:true,idle:0});$("stke").innerHTML=`<b>YARD SALE! ${ft.toLocaleString()} ft</b>${HIT[n]}<small>${best?"New best run! ":bag.hi?`Best: ${bag.hi.toLocaleString()} ft. `:""}${game.bur?`${game.bur} breakfast burrito${game.bur>1?"s":""}. `:""}Tap to go again.</small>`;$("stke").hidden=false;$("stkm").textContent=said="Dump it back to return to the snow stakes.";go()}
+/* downtown Bozeman, west to east: the Baxter, the Ellen, the Rialto, the Bozeman Hotel, with the Bridgers and the M behind */
+const F35={A:"25755",B:"65656",D:"65556",E:"74647",H:"55755",I:"72227",L:"44447",M:"57755",N:"65555",O:"75557",R:"65655",S:"74717",T:"72222",X:"55255",Z:"71247"," ":"00000"};
+function mainSt(x,W,G,Rr){
+ const lit="#ffd87a",dk="#262a4c",sn="#eef4ff",word=(s,a,b,c,dn)=>[...s].forEach((L,n)=>[...F35[L]].forEach((q,r)=>{for(let z=0;z<3;z++)if(+q>>(2-z)&1)Rr(c,a+(dn?0:n*4)+z,b+(dn?n*6:0)+r,1,1)}));
+ /* the Bridgers, with the M on Baldy */
+ const pk=i=>G-58-16*Math.sin(i*.021)-9*Math.sin(i*.057+1)-5*Math.sin(i*.13)-2*Math.sin(i*.41);
+ for(let i=0;i<W;i+=2){const u=i+x*.08,y=pk(u);Rr("#3a4274",i,y,2,G-y);Rr("#cfd8f4",i,y,2,9+5*Math.sin(u*.5)+4*Math.sin(u*.23));Rr("#2c325e",i,G-34-5*Math.sin(u*.05+2),2,40)}
+ const mu=104-x*.08,my=pk(109)+14;Rr("#3a4274",mu-2,my-2,14,14);for(const[p,q]of[[0,0],[0,1],[0,2],[0,3],[0,4],[1,1],[2,2],[3,1],[4,0],[4,1],[4,2],[4,3],[4,4]])Rr("#fff",mu+p*2,my+q*2,2,2);
+ const LEN0=500,o=x*.45,at=(p,w,fn)=>{for(let k=Math.floor((o-w-20)/LEN0);k*LEN0+p-o<W+20;k++){const a=Math.round(k*LEN0+p-o);if(a+w>-20)fn(a)}};
+ const win=(a,b,w,q,on)=>{Rr(on?lit:dk,a,b,w,q);Rr(sn,a-1,b+q,w+2,1)},arch=(a,b,w,q,on)=>{Rr(on?lit:dk,a,b,w,q);Rr(on?lit:dk,a+1,b-1,w-2,1)};
+ const shop=(a,w,q,c,tr,aw,n)=>{Rr(c,a,G-q,w,q);Rr(tr,a-1,G-q,w+2,3);Rr(sn,a-1,G-q-2,w+2,2);for(let i=2;i<w-2;i+=4)Rr(tr,a+i,G-q+4,2,2);
+  const m=Math.floor((w-4)/8);for(let r=0;r<Math.floor((q-26)/13);r++)for(let i=0;i<m;i++)arch(a+3+i*8+((w-4-m*8)>>1),G-q+10+r*13,5,8,(i*3+r+n)%3);
+  Rr(tr,a,G-19,w,2);Rr(lit,a+2,G-12,w-11,10);Rr("#8a6a40",a+2,G-3,w-11,3);Rr("#3a2418",a+w-7,G-12,5,12);Rr(lit,a+w-6,G-11,3,5);for(let i=0;i<w;i++)Rr(i%6<3?aw:"#f4ead8",a+i,G-17,1,5);Rr(sn,a,G-18,w,1)};
+ /* Hotel Baxter: tall glazed brick, stepped top, big roof sign, blue light */
+ at(4,64,a=>{const q=88,b=G-q;Rr("#b48a62",a,b,62,q);for(let y=4;y<q-22;y+=3)Rr("#a87e58",a,b+y,62,1);Rr("#d8bc94",a,b,4,q);Rr("#d8bc94",a+58,b,4,q);Rr("#d8bc94",a+20,b,3,q-20);Rr("#d8bc94",a+39,b,3,q-20);
+  Rr("#e8d4b0",a-1,b-2,64,4);Rr("#d8bc94",a+16,b-7,30,6);Rr("#d8bc94",a+24,b-10,14,4);Rr(sn,a-1,b-4,17,2);Rr(sn,a+46,b-4,17,2);Rr(sn,a+16,b-8,30,1);
+  for(let r=0;r<6;r++)for(const c of[6,13,25,32,44,51])win(a+c,b+6+r*10,5,6,(r*5+c*3)%4);
+  Rr("#e8d4b0",a,G-23,62,3);for(let c=0;c<4;c++)arch(a+4+c*15,G-16,10,16,1);Rr("#7a2030",a+20,G-19,22,4);Rr(sn,a+20,G-20,22,1);
+  for(const c of[12,24,37,49])Rr("#565c80",a+c,b-26,1,24);Rr("#565c80",a+10,b-16,42,1);word("HOTEL",a+21,b-31,"#ff5a4a");word("BAXTER",a+20,b-23,"#ff5a4a");
+  const on=blue&&(still||performance.now()%1800<900);Rr("#8890a8",a+30,b-37,2,5);if(on){g.save();for(const[r,z]of[[20,.12],[12,.2],[6,.3]]){g.globalAlpha=z;g.fillStyle="#4aa8ff";g.beginPath();g.arc(a+31,b-39,r,0,7);g.fill()}g.restore()}Rr(on?"#dff2ff":blue?"#2a7cff":"#3a5ab0",a+29,b-41,4,4)});
+ at(70,26,a=>shop(a,26,44,"#8a4030","#d8b890","#2a6a4a",1));
+ /* the Ellen: pale facade, lit marquee */
+ at(98,54,a=>{const q=54,b=G-q;Rr("#e0d4bc",a,b,52,q);Rr("#a85a40",a+3,b+9,46,24);Rr("#f4ead4",a-1,b,54,4);Rr(sn,a-1,b-2,54,2);Rr("#f4ead4",a+16,b-6,20,6);Rr(sn,a+16,b-8,20,2);for(const c of[3,14,25,36,47])Rr("#f4ead4",a+c-1,b+5,3,28);for(let c=0;c<4;c++)arch(a+6+c*11,b+13,6,15,1);
+  Rr("#2a1a1a",a+2,G-13,48,13);for(let c=0;c<4;c++)Rr(lit,a+6+c*11,G-11,7,11);Rr("#7a1a24",a-1,G-23,54,11);Rr("#fff6d8",a+2,G-21,48,7);word("THE ELLEN",a+9,G-20,"#a01020");for(let c=0;c<54;c+=3){const z=(c/3+(still?0:performance.now()/220|0))%3;Rr(z?"#ffe89a":"#b07a20",a-1+c,G-24,2,1);Rr(z?"#ffe89a":"#b07a20",a-1+c,G-12,2,1)}});
+ at(154,28,a=>shop(a,28,38,"#6a4a5c","#c8b8a8","#a03030",2));
+ /* the Rialto: smooth deco front, tall blade sign */
+ at(184,38,a=>{const q=46,b=G-q;Rr("#dfe4ea",a,b,36,q);Rr("#3f78a8",a,b+4,36,2);Rr("#3f78a8",a,b+8,36,1);Rr(sn,a-1,b-2,38,2);win(a+22,b+13,10,9,1);Rr("#24507a",a-1,G-17,38,5);for(let c=0;c<38;c+=3)Rr("#ffe89a",a-1+c,G-12,2,1);Rr(lit,a+3,G-11,12,11);Rr("#1c2c44",a+18,G-11,14,11);Rr(lit,a+20,G-9,4,9);Rr(lit,a+26,G-9,4,9);
+  Rr("#173a60",a+5,b-14,9,43);Rr("#ff5a7a",a+4,b-14,1,43);Rr("#ff5a7a",a+14,b-14,1,43);Rr("#ff5a7a",a+4,b-15,11,1);word("RIALTO",a+8,b-11,"#fff",1)});
+ at(248,24,a=>shop(a,24,34,"#a06a3a","#e8d8b8","#2050a0",3));at(273,28,a=>shop(a,28,48,"#7a3028","#d0a880","#c08020",4));at(302,22,a=>shop(a,22,36,"#4a5a5a","#c8d0c8","#7a2a5a",5));
+ /* the Bozeman Hotel: red brick Romanesque with a corner turret */
+ at(326,80,a=>{const q=62,b=G-q;Rr("#8e3a2a",a+8,b,70,q);for(let y=6;y<q-18;y+=3)Rr("#803224",a+8,b+y,70,1);Rr("#c89a78",a+8,b,70,3);Rr(sn,a+8,b-2,70,2);for(let c=0;c<8;c++)Rr("#c89a78",a+18+c*8,b+4,3,2);
+  for(let r=0;r<3;r++)for(let c=0;c<6;c++)arch(a+22+c*9,b+10+r*12,5,7,(r*2+c*5)%3);Rr("#c89a78",a+8,G-18,70,2);for(let c=0;c<4;c++){Rr("#c89a78",a+20+c*14,G-15,12,15);arch(a+22+c*14,G-12,8,12,1)}
+  Rr("#9c4432",a,b-8,18,q+8);Rr("#c89a78",a-1,b-8,20,3);Rr("#c89a78",a,b+20,18,2);for(let y=0;y<18;y++)Rr(y%5<3?"#4a5478":"#5c6890",a+9-Math.ceil(y*.6),b-26+y,Math.max(1,Math.ceil(y*.6)*2),1);Rr(sn,a+7,b-24,3,6);Rr("#c8d0e8",a+8,b-31,1,6);
+  for(let r=0;r<4;r++)for(const c of[2,7,12])arch(a+c,b-1+r*12+(r>1?2:0),3,7,(r+c)%4);Rr("#3a1a14",a+5,G-13,8,13);Rr(lit,a+6,G-11,6,6)});
+ at(434,30,a=>shop(a,30,42,"#94604a","#e0c8a8","#1a5a5a",6));at(465,32,a=>shop(a,32,52,"#5c3a4a","#d0b0a0","#b03a2a",7));
+ /* intersections: signals, and the garland "spiders" that hang over Main in the holidays */
+ for(const p of[222,408])at(p,26,a=>{Rr("#4a5078",a,G-4,26,4);const cx=a+13,cy=G-84;for(let n=-3;n<=3;n++)for(let k=0;k<=22;k++){const q=k/22,X=cx+n*13*q,Y=cy+q*(26-Math.abs(n)*5)+Math.sin(q*3.14)*9;Rr("#1f7a3c",X-1,Y,3,2);if((k+n+30)%4===0)Rr(["#ff4a4a","#ffe060","#6ad0ff"][(k+n+30>>2)%3],X,Y,2,2)}
+  Rr("#ff4a4a",cx-3,cy-3,7,6);Rr("#ffe060",cx-1,cy-7,3,14);Rr("#ffe060",cx-5,cy-1,11,2);Rr("#22283c",a+2,G-44,2,44);Rr("#22283c",a+2,G-44,13,1);Rr("#14182a",a+12,G-43,5,11);Rr("#5a2020",a+13,G-42,3,2);Rr("#5a4a20",a+13,G-39,3,2);Rr("#40ff70",a+13,G-36,3,2)});
+ /* sidewalk: globe lamps with wreaths, street trees wrapped in lights */
+ const o2=x*.7;for(let k=Math.floor(o2/64)-1;k*64-o2<W+20;k++){const a=Math.round(k*64-o2+30);if(k&1){Rr("#1a2030",a,G-36,2,36);Rr("#1a2030",a-1,G-3,4,3);Rr("#fff4c8",a-2,G-42,6,6);Rr("#ffe08a",a-1,G-43,4,8);Rr("#1f7a3c",a-3,G-31,8,7);Rr("#1a2030",a,G-29,2,3);Rr("#ff3a3a",a-1,G-25,4,3)}
+  else{Rr("#4a3428",a,G-20,2,20);for(let n=0;n<15;n++){const r=n*2.4,d=3+n*.62;Rr("#5a4234",a+1+Math.cos(r)*d,G-27+Math.sin(r)*d*.85,1,2);Rr(n%3?"#fff0b8":"#ffd060",a+Math.cos(r+.5)*d,G-28+Math.sin(r+.5)*d*.85,2,1)}for(let y=2;y<18;y+=4)Rr("#fff0b8",a+(y>>2&1),G-y-2,1,1)}}
+}
 /* backdrops, drawn from simple shapes so they can scroll forever */
 function scene(s,x,W,H){
  const Rr=(c,a,b,w,q)=>{g.fillStyle=c;g.fillRect(Math.round(a),Math.round(b),w,q)},G=H-16,C=STG[s].c,mixc=(a,b,f)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,"0")).join("");
  for(let i=0;i<8;i++)Rr(mixc(C[0],C[1],i/7),0,i*G/8,W,Math.ceil(G/8)+1);
  const ridge=(f,c,e,p)=>{for(let i=0;i<W;i+=2){const y=f(i+x*p);Rr(c,i,y,2,G-y);if(e)Rr(e,i,y,2,4)}},each=(gap,p,fn)=>{const o=x*p,a=Math.floor(o/gap)-1;for(let k=a;k<=a+W/gap+2;k++)fn(k*gap-o,k)},tri=(u,w,q)=>q*(1-Math.abs(((u%w)+w)%w-w/2)/(w/2)),
  pine=(a,b,n,c)=>{for(let k=0;k<n;k+=2){const q=1+Math.floor(k/2.6)%6+Math.floor(k/7);Rr(c,a-q,b-n+k,q*2+1,2)}Rr("#eef6ff",a-1,b-n,3,2)};
- if(s===0){ridge(i=>G-50-tri(i,150,24),"#3a3a70","#8a90c0",.1);each(44,.45,(a,k)=>{const q=34+((k*7%5)+5)%5*7,c=["#7a3a2c","#8a5a34","#5a4a6a","#6a3030"][((k%4)+4)%4];Rr(c,a,G-q,42,q);Rr("#e8e0d0",a,G-q,42,3);for(let i=0;i<4;i++)for(let j=0;j<(q-22)/9;j++)Rr((i+j+k)%3?"#ffd84a":"#2a2a50",a+4+i*9,G-q+7+j*9,5,5);Rr("#203050",a+4,G-13,34,13);Rr(["#d03030","#2a8a4a","#d0a020"][((k%3)+3)%3],a+2,G-17,38,4)});each(88,1,a=>{Rr("#222",a,G-40,2,40);Rr("#222",a-4,G-41,10,2);Rr("#ffe890",a-5,G-39,4,5);Rr("#ffe890",a+3,G-39,4,5)})}
+ if(s===0)mainSt(x,W,G,Rr);
  if(s===1){ridge(i=>G-54-10*Math.sin(i*.03),"#8ab0c8",0,.1);each(17,.3,(a,k)=>pine(a,G-6,46+(k*13&15),"#4a7a78"));each(27,.65,(a,k)=>pine(a,G,62+(k*11&23),"#1c4a3c"));}
  if(s===2){ridge(i=>G-34-tri(i,190,62)-tri(i+60,83,16),"#7a8ab0","#fff",.12);each(21,.3,(a,k)=>pine(a,G-14,24+(k*7&7),"#2f5a58"));Rr("#a8d0e8",0,G-15,W,15);each(37,.7,(a,k)=>Rr("#d8f0fc",a,G-12+(k&3)*3,16,1));}
  if(s===3){ridge(i=>G-52-tri(i,120,44)-tri(i+30,37,10),"#8aa4c8","#fff",.12);each(33,.35,(a,k)=>pine(a,G-3,28+(k*9&11),"#2a5a50"));each(120,.7,a=>{Rr("#444c60",a,G-88,4,88);Rr("#444c60",a-8,G-88,20,3)});Rr("#333",0,G-86,W,1);each(48,.95,a=>{Rr("#333",a,G-86,1,14);Rr("#d03030",a-6,G-73,13,3);Rr("#333",a-6,G-79,2,8);Rr("#2050d0",a-3,G-80,5,7);Rr("#f0c090",a-2,G-84,3,4)})}
@@ -865,7 +907,7 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-8)}&endDate=${day(1)
 <h2>What changed since yesterday</h2>
 <div class="card">
 <div class="hu chg"><p id="chs"><b>New snow:</b> checking…</p><p id="cha"><b>Avalanche:</b> checking…</p><p id="cht"><b>Temps:</b> checking…</p><p id="chw"><b>Winds:</b> checking…</p><p id="chg"><b>Nordic grooming:</b> checking…</p><p id="chbri"><b>Bridger Bowl:</b> checking…</p><p id="chbig"><b>Big Sky Resort:</b> checking…</p></div>
-<details class="src"><summary>Sources</summary><p><b>Bridger Bowl and Big Sky Resort:</b> an automatic guess from nearby SNOTEL snow readings and today's forecast. Stars are stingy on purpose: 4 takes 6 inches in 24 hours and 5 takes 10. They drop one for slush or a feels-like of 0° or colder, and one more for gusts of 50 mph or more. The Ridge line goes by Schlasman's lift status, checked through the day and logged since Dec 23, plus GNFAC, wind and snow. Nobody skied it first, and it doesn't know about lift or terrain closures.</p><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Winds:</b> weather stations on the station table, one exposed spot per area.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Nordic grooming:</b> the last pass at each area, from Nordic Pulse. Green is today, yellow is yesterday, orange is older. The trail count covers the 24 hours up to that last pass. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
+<details class="src"><summary>Sources</summary><p><b>Bridger Bowl and Big Sky Resort:</b> an automatic guess from nearby SNOTEL snow readings and today's forecast. Stars are stingy on purpose: 4 takes 6 inches in 24 hours and 5 takes 10. They drop one for slush or a feels-like of 0° or colder, and one more for gusts of 50 mph or more. The Ridge pill is a guess from the lifts that reach the bootpack (Bridger and Pierre's Knob), Schlasman's, GNFAC danger, wind, new snow and anything Bridger writes about the Ridge. It is not a gate status. Nobody skied it first, and it doesn't know about lift or terrain closures.</p><p><b>New snow and temps:</b> SNOTEL readings at the same stations as the snow stakes, compared with 24 hours earlier. Bozeman snow comes from the town gauge.</p><p><b>Winds:</b> weather stations on the station table, one exposed spot per area.</p><p><b>Avalanche:</b> the overall GNFAC rating published today against the one published yesterday.</p><p><b>Nordic grooming:</b> the last pass at each area, from Nordic Pulse. Green is today, yellow is yesterday, orange is older. The trail count covers the 24 hours up to that last pass. A saved copy updates about every 2 hours during the day, so a fresh pass can take a while to show here. The maps below are live.</p><p class="sl"><a href="https://www.nrcs.usda.gov/montana/snow-survey">SNOTEL ↗</a> <a href="https://www.mtavalanche.com/avalanche-forecast">GNFAC ↗</a> <a href="https://nordic-pulse.com/ski-areas/US/MT/region/Bridger-Ski-Foundation">Nordic Pulse ↗</a></p></details>
 </div>
 </section>
 <script>
@@ -880,12 +922,15 @@ window.winds=()=>{
   return !ok?(A.length?`<br><b style="color:#000">${n}:</b> sensor isn't reading right`:""):`<br><b style="color:#000">${n}:</b> ${s.wind<1?"calm":`${s.dir} ${Math.round(s.wind)} mph`}${s.gust?`, gusted to ${s.gust>=40?`<span class="hi">${Math.round(s.gust)}</span>`:Math.round(s.gust)}`:""}`}).filter(Boolean);
  $("chw").innerHTML=`<b>Winds, ${old?`last good reading, ${esc(old.at)}`:"measured"}:</b>`+(L.length?L.join("")+"<br><small>"+(old?"The station sheet is refreshing, so these aren't live. Gusts are the 24 hours before that reading.":"Speed and direction are the latest reading. Gusts are the last 24 hours.")+"</small>":" no wind stations are reporting right now.");
 };
-/* the Ridge: Bridger posts no Ridge status, so go by Schlasman's, the lift that serves Ridge terrain, plus today's hazards */
+/* the Ridge has two ways up: hike from the gates at the top of the Bridger and Pierre's Knob lifts, or ride Schlasman's. Bridger posts no gate status, so the pill is odds, not a status. */
 const ridge=()=>{
- const b=CD.bb;if(!b)return"";const sc=(b.lifts||[]).find(l=>/schlasman/i.test(l.name)),D=b.days||{},K=Object.keys(D).sort(),nice=k=>new Date(k+"T12:00Z").toLocaleString("en-US",{timeZone:"UTC",month:"short",day:"numeric"});if(!sc)return"";
- const up=/open/.test(sc.status),T=b.posted.slice(0,10),last=K.filter(k=>D[k]==="open"&&k<T).pop(),av=(CD.avy||[]).find(q=>q.n==="Bridgers"&&q.cur),st=(CD.stn||[]).find(q=>q.range==="Bridgers"&&/^Ridge/.test(q.name)),n=(CD.snow||{}).bri,w=[];
- if(av&&av.l>=3)w.push(`avalanche danger is ${wdr(av.l)}`);if(st&&st.gust>=40)w.push(`the Ridge station gusted to ${Math.round(st.gust)} mph`);if(n&&n[0]>=6)w.push(`${+n[0].toFixed(1)}" of new snow needs control work`);if(/snow safety|avalanche|control work/i.test(b.message))w.push("Bridger mentions ongoing snow safety work");
- return`<br><b style="color:#000">The Ridge:</b> Schlasman's, the lift that serves Ridge terrain, is <b style="color:#000">${esc(sc.status)}</b> today. `+(up?"":last?`Last seen open ${nice(last)}. `:K.length?`Not seen open since tracking began ${nice(K[0])}. `:"")+(w.length?`${up?"Things that could still close Ridge terrain":"Likely reasons"}: ${and(w)}. `:up?"":"No obvious hazard in the data, so ask patrol. ")+`<small>Bridger doesn't post a separate status for the hike-to Ridge.</small>`;
+ const b=CD.bb;if(!b)return"";const B=x=>`<b style="color:#000">${x}</b>`,L=re=>(b.lifts||[]).find(l=>re.test(l.name)),up=l=>l&&/open/.test(l.status),D=b.days||{},K=Object.keys(D).sort(),T=b.posted.slice(0,10),nice=k=>new Date(k+"T12:00Z").toLocaleString("en-US",{timeZone:"UTC",month:"short",day:"numeric"});
+ const br=L(/^bridger$/i),pk=L(/pierre/i),sc=L(/schlasman/i);if(!br&&!pk)return"";const hike=[br,pk].filter(up),S=b.ridge||{},now=S[T],past=Object.keys(S).filter(k=>k<T).sort().pop();
+ const av=(CD.avy||[]).find(q=>q.n==="Bridgers"&&q.cur),st=(CD.stn||[]).find(q=>q.range==="Bridgers"&&/^Ridge/.test(q.name)),n=(CD.snow||{}).bri,w=[],last=K.filter(k=>D[k]==="open"&&k<T).pop();
+ if(av&&av.l>=3)w.push(`${wdr(av.l)} avalanche danger`);if(st&&st.gust>=40)w.push(`${Math.round(st.gust)} mph gusts at the Ridge station`);if(n&&n[0]>=6)w.push(`${+n[0].toFixed(1)}" of new snow to control`);if(/snow safety|avalanche|control work/i.test(b.message))w.push("ongoing snow safety work");
+ const o=!hike.length?["NO HIKE ACCESS","p3"]:(av&&av.l>=4)||w.length>=3?["LONG ODDS","p3"]:w.length?["COULD BE HELD","p2"]:up(sc)?["GOOD ODDS","p0"]:["DECENT ODDS","p1"];
+ const lift=l=>`${esc(l.name)} lift is ${B(esc(l.status))}`;
+ return`<br><span style="display:block;margin-top:7px">${B("The Ridge")} <span class="pill ${o[1]}" style="margin:0 0 0 4px">${o[0]}</span></span>${now?`${B("Bridger says:")} ${esc(now)}<br>`:""}${B("Hike up:")} ${[br,pk].filter(Boolean).map(lift).join(", ")}. ${hike.length?"The bootpack gates at the top are patrol's call.":"You need one of those running to reach the gates."}<br>${sc?`${B("Ride up:")} Schlasman's is ${B(esc(sc.status))}.${up(sc)?"":last?` Last seen open ${nice(last)}.`:K.length?` Not seen open since tracking began ${nice(K[0])}.`:""}<br>`:""}${w.length?`${B("Why it could be closed:")} ${and(w)}.<br>`:""}${past?`${B("Last Ridge note")} (${nice(past)}): ${esc(S[past])}<br>`:""}<small>${b.checked?`Lifts as of ${new Date(b.checked).toLocaleTimeString("en-US",{timeZone:"America/Denver",hour:"numeric",minute:"2-digit"})}. `:""}Bridger doesn't post gate status online, so these are odds. Ask patrol or call the <a href="tel:+14065862389">snow phone</a>. Transceiver required.</small>`;
 };
 const wdr=l=>`<span class="pill ${["","p0","p1","p2","p3","p5"][l]}" style="margin:0">${["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"][l]}</span>`;
 /* one-sentence guess at the skiing: measured snow from the stakes plus today's forecast */
@@ -1427,7 +1472,7 @@ function bridger(){fetch("bridger.json",{cache:"no-cache"}).then(r=>{if(!r.ok)th
  $("bbt").innerHTML=up.map(a=>`<p><b>\u26A0 ${esc(a.title)}</b>${a.text&&a.text!==a.title?": "+esc(a.text.startsWith(a.title)?a.text.slice(a.title.length).trim():a.text):""}</p>`).join("")+(up.length?"":"<p>No delay or closure alerts posted.</p>")
   +(live?`<p>${hold?`<span class="pill p1">ON HOLD</span>${hold}<br>`:""}${shut?`<span class="pill p3">CLOSED</span>${shut}<br>`:""}<span class="pill p0">OPEN</span>${open} of ${b.lifts.length} lifts</p>`:"<p>No current lift status. Check Bridger directly.</p>")
   +(b.message?`<p><b>Bridger says</b> (${esc(when)}): ${esc(b.message)}</p>`:"")+`<p class="avc">Lifts and alerts checked ${esc(fmtT(new Date(b.checked)))}</p>`;
- cast("bbw",b.week||null);cast("bb",live?b:null);
+ cast("bbw",b.week||null);cast("bb",day===T?b:null);
 }).catch(()=>{$("bbt").innerHTML="<p>Couldn't load Bridger's report. Check it directly.</p>"})}
 bridger();setInterval(()=>{if(!document.hidden)bridger()},6e5);
 /* ---------- events: [start,end,who,what,time,link] ---------- */
