@@ -108,7 +108,7 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .st .gp td,.st .gp th{background:#000080;color:#fff;border-right-color:#000080}
 .wxt{padding:8px}#fulltable{scroll-margin-top:60px}.wxt button{flex:1 1 auto}
 .jmp{position:fixed;left:50%;top:54px;transform:translateX(-50%);white-space:nowrap;z-index:5;background:#ffff00;color:#000;border:2px outset #fff;box-shadow:2px 2px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:9px 11px;cursor:pointer}.jmp[hidden]{display:none}.jmp:active{border-style:inset}
-.gp0,.gp1,.gp2,.gpx{display:inline-block;min-width:58px;text-align:center;font:bold 11.5px Tahoma,Verdana,sans-serif;padding:1px 5px;border:1px solid #000;margin:2px 6px 2px 0;color:#000}.gp0{background:#00ff00}.gp1{background:#ffff00}.gp2{background:#ff9900}.gpx{background:#d0d0d0;color:#444}
+.gp0,.gp1,.gp2,.gpx{display:inline-block;min-width:88px;text-align:center;font:bold 11.5px Tahoma,Verdana,sans-serif;padding:1px 5px;border:1px solid #000;margin:2px 6px 2px 0;color:#000}.gp0{background:#00ff00}.gp1{background:#ffff00}.gp2{background:#ff9900}.gpx{background:#d0d0d0;color:#444}
 .hubtn a .gp0,.hubtn a .gp1,.hubtn a .gp2,.hubtn a .gpx{min-width:0;margin:0 0 0 6px}
 </style>
 </head>
@@ -725,7 +725,7 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
  if(Date.now()-old>20*36e5)throw 0;
  /* pills: green today, yellow yesterday, orange older, gray nothing logged */
  const days=t=>Math.round((Date.parse(new Date(now).toISOString().slice(0,10))-Date.parse(t.slice(0,10)))/864e5),f=(t,o)=>new Date(t+"Z").toLocaleString("en-US",{timeZone:"UTC",...o});
- const pill=t=>{if(!t)return'<span class="gpx">NONE YET</span>';const n=Math.max(0,days(t));return`<span class="gp${Math.min(n,2)}">${n?f(t,n<7?{weekday:"short"}:{month:"short",day:"numeric"}).toUpperCase():"TODAY"}</span>`};
+ const pill=t=>{if(!t)return'<span class="gpx">NONE YET</span>';const n=Math.max(0,days(t));return`<span class="gp${Math.min(n,2)}">${n?n<2?"YESTERDAY":n+" DAYS AGO":"TODAY"}</span>`};
  const what=(T,of)=>T.length===of?"everything":T.length<3?esc(and(T.map(t=>t.name))):T.length+" of "+of+" trails";
  const A=E.map(([n,a])=>{const T=a.trails.filter(t=>t.at),last=T.map(t=>t.at).sort().pop()||"";return{n,last,of:a.trails.length,T:T.filter(t=>Date.parse(last+"Z")-Date.parse(t.at+"Z")<864e5)}}).sort((a,b)=>a.last<b.last?1:-1);
  const SL={"Lindley":"BSF-Sunset-Hills","Highland Glen / Painted Hills":"BSF-Highland-Glen","Golf Course":"BSF-Bridger-Creek","Sourdough":"BSF-Sourdough","Hyalite":"BSF-Hyalite","Crosscut":"Crosscut-Nordic-Ski","Lone Mountain Ranch":"Lone-Mountain-Ranch","West Yellowstone Rendezvous":"West-Yellowstone","West Yellowstone Boundary":"Boundary-Trail"};
@@ -1206,9 +1206,11 @@ function build(d){
  const cs="Made-up character. Snow is measured at Brackett Creek. Weather is a forecast.";
  if(br&&br[0]>=5)add("cole","ok",pick([`Duuude. The mountain provides. ${inch(br[0])} of fresh at Bridger in the last 24 hours.`,`Whoa, man. ${inch(br[0])} at Bridger overnight-ish. The cold smoke is, like, hugging everybody.`])+(bad.length?` Heads up though, ${and(bad)}. Layer your vibes.`:" Be kind in the lift line, share your snacks, and let the snow ski YOU."),cs,BB);
  else if(bad.length)add("cole","bad",pick(["Bridger's aura is a little crunchy today, friend:","The mountain is working through some stuff today, man:"])+` ${and(bad)}. Maybe breathe, have some tea, and wax your skis with intention.`,cs,BB);
+ /* Big Sky boss: only when it really dumps */
+ if(bh&&(bh[0]>=5||bh[1]>=8))add("boss","ok",pick([`${bh[0]>=5?inch(bh[0])+" in 24 hours":inch(bh[1])+" in two days"} at Big Sky! Do you know what I see when I look at that? Money. Beautiful, fluffy money.`,`It snowed ${bh[0]>=5?inch(bh[0])+" in 24 hours":inch(bh[1])+" in two days"} at Big Sky, and I'd like to sell every inch of it to you personally.`])+` Come ski it! It's huge, it's gorgeous, and there's room for you AND your credit card. Buy a ticket. Buy a burger. Buy a second burger.`+(bl>=3?` Stay in bounds, though. Backcountry danger is ${W[bl]}, and I can't sell lunch to someone in a snowbank.`:""),"Made-up character, not the resort's real GM. Snow is measured on Lone Mountain.",["https://www.bigskyresort.com/","Give him money ↗"]);
  return L;
 }
-const NAME={tow:"Otto Ditch, tow truck guy",mom:"Your Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
+const NAME={boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Your Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
 /* ---------- drawing: 48 x 56 fat pixels ---------- */
 const R=(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(a[i],a[i+1],a[i+2],a[i+3])};
 const SK="#f0b98c",K="#111";
@@ -1222,9 +1224,9 @@ const ART={
   R("#ff9a1f",8,29,5,9);R(SK,9,38,4,5);const u=-Math.round(Math.abs(Math.sin(t*.09))*3);R("#ff9a1f",34,29,5,4);R(SK,36,22+u,5,8-u,36,16+u,2,7,40,16+u,2,7)},
  doug(t,k){const d=Math.abs(Math.sin(t*.09))*5|0;
   R("#fff",32,22,16,34);R("#cfe0f4",32,30,16,3,32,40,16,2);R("#8fb0dc",32,46,16,4);R("#e04040",33,33,3,1,33,42,3,1);
-  R("#333",11,46,6,10,20,46,6,10);R(K,9,54,8,2,20,54,8,2);R("#ff7a00",8,28,21,19);R("#c85a00",18,28,1,19,8,40,21,1);R("#222",10,32,5,4);R("#39ff14",11,33,2,1);
+  R("#5a5f4a",11,46,6,10,20,46,6,10);R(K,9,54,8,2,20,54,8,2);R("#1b1d20",8,28,21,19);R("#4a4e54",18,28,1,19,8,40,21,1);R("#3a3e44",10,42,6,1,21,42,6,1,8,28,21,1);R("#1f5a34",22,31,5,5);R("#e8c24a",22,31,5,1,24,33,1,2);R("#555",10,32,5,4);R("#39ff14",11,33,2,1);
   R(SK,12,12,14,15,16,26,6,3);R("#2a6a3a",11,6,16,7);R("#fff",11,11,16,2,17,3,4,3);face(12,12,t,k);R(K,14,16,5,1,20,16,5,1,18,17,2,1);R("#6a4a2a",12,22,2,4,24,22,2,4,13,25,12,2);
-  R("#ff7a00",3,29,6,5,27,30,6,5);R("#8a5a2a",30,14+d,2,26);R("#c0c8d0",27,38+d,8,9);R(SK,29,31,4,4,2,33,4,4);R("#ffe000",3,8,1,48);for(let i=0;i<5;i++)R(K,3,12+i*9,1,2);
+  R("#1b1d20",3,29,6,5,27,30,6,5);R("#4a4e54",3,29,6,1,27,30,6,1);R("#8a5a2a",30,14+d,2,26);R("#c0c8d0",27,38+d,8,9);R(SK,29,31,4,4,2,33,4,4);R("#ffe000",3,8,1,48);for(let i=0;i<5;i++)R(K,3,12+i*9,1,2);
   if(d>3)R("#fff",25,48,2,2,36,46,2,2,29,44,2,2)},
  rusty(t,k){const j=t%4<2?0:1;g.translate(0,j);
   R(K,2,50,42,4);R("#555",5,51,36,2);R("#1d9a3c",4,41,26,8,28,38,14,10);R("#e02020",4,46,38,2);R("#333",6,37,16,5);R("#9fd8ff",36,30,2,9);R("#888",38,54,10,2,40,48,2,6);R("#fff",42,41,2,3);
@@ -1243,6 +1245,12 @@ const ART={
   R("#28406a",20,45,7,11,29,45,7,11);R("#5a3a20",18,53,9,3,29,53,9,3);R("#444",18,27,20,19);R("#c8ff00",18,27,6,17,32,27,6,17);R("#fff",18,36,6,2,32,36,6,2);
   R(SK,21,11,14,15);face(21,11,t,k);R("#8a6a50",21,20,2,6,33,20,2,6,23,24,10,2);R("#ff6a00",20,5,16,7);R("#c04a00",32,11,8,2);R("#fff",25,6,6,4);
   R("#444",37,28,5,5);const h=Math.round(Math.sin(t*.12)*2);R("#444",40,30,4,9);R(SK,40,38,4,4);R("#ccc",42,41,1,5,42+h,46,1,4,41+h,50,5,1,45+h,47,1,4)},
+ boss(t,k){const w=Math.round(Math.sin(t*.12)*2);
+  R("#1c2a50",15,45,7,10,25,45,7,10);R(K,13,54,9,2,25,54,9,2);R("#1c2a50",11,27,25,19);R("#2c3e70",11,27,2,19,34,27,2,19);R("#fff",20,27,7,12);R("#1d9a3c",22,28,3,11);R("#ffd800",23,31,1,1,23,35,1,1);R("#ffd800",14,31,3,3);
+  R(SK,16,11,15,15,20,25,7,3);face(17,11,t,k);R("#fff",22,k&&t%10<5?22:23,5,1);R("#d8d8d8",15,8,17,4,15,12,2,6,30,12,2,6);R("#5a3a20",12,6,23,3,16,1,15,5);R("#ffd800",16,5,15,1);
+  R("#1c2a50",6,28,6,5);R(SK,4,31,4,4);R("#8a5a2a",0,35,12,9);R("#5a3a20",3,33,6,2);R("#ffd800",5,38,2,2);
+  R("#1c2a50",35,28,6,5);R(SK,39,24+w,4,6);R("#36c44a",36,17+w,11,6);R("#c8f5c8",40,19+w,3,2);R("#36c44a",38,14+w,9,3);
+  if(!still)for(let i=0;i<4;i++){const y=(t*1.1+i*15)%60;R("#36c44a",(i*13+4+Math.sin(y*.15)*3)|0,y|0,5,3);R("#c8f5c8",(i*13+6+Math.sin(y*.15)*3)|0,(y|0)+1,1,1)}},
  mom(t,k){const w=t%14<7?0:2;
   R("#6a3a8a",14,42,20,10);R(SK,17,52,4,2,27,52,4,2);R("#ff80b0",15,53,7,3,26,53,7,3);R("#e05080",13,26,22,17);R("#fff",22,27,4,16);R("#ffd0e0",13,33,9,2,26,33,9,2);
   R("#8a5a3a",14,6,20,18);R("#ff80b0",15,3,5,5,21,2,6,5,28,3,5,5,12,9,4,5,32,9,4,5);R(SK,17,10,14,15,21,24,6,3);face(17,11,t,k);R("#2050d0",19,15,5,1,26,15,5,1,19,19,5,1,26,19,5,1,19,15,1,5,23,15,1,5,26,15,1,5,30,15,1,5);R("#ff9090",18,21,2,2,28,21,2,2);
@@ -1268,7 +1276,7 @@ $("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("
 document.addEventListener("visibilitychange",()=>{if(open&&!still&&!raf)raf=requestAnimationFrame(loop)});
 /* ---------- start once every source has answered, or after 10 seconds with whatever is in ---------- */
 const DEMO={bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
- good:{avy:[["Bridgers",2],["Hyalite",2],["Big Sky",2],["Cooke City",2]],b:3,snow:{bri:[8,11,15],hya:[7,10,14],big:[4,7,12],cke:[9,12,18]}},
+ good:{avy:[["Bridgers",2],["Hyalite",2],["Big Sky",2],["Cooke City",2]],b:3,snow:{bri:[8,11,15],hya:[7,10,14],big:[9,12,17],cke:[9,12,18]}},
  low:{avy:[["Bridgers",1],["Hyalite",1],["Big Sky",1],["Cooke City",1]],b:1,snow:{bri:[0,0,0],hya:[0,0,0],big:[0,0,0],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:43,feel:30}]}};
 const test=DEMO[new URLSearchParams(location.search).get("cast")];
 if(test){test.chg=test.avy.map(([n,a])=>({n,a,b:test.b}));test.avy=test.avy.map(([n,l])=>({n,l,cur:true}))}
