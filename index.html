@@ -638,15 +638,16 @@ function drawEgg(){
 let bag={k:{},hi:0};try{const s=JSON.parse(localStorage.getItem("stickers"));if(s&&s.k)bag=s}catch(e){}
 const keep=()=>{try{localStorage.setItem("stickers",JSON.stringify(bag))}catch(e){}};
 const EN=["Sled dude","Bigfoot","Grumpy bear","Denim cowboy","Corduroy moose","Stuck sled","Skijoring","Jackalope","Yard sale","Fluffy cow","Snowcat","Lost wagon","Ice fisherman","Snow snake"];
-const LN={tow:"Otto Ditch",mom:"Your Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes"};
+const LN={tow:"Otto Ditch",mom:"Ur Mom",doug:"Doug Pitts",rusty:"Rusty Sledds",bee:"Bea Hive",cole:"Cole Smoke",boss:"Rich Peaks",cord:"Cord Roy",work:"Your Boss",polly:"Polly Propylene",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes"};
 const ALL=EN.length+Object.keys(LN).length+6;
 const count=()=>Object.keys(bag.k).length;
 const bookBtn=()=>{$("stkb").textContent=`Sticker book ${count()}/${ALL}`};
+window.LOCALS=LN;window.metLocal=k=>!!bag.k["l"+k];
 window.sticker=k=>{if(k==="ldoug2")k="ldoug";if(bag.k[k])return false;bag.k[k]=1;keep();bookBtn();if(!$("bk").hidden)book();
  const n=k[0]==="e"?EN[+k.slice(1)]:k[0]==="l"?LN[k.slice(1)]:STG[+k.slice(1)].n;if(k[0]==="e"&&egg)$("stke").innerHTML=today[2]+`<small>\u2605 NEW STICKER: ${n}</small>`;return n};
 function book(){
  const cell=(k,n,hint)=>`<div class="${bag.k[k]?"got":""}">${bag.k[k]?`<canvas data-k="${k}" width="96" height="72"></canvas>${n}`:`<span>?</span>${hint}`}</div>`;
- $("bk").innerHTML=`<h3>Under the snow</h3><div class="bkg">${EN.map((n,i)=>cell("e"+i,n,"Sweep the snow")).join("")}</div><h3>Locals you've met</h3><div class="bkg">${Object.entries(LN).map(([k,n])=>cell("l"+k,n,"Right weather needed")).join("")}</div><h3>Main Street to the Ridge</h3><div class="bkg">${STG.map((s,i)=>cell("g"+i,s.n,i?"Ski farther":"Play the game")).join("")}</div><p style="margin:9px 0 0">${count()===ALL?"<b>You got them all. Go outside.</b>":"There's a different surprise under the snow every day, so check back."} ${bag.hi?`Best run: <b>${bag.hi.toLocaleString()} ft</b>.`:""} Stickers are saved on this device.</p>`;
+ $("bk").innerHTML=`<h3>Under the snow</h3><div class="bkg">${EN.map((n,i)=>cell("e"+i,n,"Sweep the snow")).join("")}</div><h3>Main Street to the Ridge</h3><div class="bkg">${STG.map((s,i)=>cell("g"+i,s.n,i?"Ski farther":"Play the game")).join("")}</div><p style="margin:9px 0 0">${count()===ALL?"<b>You got them all. Go outside.</b>":"There's a different surprise under the snow every day, so check back."} ${bag.hi?`Best run: <b>${bag.hi.toLocaleString()} ft</b>.`:""} Locals count too. They're in the button at the bottom of the screen. Stickers are saved on this device.</p>`;
  $("bk").querySelectorAll("canvas").forEach(c=>{const k=c.dataset.k,q=c.getContext("2d");q.imageSmoothingEnabled=false;
   if(k[0]==="l"){if(window.localArt)localArt(q,k.slice(1),96,72);return}
   if(k[0]==="g"){const s=g,o=[W,tk];g=q;q.save();q.scale(.6,.6);q.translate(0,-62);scene(+k.slice(1),40,160,170);q.restore();g=s;return}
@@ -910,14 +911,16 @@ window.snowChanged=(S,D)=>{
 /* avalanche: today's published rating against yesterday's */
 const W=["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"],AZ=[["Bridger Range","Bridgers"],["Northern Gallatin Range","Hyalite"],["Northern Madison Range","Big Sky"],["Cooke City","Cooke City"]];
 fetch(`https://api.avalanche.org/v2/public/products?avalanche_center_id=GNFAC&date_start=${dd(-2)}&date_end=${dd(1)}`,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(L=>{
- const F=L.filter(p=>p.product_type==="forecast"&&p.danger_rating>=1&&p.danger_rating<=5&&p.published_time).map(p=>({l:p.danger_rating,z:(p.forecast_zone||[]).map(z=>z.name),t:+new Date(p.published_time+(/Z$|[+-]\d\d:?\d\d$/.test(p.published_time)?"":"Z"))})).sort((a,b)=>b.t-a.t);
+ const F=L.filter(p=>p.product_type==="forecast"&&p.danger_rating>=1&&p.danger_rating<=5&&p.published_time).map(p=>({i:p.id,l:p.danger_rating,z:(p.forecast_zone||[]).map(z=>z.name),t:+new Date(p.published_time+(/Z$|[+-]\d\d:?\d\d$/.test(p.published_time)?"":"Z"))})).sort((a,b)=>b.t-a.t);
  const on=(z,o)=>F.find(p=>p.z.includes(z)&&dd(0,p.t)===dd(o)),Q=AZ.map(([z,n])=>({n,a:on(z,0),b:on(z,-1)})),now=Q.filter(q=>q.a);
  cast("chg",now.filter(q=>q.b).map(q=>({n:q.n,a:q.a.l,b:q.b.l})));
+ /* each area's main avalanche problem today, for Doug */
+ if(!now.length)cast("prob",[]);else Promise.all([...new Set(now.map(q=>q.a.i))].map(i=>fetch("https://api.avalanche.org/v2/public/product/"+i,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(P=>cast("prob",now.map(q=>{const m=((P.find(x=>x.id===q.a.i)||{}).forecast_avalanche_problems||[]).slice().sort((a,b)=>a.rank-b.rank)[0];return m&&{n:q.n,id:+m.avalanche_problem_id,p:String(m.name||"")}}).filter(m=>m&&m.p))).catch(()=>cast("prob",null));
  if(!now.length){$("cha").innerHTML="<b>Avalanche:</b> today's report isn't posted yet, so there's nothing to compare.";return}
  const cmp=now.filter(q=>q.b),mv=cmp.filter(q=>q.a.l!==q.b.l),same=cmp.filter(q=>q.a.l===q.b.l),no=Q.filter(q=>!q.a||!q.b),by={};same.forEach(q=>(by[q.a.l]=by[q.a.l]||[]).push(q.n));
  const wd=l=>l>=3?`<span class="pill ${["","p0","p1","p2","p3","p5"][l]}" style="margin:0">${W[l]}</span>`:`<b style="color:#000">${W[l]}</b>`;
  $("cha").innerHTML="<b>Avalanche:</b> "+mv.map(q=>`${q.n} went ${q.a.l>q.b.l?"UP":"down"} from ${wd(q.b.l)} to ${wd(q.a.l)}.`).join(" ")+(same.length?` ${mv.length?"":"No change. "}${Object.entries(by).map(([l,n])=>`${and(n)} still ${wd(+l)}.`).join(" ")}`:"")+(no.length?` Can't compare ${and(no.map(q=>q.n))}.`:"");
-}).catch(()=>{cast("chg",null);$("cha").innerHTML='<b>Avalanche:</b> couldn\'t compare ratings. <a href="https://www.mtavalanche.com/avalanche-forecast">Check GNFAC ↗</a>'});
+}).catch(()=>{cast("chg",null);if(!("prob"in CD))cast("prob",null);$("cha").innerHTML='<b>Avalanche:</b> couldn\'t compare ratings. <a href="https://www.mtavalanche.com/avalanche-forecast">Check GNFAC ↗</a>'});
 /* temps: measured now against the same hour yesterday */
 const TS=[["Bridger",365],["Hyalite",754],["Big Sky",590],["Cooke City",480],["Emigrant",635]];
 fetch("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+TS.map(s=>s[1]+":MT:SNTL").join(",")+`&elements=TOBS&duration=HOURLY&beginDate=${dd(-2)}&endDate=${dd(1)}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{
@@ -1649,7 +1652,7 @@ load();
 }
 </script>
 <style>
-.cst{position:fixed;right:8px;bottom:0;z-index:6;width:min(470px,calc(100vw - 16px));display:flex;align-items:flex-end;gap:4px;pointer-events:none;transition:transform .55s cubic-bezier(.2,.9,.3,1.15);transform:translateY(0)}
+.cst{position:fixed;right:8px;bottom:calc(46px + env(safe-area-inset-bottom));z-index:6;width:min(470px,calc(100vw - 16px));display:flex;align-items:flex-end;gap:4px;pointer-events:none;transition:transform .55s cubic-bezier(.2,.9,.3,1.15);transform:translateY(0)}
 .cst.off{transform:translateX(115%);visibility:hidden;transition:none}.cst.fly.off{transform:translate(60%,-110vh)}.cst.now{transition:none}
 .cst canvas{flex:none;width:132px;height:154px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.55))}
 .csb{pointer-events:auto;flex:1;background:#ffffe1;color:#000;border:3px outset #fff;box-shadow:3px 3px 0 #000;margin-bottom:14px;font-size:14px;line-height:1.35;max-height:70vh;overflow:auto}
@@ -1658,12 +1661,16 @@ load();
 .csb div{display:flex;flex-wrap:wrap;gap:6px;padding:4px 9px 9px}
 .csb button,.csb div a,.csc{background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;font:bold 12.5px Tahoma,Verdana,sans-serif;padding:7px 9px;text-decoration:none;cursor:pointer}
 .csb h3 button{padding:3px 9px;box-shadow:none}.csb button:active,.csc:active{border-style:inset}
-.csc{position:fixed;right:8px;bottom:8px;z-index:6;background:#ffff00}.csc[hidden]{display:none}
+.csc{position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:7;background:#ffff00;min-height:38px}footer{padding-bottom:70px}
+.csp{position:fixed;right:8px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:7;width:min(470px,calc(100vw - 16px));max-height:min(560px,68vh);overflow:auto;background:#ffffe1;color:#000;border:3px outset #fff;box-shadow:3px 3px 0 #000;font-size:13px}.csp[hidden]{display:none}
+.csp h3{position:sticky;top:0;margin:0;padding:4px 4px 4px 8px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 13px Tahoma,Verdana,sans-serif}.csp h3 button{background:#c0c0c0;border:2px outset #fff;font:bold 12.5px Tahoma,Verdana,sans-serif;padding:5px 11px;cursor:pointer}
+.csp p{margin:8px 9px}.csp .bkg{margin:0 9px 10px}.csp .bkg button{background:#ffff99;border:2px solid #d00000;padding:5px 3px;text-align:center;font:bold 11.5px/1.25 Tahoma,Verdana,sans-serif;color:#000;box-shadow:1px 1px 0 #000;cursor:pointer}.csp .bkg small{display:block;font-weight:400}
 @media(max-width:480px){.cst canvas{width:108px;height:126px}.csb{font-size:13.5px}}
-@media print{.cst,.csc{display:none}}
+@media print{.cst,.csc,.csp{display:none}}
 </style>
 <div class="cst off" id="cst"><div class="csb" role="status"><h3><span id="csn"></span><button type="button" id="csx" aria-label="Close">X</button></h3><p id="cstx"></p><small id="css"></small><div><button type="button" id="csnx">Next</button><a id="csl" href="#"></a></div></div><canvas id="csv" width="144" height="168" aria-hidden="true"></canvas></div>
-<button type="button" class="csc" id="csc" hidden></button>
+<div class="csp" id="csp" role="region" aria-label="Locals you've met" hidden></div>
+<button type="button" class="csc" id="csc" aria-expanded="false" aria-controls="csp">Locals you've met</button>
 <script>
 {
 let g=document.getElementById("csv").getContext("2d");
@@ -1690,8 +1697,12 @@ function build(d){
  if(why.length)add("tow",al.length?"al":"fc",pick(["I don't want to tow your ass out of a ditch today, and I really don't want to clean up your wreck.","My truck's warmed up, and I'd love to not meet you today."])+` Take it easy on the roads. Here's why: ${why.join("; ")}.`,"Made-up character. Based on alerts and the forecast, not live road reports.",["https://www.511mt.net/","Road report ↗"]);
  if(mx>=3)add("mom",mx,pick([`It's ${W[mx]} out there, honey.`,`I read the avalanche report. It says ${W[mx]}. I read it twice.`,`${W[mx]} danger and you're wearing THAT?`])+` That's ${and(at(mx))}. `+(mx>=4?"Stay off avalanche terrain today. I made soup. Come home and eat it.":pick(["Beacon, shovel, probe, a partner, and text me when you're back at the car.","Pick something mellow, go with a friend, and call your mother after.","If your friends skied off a cornice, would you? Don't answer that."])),AVS,GN);
  const C=(d.chg||[]).filter(q=>q.a&&q.b&&q.a!==q.b),up=C.filter(q=>q.a>q.b),dn=C.filter(q=>q.a<q.b);
- if(mx>=4||C.length)add("doug","a"+A.map(q=>q.l).join(""),(mx>=4?`I dug a pit this morning and the pit said "no thanks." Danger is ${W[mx]} in ${and(at(mx))}. `:up.length?"I put down my sandwich for this. ":"The snowpack has calmed down a little. I have not. ")+(C.length?C.map(q=>`${q.n} went ${q.a>q.b?"UP":"down"} from ${W[q.b]} to ${W[q.a]}.`).join(" ")+" ":"")+(mx>=4?"This is a great day to ski groomers and talk about skiing.":dn.length&&mx>=3?"Down is not the same as fine. CONSIDERABLE is where people talk themselves into things.":"Read the full forecast before you talk yourself into anything."),AVS,GN);
- else if(A.length===4&&mx===1)add("doug","low","LOW in all four zones. I dug a pit, found nothing scary, and ate lunch in it. LOW still isn't NO, so watch for small slides in steep, wind-loaded spots and keep carrying the gear.",AVS,GN);
+ /* Doug works every day there's a report from today, and he leads with the main problem */
+ const PT={1:"It's loose snow, and it'll shove you somewhere you don't want to go.",2:"The new snow hasn't stuck to the old snow yet. Give it time.",3:"Look for smooth, drifted pillows below ridges and go around them.",4:"That's a PWL, a persistent weak layer. It's buried sugar that doesn't heal fast. The snow can look perfect and still break above you.",5:"That's a PWL, a persistent weak layer, way down deep. Hard to trigger, huge when it goes.",6:"If the snow turns to mush, you stayed too late.",7:"Meltwater is getting into the weak layer. Stay out from under steep slopes.",8:"Stay back from ridge edges, farther than feels necessary.",9:"Don't hang out below open cracks in the snow. Nobody can tell you when they'll go."};
+ const PB={};(d.prob||[]).filter(q=>A.some(a=>a.n===q.n)).forEach(q=>{const o=PB[q.p]=PB[q.p]||{id:q.id,n:[]};o.n.push(q.n)});
+ const PK=Object.entries(PB).sort((a,b)=>b[1].n.length-a[1].n.length),pn=PK.reduce((s,q)=>s+q[1].n.length,0);
+ const main=PK.length?`Main problem today: ${PK.map(([k,o])=>`${esc(k).toUpperCase()} ${PK.length===1&&pn===4?"in all four areas":"in "+and(o.n)}`).join(", and ")}. ${PT[PK[0][1].id]||""} `:"",by=[...new Set(A.map(q=>q.l))].sort((a,b)=>b-a).map(l=>`${W[l]} in ${A.length===4&&A.every(q=>q.l===l)?"all four areas":and(A.filter(q=>q.l===l).map(q=>q.n))}`).join(", ");
+ if(A.length&&(main||mx>=4||C.length||mx===1))add("doug","a"+A.map(q=>q.l).join("")+"p"+PK.map(q=>q[1].id).join(""),(mx>=4&&!main?`I dug a pit this morning and the pit said "no thanks." `:"")+main+(C.length?C.map(q=>`${q.n} went ${q.a>q.b?"UP":"down"} from ${W[q.b]} to ${W[q.a]}.`).join(" "):`Danger is ${by}.`)+" "+(mx>=4?"Great day to ski groomers and talk about skiing.":mx===3?(dn.length?"Down is not the same as fine.":"CONSIDERABLE is where people talk themselves into things."):mx===1?"LOW still isn't NO, so keep carrying the gear.":"Read the full forecast before you talk yourself into anything."),AVS.replace("Ratings are","Problem and ratings are"),GN);
  const hy=S.hya,hl=lv("Hyalite");
  if(hy&&(hy[0]>=5||hy[1]>=8))add("doug2",hl>=3?"bad":"ok",`Hyalite is DEEP: ${inch(hy[0])} in 24 hours, ${inch(hy[1])} in 48. My shovel has filed a complaint. `+(hl>=3?`But danger there is ${W[hl]}, and deep is not the same as stable. Stick to low-angle trees away from anything steep.`:hl?`Danger there is ${W[hl]} today. ${hl===2?"Avalanches are still possible, so":"Still,"} read the forecast and bring the gear.`:"I don't have a rating from today, so check GNFAC before you go."),"Made-up character. Snow is measured at Shower Falls. Ratings are from GNFAC.",GN);
  const ck=S.cke,cl=lv("Cooke City"),cg=ck&&(ck[0]>=5||ck[1]>=8);
@@ -1721,7 +1732,7 @@ function build(d){
  if(sn.length>=3&&sn.every(([,n])=>n[2]<2))add("noah","n",pick(["Nobody's had two inches all week, so I'm doing the snow dance. It's been four hours. My knees are toast. Please join me.","No real snow anywhere this week. I burned my old skis, washed my car and left the windows down. Your turn."]),"Made-up character. Snow is measured at the stakes.",["#snowfall","See the forecast \u2193"]);
  return L;
 }
-const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Your Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
+const NAME={cord:"Cord Roy, groomer dad",work:"Your Boss (at work)",polly:"Polly Propylene, layering expert",gus:"Gus T. Winds",bird:"Blue Bird",noah:"Noah Flakes, snow dancer",boss:"Rich Peaks, Big Sky big shot",tow:"Otto Ditch, tow truck guy",mom:"Ur Mom",doug:"Doug Pitts, snow pit guy",doug2:"Doug Pitts, snow pit guy",rusty:"Rusty Sledds, Cooke City",bee:"Bea Hive, Beehive Basin",cole:"Cole Smoke, Bridger Bowl"};
 /* ---------- drawing: 48 x 56 fat pixels ---------- */
 const R=(c,...a)=>{g.fillStyle=c;for(let i=0;i<a.length;i+=4)g.fillRect(a[i],a[i+1],a[i+2],a[i+3])};
 const SK="#f0b98c",K="#111";
@@ -1802,15 +1813,25 @@ function loop(n){raf=0;if(!open||document.hidden)return;if(n-last>45){last=n;t++
 let seen={};try{const s=JSON.parse(localStorage.getItem("cast"));if(s&&s.d===day())seen=s.k}catch(e){}
 const mark=k=>{if(test)return;if(window.sticker)sticker("l"+k.split("-")[0]);seen[k]=1;try{localStorage.setItem("cast",JSON.stringify({d:day(),k:seen}))}catch(e){}};
 const box=$("cst");
+/* the button at the bottom never goes away. It opens everyone you've met, and whoever is around today can be tapped to talk */
+const LO=window.LOCALS||{},met=k=>!!(window.metLocal&&metLocal(k)),label=()=>{$("csc").textContent=`Locals you've met ${Object.keys(LO).filter(met).length}/${Object.keys(LO).length}`};
+function meet(o){
+ const P=$("csp");P.hidden=!o;$("csc").setAttribute("aria-expanded",o);label();if(!o)return;
+ const here=k=>list.findIndex(x=>x.id===k||k==="doug"&&x.id==="doug2"),ks=Object.keys(LO).sort((a,b)=>(here(b)>=0)-(here(a)>=0)||met(b)-met(a));
+ P.innerHTML=`<h3>Locals you've met<button type="button" aria-label="Close">X</button></h3><p>${list.length?"Yellow means they're around today. Tap one to hear what they've got to say.":"Nobody's around right now."}</p><div class="bkg">${ks.map(k=>{const h=here(k),m=met(k);return h>=0?`<button type="button" data-n="${h}"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>${m?"Here today":"New! Tap to meet"}</small></button>`:m?`<div class="got"><canvas data-k="${k}" width="96" height="72"></canvas>${LO[k]}<small>Not around today</small></div>`:"<div><span>?</span>Right weather needed</div>"}).join("")}</div>`;
+ P.querySelectorAll("canvas").forEach(c=>{const q=c.getContext("2d");q.imageSmoothingEnabled=false;localArt(q,c.dataset.k,96,72)});
+ P.querySelector("h3 button").onclick=()=>{meet(false);$("csc").focus()};P.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>show(+b.dataset.n));P.scrollTop=0;
+}
+label();
 function show(n){
- i=n;cur=list[n];t=still?20:0;open=true;$("csc").hidden=true;
+ i=n;cur=list[n];t=still?20:0;open=true;meet(false);
  $("csn").textContent=(test?"PREVIEW: ":"")+NAME[cur.id];$("cstx").textContent=cur.t;$("css").textContent=test?"Fake numbers. Not today's conditions.":cur.s;$("csl").href=cur.l[0];$("csl").textContent=cur.l[1];$("csl").onclick=cur.l[0][0]==="#"?shut:null;
  $("csnx").textContent=n+1<list.length?`Next (${n+1} of ${list.length})`:"Got it";
- box.classList.toggle("fly",cur.id==="bee");box.classList.add("off");paint();void box.offsetWidth;box.classList.toggle("now",still);box.classList.remove("off");mark(cur.k);
+ box.classList.toggle("fly",cur.id==="bee");box.classList.add("off");paint();void box.offsetWidth;box.classList.toggle("now",still);box.classList.remove("off");mark(cur.k);label();
  if(!still&&!raf)raf=requestAnimationFrame(loop);
 }
-function shut(){open=false;cur=null;box.classList.add("off");$("csc").hidden=!list.length;$("csc").textContent=`The locals (${list.length})`}
-$("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("csc").onclick=()=>list.length&&show(0);
+function shut(){open=false;cur=null;box.classList.add("off");label()}
+$("csx").onclick=shut;$("csnx").onclick=()=>i+1<list.length?show(i+1):shut();$("csc").onclick=()=>{const o=$("csp").hidden;if(o&&open)shut();meet(o)};
 document.addEventListener("visibilitychange",()=>{if(open&&!still&&!raf)raf=requestAnimationFrame(loop)});
 /* ---------- start once every source has answered, or after 10 seconds with whatever is in ---------- */
 const DEMO={bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4]],b:3,snow:{bri:[9,14,20],hya:[11,16,22],big:[8,12,20],cke:[14,21,30]},wx:[{name:"Bozeman",snow:5,gust:38,hi:18,feel:2},{name:"Big Sky",snow:9,gust:40,hi:12},{name:"Bridger Bowl",snow:8,gust:55,hi:10,feel:-14}],nws:[{ev:"Winter Storm Warning",areas:["Bozeman","Big Sky"]}]},
@@ -1818,11 +1839,11 @@ const DEMO={bad:{avy:[["Bridgers",3],["Hyalite",4],["Big Sky",4],["Cooke City",4
  fun:{avy:[],b:0,snow:{bri:[0,0,1],hya:[0,1,1],big:[0,0,1],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:28,feel:15,cloud:5},{name:"Cooke City",snow:0,gust:58,hi:5,feel:-22,cloud:60}],groom:[{n:"Sourdough",at:"2026-12-23T15:34",trail:"Below Bridge",h:3}]},
  low:{avy:[["Bridgers",1],["Hyalite",1],["Big Sky",1],["Cooke City",1]],b:1,snow:{bri:[0,0,0],hya:[0,0,0],big:[0,0,0],cke:[0,0,0]},wx:[{name:"Bridger Bowl",snow:0,gust:12,hi:43,feel:30}]}};
 const test=DEMO[new URLSearchParams(location.search).get("cast")];
-if(test){test.chg=test.avy.map(([n,a])=>({n,a,b:test.b}));test.avy=test.avy.map(([n,l])=>({n,l,cur:true}))}
+if(test){test.chg=test.avy.map(([n,a])=>({n,a,b:test.b}));test.prob=test.avy.map(([n])=>({n,id:test.b>2?4:3,p:test.b>2?"Persistent Slab":"Wind Slab"}));test.avy=test.avy.map(([n,l])=>({n,l,cur:true}))}
 window.castGo=()=>{
- if(!ready&&!["avy","chg","snow","wx","nws","groom"].every(k=>k in CD))return;ready=true;
- list=build(test||CD);
- if(open){const j=list.findIndex(x=>x.k===cur.k&&x.t===cur.t);if(j<0)shut();else{i=j;$("csnx").textContent=j+1<list.length?`Next (${j+1} of ${list.length})`:"Got it"}return}
+ if(!ready&&!["avy","chg","snow","wx","nws","groom","prob"].every(k=>k in CD))return;ready=true;
+ list=build(test||CD);if(!$("csp").hidden)meet(true);
+ if(open){const j=list.findIndex(x=>x.id===cur.id);if(j<0)shut();else{i=j;cur=list[j];$("cstx").textContent=cur.t;$("csnx").textContent=j+1<list.length?`Next (${j+1} of ${list.length})`:"Got it"}return}
  const n=list.findIndex(x=>test||!seen[x.k]);
  if(n>=0&&(!shown||!test)){shown=true;show(n)}else shut();
 };
