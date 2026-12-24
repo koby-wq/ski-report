@@ -753,10 +753,10 @@ fetch("grooming.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.jso
 
 
 <section id="stations">
-<h2>Recent weather (SWMT)</h2>
+<h2>Reza Weather</h2>
 <div class="card"><div class="ver"><b>✔ STATION VERIFIED</b> Actual readings from SNOTEL sites and weather stations, not a forecast.</div><div class="sum" id="wxsum">Loading station data…</div><div class="pad2" id="wxranges"></div>
-<details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet and posted by SWMT. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">SWMT ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
-<details class="card more"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="SWMT station table"><p class="stmsg">Loading station table…</p></div>
+<details class="src"><summary>Sources</summary><p id="wxasof">Last 24 hours, station readings.</p><p>SNOTEL sites and mountain weather stations, collected in one sheet. New snow comes only from stations with snow sensors.</p><p class="sl"><a href="https://www.mtmountaineering.org/weather-information">Weather info page ↗</a> <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pubhtml">Original sheet ↗</a></p></details></div>
+<details class="card more"><summary>Full station table</summary><div class="stwrap" id="sttable" tabindex="0" role="region" aria-label="Reza Weather station table"><p class="stmsg">Loading station table…</p></div>
 <div class="cap"><span>Swipe sideways, station names stay put</span></div>
 </details>
 </section>
@@ -1009,7 +1009,7 @@ Promise.all([get(url),get(snowUrl).catch(()=>null)]).then(([list,snow])=>{
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&/^-?[\d.]+$/.test(String(v).trim())?n:null};
-/* ---------- SWMT station summary ---------- */
+/* ---------- Reza Weather station summary ---------- */
 const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vT1xXNnyVjaMM6kiHiMKj0UvDOrXht3BGxa_Be-9wxV6lJiIopUmr8grXFiFGwZ3Ui6WHru1GiKb-VJ/pub?gid=459180709&single=true&output=csv";
 /* the sheet goes blank for a bit each time it refreshes, and a blank sheet reads as all zeros. Never show that as "no new snow": use the last good copy saved on this device, and keep checking. */
 const KEEP="swmt",MSG=h=>`<p class="stmsg"><b>${h}</b></p>`;let tries=0;
@@ -1017,7 +1017,7 @@ const good=t=>{const S=t.trim().split(/\r?\n/).slice(2).map(l=>l.split(",")).fil
 const load=()=>fetch(CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>"").then(t=>{
  if(good(t)){try{localStorage.setItem(KEEP,JSON.stringify({t,at:Date.now()}))}catch(e){}return paint(t,"")}
  let s=null;try{s=JSON.parse(localStorage.getItem(KEEP))}catch(e){}
- const why=t?"The SWMT sheet is refreshing.":"Couldn't reach the SWMT sheet.",more=++tries<20;
+ const why=t?"The station sheet is refreshing.":"Couldn't reach the station sheet.",more=++tries<20;
  if(s&&Date.now()-s.at<12*36e5&&good(s.t))paint(s.t,why);
  else{const m=why+(more?" Checking again every 30 seconds.":" Reload to try again.");document.getElementById("wxsum").textContent=m;document.getElementById("wxranges").innerHTML="";document.getElementById("wxasof").textContent="No readings to show right now.";document.getElementById("sttable").innerHTML=MSG(m)}
  if(more)setTimeout(load,3e4);
