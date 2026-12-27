@@ -1,14 +1,7 @@
 {
  "crosscut": {
-  "checked": "2026-12-26T18:03:38.634Z",
+  "checked": "2026-12-27T18:28:41.377Z",
   "events": [
-   {
-    "start": "2026-12-25",
-    "end": "",
-    "title": "Christmas at Crosscut",
-    "time": "10am to 4pm",
-    "url": "https://www.crosscutmt.org/events/2026-christmas"
-   },
    {
     "start": "2026-12-31",
     "end": "",
@@ -73,10 +66,10 @@
     "url": "https://www.crosscutmt.org/events/the-hoot-at-crosscut-2027"
    }
   ],
-  "notice": "Holiday Hours: Christmas Eve: 9am-4pm (no Night Skiing) | Christmas Day: 10am-4pm | New Year's Eve: 9am-8pm (Cosmic Night Skiing) | New Year's Day: 9am-4pm"
+  "notice": "Holiday Hours: New Year's Eve: 9am-8pm (Cosmic Night Skiing) | New Year's Day: 9am-4pm"
  },
  "bsf": {
-  "checked": "2026-12-26T18:03:38.863Z",
+  "checked": "2026-12-27T18:28:41.603Z",
   "events": [
    {
     "start": "2027-01-01",
