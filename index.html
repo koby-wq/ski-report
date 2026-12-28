@@ -209,7 +209,7 @@ window.dayBars=(w,V)=>{const t=new Intl.DateTimeFormat("en-CA",{timeZone:"Americ
  const S=D.time.map((d,i)=>[d,D.snowfall_sum[i]||0,i]).filter(q=>q[0]>=t).slice(0,16),mx=Math.max(10,...S.map(q=>q[1])),f=n=>n<.05?"0":n<10?+n.toFixed(1):Math.round(n);if(!S.length)return"";
  const C=S.slice(0,5).map(([d,n,x])=>({d,x,n:n+(D.snowfall_sum[x-1]||0)})),b=C.reduce((a,q)=>q.n>a.n+.05?q:a),g=R("wind_gusts_10m_max",b.x),day=b.d===t?"today":DN(b.d);
  const go=b.n>=2?`<b>Freshest day to go: ${day}.</b> About ${f(b.n)}" from that day and the day before${g>=40?`, but gusts could hit ${g} mph`:""}.`:"<b>No standout day in the next five.</b> Go whenever it suits you.";
- return`<p class="bbt7"><b>${f(w.next)}"</b> in the next 7 days</p><p>${go}</p><div class="bb7" tabindex="0" role="region" aria-label="Daily snow forecast, scrolls sideways">${S.map(([d,n,x],i)=>{const c=(V||[]).find(q=>q.d===d),h=R("temperature_2m_max",x),u=R("wind_gusts_10m_max",x);return`<div><b>${f(n)}"</b><i style="height:${n<.05?2:Math.max(4,Math.round(n/mx*54))}px;background:${D.rough&&D.rough[x]?ROUGH+",":""}linear-gradient(${snowCol(n,D,x)},${snowCol(n,D,x)})"></i><span>${i?DN(d).slice(0,3):"Today"}</span><small>${+d.slice(8)}</small><span>${h==null?"\u2013":h+"\u00b0"}</span><small>${u==null?"\u2013":u+" mph"}</small>${V?`<em>${c&&c.l?"\u2601".repeat(c.l):""}</em>`:""}</div>`}).join("")}</div><small>Under each day: high temp and top gust. Swipe for 15 days. Striped bars are a rough guess.</small>`};
+ return`<p class="bbt7"><b>${f(w.next)}"</b> in the next 7 days</p><p>${go}</p><div class="bb7" tabindex="0" role="region" aria-label="Daily snow forecast, scrolls sideways">${S.map(([d,n,x],i)=>{const c=(V||[]).find(q=>q.d===d),h=R("temperature_2m_max",x),u=R("wind_gusts_10m_max",x);return`<div><b>${f(n)}"</b><i style="height:${n<.05?2:Math.max(4,Math.round(n/mx*54))}px;background:${D.rough&&D.rough[x]?ROUGH+",":""}linear-gradient(${snowCol(n,D,x)},${snowCol(n,D,x)})"></i><span>${i?DN(d).slice(0,3):"Today"}</span><small>${+d.slice(8)}</small><span>${h==null?"\u2013":h+"\u00b0"}</span><small>${u==null?"\u2013":u+" mph"}</small>${V?`<em>${c&&c.l?"\u2601".repeat(c.l):""}</em>`:""}</div>`}).join("")}</div><small>Under each day: high temp and top gust. Swipe for 15 days. Striped bars are a rough guess. Source: NOAA National Blend of Models for snow, then NOAA GFS for the striped days.</small>`};
 window.bkSnow=()=>{const e=document.getElementById("bksn");if(!e||!("wx"in CD))return;const w=(CD.wx||[]).find(q=>q.name==="Big Sky");setBars(e,w?dayBars(w):"<p>Couldn't load the snow forecast right now.</p>")};
 </script>
 <div class="big" id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden></div>
@@ -237,6 +237,7 @@ window.bkSnow=()=>{const e=document.getElementById("bksn");if(!e||!("wx"in CD))r
 .snowhead em{font-style:normal;font-weight:700;color:var(--ink)}
 #snowcharts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .snowrow svg{display:block;height:130px}.scr{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px}
+.srcl{margin:0;padding:10px 14px 0;font-size:13px;line-height:1.4;color:#000}.srcl a{color:#0000c0}
 .snav{display:flex;gap:8px;padding:10px 8px 2px}.snav[hidden]{display:none}.snav button{flex:1;background:#c0c0c0;color:#000;border:2px outset #fff;box-shadow:1px 1px 0 #000;font:bold 13px Tahoma,Verdana,sans-serif;padding:9px 4px;cursor:pointer}.snav button:active{border-style:inset}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);padding:10px 14px 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
@@ -1392,6 +1393,7 @@ addEventListener("load",()=>open(location.hash.slice(1)));
 <section id="snowfall">
 <h2>Snow forecast</h2>
 <div class="card">
+<p class="srcl"><b>Forecast:</b> <a href="https://vlab.noaa.gov/web/mdl/nbm">NOAA National Blend of Models</a>, then NOAA GFS for the striped days, via <a href="https://open-meteo.com/en/docs">Open-Meteo</a>. <b>Already fell:</b> SNOTEL stations, Bridger Bowl's snow report and the Bozeman town gauge.</p>
 <div class="legend" style="flex-wrap:wrap"><span><i style="background:#2b86c5"></i>Under 6"</span><span><i style="background:#f08a1c"></i>6" or more</span><span><i style="background:#8e44ad"></i>Rain mixed in</span><span><i style="background:#ffffb0;outline:1px solid #888"></i>Today</span><span>Faded = already fell</span><span><i style="background:repeating-linear-gradient(135deg,transparent 0 3px,rgba(255,255,255,.62) 3px 5px),#2b86c5"></i>Striped = rough guess</span></div>
 <div class="snav" id="snav" role="group" aria-label="Move the snow charts" hidden><button type="button" data-g="-1">◀ Earlier</button><button type="button" data-g="0">Today</button><button type="button" data-g="1">Later ▶</button></div>
 <div id="snowcharts"><div class="snowrow">Loading…</div></div>
