@@ -441,7 +441,7 @@ function show(){
  table();if(!loaded)return;
  cv.setAttribute("aria-label","Snow stakes, new inches in the last 7 days: "+ST.map(s=>s[0]+" "+(data[s[1]]?data[s[1]].n[2]:"no reading")).join(", "));
  $("stkn").textContent="New snow estimated from hourly depth readings through "+(ST.slice(1).map(s=>data[s[1]]).filter(Boolean)[0]||{at:"today"}).at+". Bozeman is measured each morning by a volunteer gauge in town (MSU as backup), plus modeled snow since. Season starts Oct 1. Flakes fall only over places where the weather model says it is snowing right now. Bars show the last 7 days. The thin dark blue strip is older snow, not to scale. Stations: "+ST.slice(1).map(s=>s[2]+" "+s[3]).join(", ");
- aim();if(still)h=want.slice();else{h=h.map(()=>0);fill=Math.max(.8,peak()/45)}
+ aim();h=want.slice();fill=0;/* always opens with the snow already stacked */
  draw();go();
 }
 /* THE BLUE LIGHT. Downtown Bozeman really has one, and it flashes for 24 hours when Bridger gets 2 inches. Goes by the resort's own report or the Bridger stake, whichever is higher. ?blue=5 previews it. */
@@ -1106,6 +1106,9 @@ sizeUp();draw();if(window.DEMOON&&new URLSearchParams(location.search).get("game
 new ResizeObserver(()=>{sizeUp();if(still)h=want.slice();draw()}).observe(cv);
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)go()}).observe(cv);
 document.addEventListener("visibilitychange",go);addEventListener("pageshow",go);cv.addEventListener("pointerdown",go);
+/* coming back to the page later also opens on the stacked stakes, not a leftover game */
+{let left=0;const fresh=()=>{if(!loaded)return;sweep=null;gameOff();if(egg)unhatch();h=want.slice();fill=0;swept=0;armed=false;draw();go()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)left=Date.now();else if(left&&Date.now()-left>6e5)fresh()});addEventListener("pageshow",e=>{if(e.persisted)fresh()})}
 /* data: hourly depth for the last 8 days, daily depth back to Oct 1 */
 const API="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+ST.slice(1).map(s=>s[1]+":MT:SNTL").join(",")+"&elements=SNWD",yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0);
 const pull=q=>fetch(API+q).then(r=>{if(!r.ok)throw 0;return r.json()}),vals=s=>((s.data[0]||{}).values||[]).filter(v=>v.value!=null&&v.value>=0&&v.value<300);
@@ -2107,15 +2110,15 @@ shop();idle();paint();load();
 }
 </script>
 </section>
-<div id="roadbox"><div class="zone" id="road">ROAD<small id="rdz">Road biking and running around town</small></div>
-<section id="roads"><h2 id="rdh">Road biking and road running</h2><div class="card"><div class="hu" id="rdv"><p>Checking the pavement…</p></div>
-<details class="src"><summary>Sources</summary><p id="rds"></p><p class="sl"><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a> <a href="https://www.511mt.net/">MDT road report ↗</a></p></details></div></section></div>
+<div id="roadbox"><div class="zone" id="road">ROAD<small id="rdz">Road and mountain biking, and running around town</small></div>
+<section id="roads"><h2 id="rdh">Road biking and road running</h2><div class="card"><div class="hu" id="rdv"><p>Checking the pavement…</p></div><div class="hu" id="rdt"><h3>Mountain bike trails: dry or not?</h3><p>Checking the dirt…</p></div>
+<details class="src"><summary>Sources</summary><p id="rds"></p><p><b>Mountain bike trails:</b> a guess, not a trail report. It takes about 11 weeks of modeled snow, rain and temps at each spot, melts the snow, soaks the dirt and lets it dry. Leverich is shady, so it dries slowest. Felix is Felix Canyon in the northern Bridgers. If your tires leave a rut, turn around.</p><p class="sl"><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a> <a href="https://www.511mt.net/">MDT road report ↗</a> <a href="https://www.trailforks.com/region/bozeman/">Trailforks, Bozeman ↗</a> <a href="https://www.trailforks.com/region/copper-city-18054/">Trailforks, Copper City ↗</a></p></details></div></section></div>
 <script>
 {
 /* ROAD. November to mid April it makes fun of you, and only gives in when Kelly Canyon looks dry, it's over 35 and it's sunny.
    April 16 to October 31 it flips to a real riding report and moves up the page. Preview: ?road=dry, ?road=no, ?road=summer */
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search).get("road"),md=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver",month:"2-digit",day:"2-digit"}).format(new Date()).replace(/\D/g,""),summer=q==="summer"||!["dry","no"].includes(q)&&+md>=416&&+md<=1031;
-if(summer){$("changes").after($("roadbox"));$("rdh").textContent="Is it good out there?";$("rdz").textContent="Kelly Canyon, Path to the M and running around town"}else{$("rdz").textContent="Lame until spring";$("rdh").textContent="Road biking and road running, for some reason"}
+if(summer){$("changes").after($("roadbox"));$("rdh").textContent="Is it good out there?";$("rdz").textContent="Kelly Canyon, Path to the M, town runs and mountain bike trails"}else{$("rdz").textContent="Lame until spring";$("rdh").textContent="Road biking and road running, for some reason"}
 $("rds").textContent=summer?"Today's forecast for Bozeman: rain chance, wind and high. Nobody rode it first.":"A guess from the Bozeman forecast model. It adds up the last week of snow in town and melts it with each day's high. Sunny means under 45% cloud. Nobody has checked the road, and shady corners hold ice long after the rest is dry.";
 window.roads=()=>{if(!("wx"in CD))return;const x=(CD.wx||[]).find(v=>v.name==="Bozeman"),e=$("rdv");if(!x||!x.D){e.innerHTML="<p>Couldn't load the weather, so no verdict."+(summer?"":" Go ski.")+"</p>";return}
  const D=x.D,t=x.t,at=(k,j)=>+((D[k]||[])[j])||0,pv=q?"PREVIEW: ":"",row=(ok,s)=>`<br>${ok?"\u2705":"\u274C"} ${s}`,tb=L=>`<table class="bbt">${L.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td></tr>`).join("")}</table>`;
@@ -2128,6 +2131,14 @@ window.roads=()=>{if(!("wx"in CD))return;const x=(CD.wx||[]).find(v=>v.name==="B
  e.innerHTML=`<h3>${pv}${ok?"UGH. FINE. KELLY'S PROBABLY DRY.":"NO. IT'S WINTER. GO SKI."}</h3><p>${ok?"All three boxes are checked, so you're allowed. Put on the tights. Tell no one. There is snow in the mountains RIGHT NOW and you chose pavement.":"You live in Bozeman and you came here to ask about pavement. Road biking in winter is lame. Road running in winter is lame with worse shoes."}</p><p><b>Is Kelly Canyon rideable today?</b>${row(dry,dry?"Road is probably dry":"Road is probably snowy, icy or wet")}${row(hi>35,`Over 35\u00b0 (high of ${H}\u00b0)`)}${row(sun,sun?"Sunny":"Sunny (it isn't)")}</p>`
  +tb([["Kelly Canyon road biking",ok?"Allowed. Still lame.":"Lame"],["Path to the M",dry?"Probably clear. Lame.":"Icy and lame"],["Running around town",dry?"Dry sidewalks. Extremely lame.":"Slippery and lame"]])+'<p><a href="#znordic">Sourdough is right there \u2191</a></p>'};
 roads();
+/* MOUNTAIN BIKE TRAILS. [name, lat, lon, meters partway up, how fast it melts and dries: 1 is average sun] */
+const TR=[["Copper City",46.005,-111.524,1500,1.3],["Leverich",45.590,-111.040,1890,.6],["Felix",45.980,-111.020,1900,.8]];
+/* snow and mud are inches of water. Snow melts above freezing, rain and melt soak in, warm days dry it out */
+window.dirt=(D,t,k)=>{let sn=0,mud=0;for(let j=0;j<=t;j++){const hi=+D.temperature_2m_max[j],s=(+D.snowfall_sum[j]||0)/10,rn=+D.rain_sum[j]||0,m=Math.min(sn+s,Math.max(0,hi-33)*.015*k);sn=sn+s-m;mud=Math.max(0,Math.min(1.2,mud+rn+m)-(.015+Math.max(0,hi-32)*.005)*k)}
+ const cold=+D.temperature_2m_max[t]<=32;return sn>.25?["p3","SNOWY","Go ski it"]:sn>.05?["p2","PATCHY SNOW",cold?"Ice in the shade":"Snow and mud"]:mud>.12?cold?["p1","FROZEN","Damp dirt, frozen solid today"]:["p2","MUDDY","Stay off it"]:["p0","LIKELY DRY",summer?"Go ride":"OK, this one's less lame"]};
+fetch("https://api.open-meteo.com/v1/forecast?latitude="+TR.map(v=>v[1])+"&longitude="+TR.map(v=>v[2])+"&elevation="+TR.map(v=>v[3])+"&daily=temperature_2m_max,snowfall_sum,rain_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver&past_days=77&forecast_days=1").then(r=>{if(!r.ok)throw 0;return r.json()}).then(L=>{
+ $("rdt").innerHTML=`<h3>Mountain bike trails: dry or not?</h3><table class="bbt">${TR.map((v,i)=>{const D=L[i].daily,g=dirt(D,D.time.length-1,v[4]);return`<tr><td><b>${v[0]}</b></td><td><span class="pill ${g[0]}" style="margin:0">${g[1]}</span></td><td>${g[2]}</td></tr>`}).join("")}</table><p class="avc">A guess from the weather. Check Trailforks before you drive.</p>`;
+}).catch(()=>{$("rdt").innerHTML="<h3>Mountain bike trails: dry or not?</h3><p>Couldn't load the weather for the trails right now.</p>"});
 }
 </script>
 <section id="links">
