@@ -1325,8 +1325,8 @@ ART.bsf=R=>{R("#9fd0f4",0,0,28,20,"#2c6b3a",1,5,5,8,2,3,3,2,22,4,5,9,23,2,3,2,"#
 ART.oven=R=>{R("#c4c4c4",3,1,22,18,"#8a8a8a",3,17,22,2,"#222",5,2,18,3,"#d00000",7,3,2,1,"#ffe070",11,3,2,1,17,3,4,1,"#555",5,6,18,10,"#ff9a2e",6,7,16,8,"#ffd060",6,12,16,3,"#eee",8,6,12,1);cr(R,8,9);cr(R,15,9);R("#7a3a00",6,12,16,1)};
 const dlg=document.createElement("dialog");dlg.className="pstry";dlg.setAttribute("aria-labelledby","psth");
 let pk=null,cs=null,back=false;
-/* a thank-you for opening a group's donate page: 5 pastries, once a week for each group. There's no way to see whether anyone donated, so it never says they did */
-const THX=5,thx=()=>{try{return JSON.parse(localStorage.getItem("thx"))||{}}catch(e){return{}}},due=k=>!(Date.now()-(+thx()[k]||0)<6048e5);
+/* a thank-you for opening a group's donate page: 15 pastries, once a week for each group. There's no way to see whether anyone donated, so it never says they did */
+const THX=15,thx=()=>{try{return JSON.parse(localStorage.getItem("thx"))||{}}catch(e){return{}}},due=k=>!(Date.now()-(+thx()[k]||0)<6048e5);
 const thank=k=>{if(!window.GEARBOX||!due(k))return false;const t=thx();t[k]=Date.now();try{localStorage.setItem("thx",JSON.stringify(t))}catch(e){return false}GEARBOX.give(THX);return true};
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-d]");if(!a)return;const k=a.dataset.d;log("donate_"+k);if(!thank(k))return;const n=CS.find(q=>q[0]===k)[5];
  if(dlg.open){const p=dlg.querySelector(".thk");p.innerHTML=`<b>+${THX} pastries!</b> Thanks for checking out ${n}.`;dlg.querySelectorAll(`[data-d="${k}"] span`).forEach(q=>q.remove())}
