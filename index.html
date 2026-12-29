@@ -131,7 +131,10 @@ details.more summary{cursor:pointer;padding:8px 12px;font:bold 13px Tahoma,Verda
 .mq.wild{background:#ff00ff;color:#ff0;font-size:20px;padding:7px 0}
 .clk{background:#000;color:#39ff14;border:2px inset #fff;margin:8px 8px 0;padding:6px 10px;font:bold 16px "Courier New",monospace;text-align:center}
 .ver{background:#000;color:#fff;border:2px inset #fff;margin:8px 8px 0;padding:7px 10px;font-size:13.5px}.ver b{color:#39ff14;font-family:"Courier New",monospace}
-.ngp h3{margin:0;padding:8px 14px;background:#000080;color:#fff;font:bold 14px Tahoma,Verdana,sans-serif}.ngp h3 small{display:block;font-weight:400;font-size:12.5px}.ngp iframe{margin-bottom:10px}
+.ngp h3{margin:0;padding:8px 14px;background:#000080;color:#fff;font:bold 14px Tahoma,Verdana,sans-serif}.ngp h3 small{display:block;font-weight:400;font-size:12.5px}.ngp iframe{margin:0}
+.ngr{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid #808080}.ngr iframe{position:absolute;top:0;left:0;max-width:none;width:850px;border:0!important;transform-origin:0 0;pointer-events:none;background:transparent}.ngr .ngw{padding:18px 14px;margin:0;font-size:14px}.ngr .ngf{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.ngb{display:flex;gap:8px;padding:8px;margin-bottom:10px;background:#c0c0c0}.ngb button{flex:1;padding:13px 8px;min-height:46px;border:2px outset #fff;background:#c0c0c0;color:#000;font:bold 14.5px Tahoma,Verdana,sans-serif;cursor:pointer}.ngb button.mp{background:#000080;color:#fff}.ngb button:active{border-style:inset}
+.ngm{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#c0c0c0;overflow:hidden}.ngm[open]{display:flex;flex-direction:column}.ngm .bar{display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 8px 8px 14px;background:#000080;color:#fff;font:bold 16px Tahoma,Verdana,sans-serif}.ngm .bar span{flex:1}.ngm .bar button{padding:10px 14px;min-height:44px;border:2px outset #fff;background:#c0c0c0;color:#000;font:bold 15px Tahoma,Verdana,sans-serif;cursor:pointer}.ngm .mv{position:relative;flex:1;overflow:hidden;background:#eef3ee}.ngm iframe{position:absolute;top:0;left:0;border:0;max-width:none;transform-origin:0 0}
 .st .g1 th{height:24px;padding:0;font-size:12.5px;text-align:left}.st .g1 th span{position:sticky;left:128px;padding:0 8px}.st .g1 th{top:26px}.st .g2 th{top:50px}.st .g0 th{height:26px;padding:0;font-size:13px;text-align:left;top:0}.st .g0 th span{position:sticky;left:128px;padding:0 8px}.st thead .g0 .me{background:#0a5c1e;color:#fff}.st thead .g0 .fo{background:#ffef3a;color:#000}.st .fe{border-left:6px double #000!important}.st tbody td.fo{background:#fffbd6}.st tbody td.hu,.st thead th.hu{border:0 solid #c0c0c0;border-width:0 1px 1px 0;font-size:inherit}.st tbody td.hu.ed,.st thead th.hu.ed{border-left:2px solid #555}.stj{display:flex;gap:6px;padding:8px}.stj button{flex:1;padding:10px 6px;border:2px outset #fff;font:bold 13.5px Tahoma,Verdana,sans-serif;cursor:pointer;background:#0a5c1e;color:#fff}.stj button+button{background:#ffef3a;color:#000}.stj button:active{border-style:inset}
 .st thead .te{background:#ffd9c2;color:#000}.st thead .wi{background:#cfeccf;color:#000}.st thead .sn{background:#c5dcff;color:#000}.st thead .ck{background:#d6d9de;color:#000}.st thead .g1 .ck{background:#5a6472;color:#fff}.st tbody td.ck{background:#f3f4f6}.st thead .hu{background:#e3d3f5;color:#000}.st thead .g1 .te{background:#b8501c;color:#fff}.st thead .g1 .wi{background:#1f7a3a;color:#fff}.st thead .g1 .sn{background:#1f4fa8;color:#fff}.st thead .g1 .hu{background:#6a3d9a;color:#fff}
 .st tbody td.te{background:#fff3ec}.st tbody td.wi{background:#eef8ee}.st tbody td.sn{background:#eaf2ff}.st tbody td.hu{background:#f5effc}.st .ed{border-left:2px solid #555}
@@ -1710,37 +1713,45 @@ new IntersectionObserver((E,o)=>{if(E.some(e=>e.isIntersecting)){near=true;o.dis
 <p class="tl" data-tl="Bozeman,Hyalite">Loading temps…</p>
 <div class="chips" id="ngc"></div>
 <div id="ngv" style="margin-top:10px"></div>
-<details class="src"><summary>Sources</summary><p id="ngt"></p><p>Grooming maps, times and trail status come from Nordic Pulse, where the groomers post their own reports. Dates are when each trail was last groomed.</p><p class="sl"><a id="ngl" href="#">Official report ↗</a> <a href="https://nordic-pulse.com/">Nordic Pulse ↗</a></p></details>
+<details class="src"><summary>Sources</summary><p id="ngt"></p><p>Groomer reports, maps, times and trail status come from Nordic Pulse, where the groomers post their own reports. Dates are when each trail was last groomed.</p><p class="sl"><a id="ngl" href="#">Official report ↗</a> <a href="https://nordic-pulse.com/">Nordic Pulse ↗</a></p></details>
 <div class="hu"><h3>Groomer reports: BSF town trails</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sunset-Hills">Lindley</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Highland-Glen">Painted Hills / Highland Glen</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Bridger-Creek">Golf Course</a><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Sourdough">Sourdough</a></div><h3 style="margin-top:12px">Groomer reports: farther out</h3><div class="hubtn"><a href="https://nordic-pulse.com/ski-areas/US/MT/BSF-Hyalite">Hyalite</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski">Crosscut</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Lone-Mountain-Ranch">Lone Mountain Ranch</a><a href="https://nordic-pulse.com/ski-areas/US/MT/West-Yellowstone">Rendezvous (West Yellowstone)</a><a href="https://nordic-pulse.com/ski-areas/US/MT/Boundary-Trail">Boundary (West Yellowstone)</a></div></div>
 </div>
 <script>
 {
-/* each toggle shows one or more grooming maps, stacked: [slug, heading, note] */
+/* Each toggle shows the groomer's own report and the trail list, then a button that opens the full map.
+   Nordic Pulse's embed goes two-column at 850px wide: map on the left, report and trails on the right. So the frame is drawn at 850,
+   shrunk to fit, and slid over to the right half. It ignores touches, which is what keeps a phone from getting stuck scrolling inside it.
+   [slug, heading, note, where the report starts, how tall report and trails run, name on the map] (heights are in the frame's own pixels) */
 const B="https://www.bridgerskifoundation.org/trails/grooming-report";
-const NG=[["Town trails","BSF town trails",B,[["BSF-Sunset-Hills","Lindley","Listed as Sunset Hills"],["BSF-Bridger-Creek","Golf Course","Bridger Creek"]]],
-["Highland Glen","BSF Highland Glen and Painted Hills",B,[["BSF-Highland-Glen","Highland Glen and Painted Hills","Painted Hills is the south end: Kagy Loop, from the Kagy Blvd lot"]]],
-["Sourdough","BSF Sourdough",B,[["BSF-Sourdough"]]],
-["Crosscut","Crosscut ski trails","https://www.crosscutmt.org/grooming-report",[["Crosscut-Nordic-Ski"]]],
-["Lone Mountain Ranch","Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/",[["Lone-Mountain-Ranch"]]],
-["West Yellowstone","West Yellowstone trails","https://nordic-pulse.com/ski-areas/US/MT/region/West-Yellowstone",[["West-Yellowstone","Rendezvous Trails","West Yellowstone"],["Boundary-Trail","Boundary Trails","West Yellowstone"]]]];
+const NG=[["Town trails","BSF town trails",B,[["BSF-Sunset-Hills","Lindley","Listed as Sunset Hills",238,800],["BSF-Bridger-Creek","Golf Course","Bridger Creek",238,850]]],
+["Highland Glen","BSF Highland Glen and Painted Hills",B,[["BSF-Highland-Glen","Highland Glen and Painted Hills","Painted Hills is the south end: Kagy Loop, from the Kagy Blvd lot",238,1130]]],
+["Sourdough","BSF Sourdough",B,[["BSF-Sourdough","Sourdough","",238,840]]],
+["Crosscut","Crosscut ski trails","https://www.crosscutmt.org/grooming-report",[["Crosscut-Nordic-Ski","Crosscut","",217,2160]]],
+["Lone Mountain Ranch","Lone Mountain Ranch","https://lonemountainranch.com/grooming-report/",[["Lone-Mountain-Ranch","Lone Mountain Ranch","",217,1620]]],
+["West Yellowstone","West Yellowstone trails","https://nordic-pulse.com/ski-areas/US/MT/region/West-Yellowstone",[["West-Yellowstone","Rendezvous Trails","West Yellowstone",238,1350],["Boundary-Trail","Boundary Trails","West Yellowstone",238,930]]]];
 const $=i=>document.getElementById(i),box=$("ngv"),src=u=>`https://nordic-pulse.com/ski-areas/US/MT/${u}?embed=true&header=false&footer=false&tempUnits=F`;
-box.style.cssText="margin-top:10px;position:relative;overflow:hidden";
-box.innerHTML=NG.map(g=>`<div class="ngp">${g[3].map(([u,n,s])=>`${n?`<h3>${n}<small>${s}</small></h3>`:""}<iframe title="${n||g[0]} grooming" data-u="${u}" style="height:${n?600:720}px"></iframe>`).join("")}</div>`).join("");
-const V=[...box.children],Q=V.flatMap((v,i)=>[...v.querySelectorAll("iframe")].map(f=>({f,i,src:src(f.dataset.u)})));let on=0,near=false;
-/* jump to the map: the trail list anchor wakes the map up, then the map's own anchor lines it up. Stops if you tap into the frame. */
-const jump=o=>{if(!o.up)return;clearTimeout(o.tm);const s=[["trails",0],["trails-rollover",120],["trails-rollover",150],["trails-rollover",250],["trails-rollover",400],["trails-rollover",800],["trails-rollover",1500]];
- let k=0;const go=()=>{if(k>=s.length||document.activeElement===o.f)return;o.f.contentWindow.location.replace(o.src+"#"+s[k][0]);if(++k<s.length)o.tm=setTimeout(go,s[k][1])};go()};
-const jumpAll=()=>Q.forEach(o=>{if(o.i===on)jump(o)});
-/* the toggle you're on loads first, then the rest one at a time so switching is instant */
-const make=o=>{if(!o||o.on)return;o.on=true;o.f.onload=()=>{o.f.onload=null;o.up=true;if(o.i===on)jump(o);setTimeout(()=>make(Q.find(q=>!q.on)),300)};o.f.src=o.src};
+const W=850,SHUT=1180;
+box.innerHTML=NG.map(g=>`<div class="ngp" hidden>${g[3].map(([u,n,s,y,h])=>`<h3>${n}${s?`<small>${s}</small>`:""}</h3><div class="ngr" data-u="${u}" data-y="${y}" data-h="${h}"><p class="ngw">Getting the groomer's report…</p><iframe title="${n} groomer's report and trail list" tabindex="-1" scrolling="no"></iframe>${h>1400?'<div class="ngf"></div>':""}</div><div class="ngb">${h>1400?'<button type="button" class="al" aria-expanded="false">All the trails ▾</button>':""}<button type="button" class="mp" data-u="${u}" data-n="${n}">See the full map</button></div>`).join("")}</div>`).join("");
+const V=[...box.children];let on=0,near=false;
+/* size one report to the card. The right half of the frame starts at 425. The photo on top is half as tall as it is wide, so it grows on bigger screens. The extra 80 at the bottom hides Nordic Pulse's app banner */
+const fit=r=>{const w=r.clientWidth;if(!w)return;const k=Math.min(1.1,w/(W/2)),half=w/k,h=+r.dataset.h,y=+r.dataset.y+(half-W/2)/2,end=(h>1400&&!r.classList.contains("all")?SHUT:h)+(half-W/2)/2,f=r.querySelector("iframe");
+ r.style.height=Math.round((end-y)*k)+"px";f.style.width=half*2+"px";f.style.height=end+80+"px";f.style.transform=`translate(${-w}px,${-y*k}px) scale(${k})`};
 const show=i=>{on=i;$("ngt").textContent=NG[i][1];$("ngl").href=NG[i][2];
- V.forEach((v,j)=>{const a=j===i;v.inert=!a;v.style.cssText=a?"position:relative;z-index:1":"position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none"});
- if(near)Q.forEach(o=>{if(o.i===i)make(o)});jumpAll();
+ V.forEach((v,j)=>v.hidden=j!==i);
+ V[i].querySelectorAll(".ngr").forEach(r=>{fit(r);const f=r.querySelector("iframe");if(near&&!f.dataset.on){f.dataset.on=1;f.onload=()=>setTimeout(()=>{const p=r.querySelector(".ngw");if(p)p.remove()},400);f.src=src(r.dataset.u)}});
  $("ngc").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
  try{localStorage.setItem("nordic3",i)}catch(e){}};
-/* start loading as you scroll toward this section, then line the maps up again once they're on screen */
+/* start loading as you scroll toward this section */
 new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();near=true;show(on)}},{rootMargin:"1500px"}).observe(box);
-Q.forEach(o=>new IntersectionObserver((e,ob)=>{if(o.i===on&&e.some(x=>x.isIntersecting)){ob.disconnect();setTimeout(()=>jump(o),100)}}).observe(o.f));
+let bw=0;new ResizeObserver(()=>{if(box.clientWidth!==bw){bw=box.clientWidth;V[on].querySelectorAll(".ngr").forEach(fit)}}).observe(box);
+/* the full map gets the whole screen, so there's no page behind it to fight with. Close, Esc or the phone's back button all leave */
+const dg=document.createElement("dialog");dg.className="ngm";dg.setAttribute("aria-labelledby","ngmt");dg.innerHTML='<div class="bar"><span id="ngmt"></span><button type="button">Close ✕</button></div><div class="mv"></div>';document.body.append(dg);
+const mv=dg.querySelector(".mv"),mfit=()=>{const f=mv.firstChild;if(!f)return;const w=mv.clientWidth,k=Math.min(1,w/(W/2)),fw=Math.max(W,w*2);f.style.width=fw+"px";f.style.height=mv.clientHeight/k+"px";f.style.transform=`scale(${k})`};
+const openMap=(u,n)=>{$("ngmt").textContent=n+" map";const f=document.createElement("iframe");f.title=n+" grooming map";f.allow="geolocation";f.src=src(u);mv.replaceChildren(f);dg.showModal();document.documentElement.style.overflow="hidden";mfit();history.pushState({ngm:1},"")};
+dg.addEventListener("close",()=>{mv.replaceChildren();document.documentElement.style.overflow="";if(history.state&&history.state.ngm)history.back()});
+dg.querySelector("button").onclick=()=>dg.close();addEventListener("popstate",()=>{if(dg.open)dg.close()});addEventListener("resize",mfit);
+box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("mp"))return openMap(b.dataset.u,b.dataset.n);
+ const r=b.parentElement.previousElementSibling,a=r.classList.toggle("all");b.textContent=a?"Fewer trails ▴":"All the trails ▾";b.setAttribute("aria-expanded",a);r.querySelector(".ngf").hidden=a;fit(r);if(!a)r.previousElementSibling.scrollIntoView({block:"start"})});
 $("ngc").innerHTML=NG.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join("");
 $("ngc").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
 let s=0;try{s=+localStorage.getItem("nordic3")||0}catch(e){}show(NG[s]?s:0);
@@ -2292,14 +2303,14 @@ shop();idle();paint();load();
 </section>
 <div id="roadbox"><div class="zone" id="road">BIKE/RUN<small id="rdz">Road and mountain biking, and running around town</small></div>
 <section id="roads"><h2 id="rdh">Biking and running</h2><div class="card"><div class="hu" id="rdv"><p>Checking the pavement…</p></div><div class="hu" id="rdt"><h3>Mountain bike trails: dry or not?</h3><p>Checking the dirt…</p></div>
-<details class="src"><summary>Sources</summary><p id="rds"></p><p><b>Mountain bike trails:</b> a guess, not a trail report. Leverich and Felix start with the real snow depth at the nearest SNOTEL station (Lick Creek and Sacajawea), which sit near or above the top of the riding. After that it takes 11 weeks of modeled snow, rain and temps, melts the snow, soaks the dirt and lets it dry. Copper City has no snow station, so it uses the model plus the rain and snow gauge at Logan, whichever caught more. Leverich is shady, so it dries slowest. Felix is Felix Canyon in the northern Bridgers. If your tires leave a rut, turn around.</p><p class="sl"><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a> <a href="https://www.511mt.net/">MDT road report ↗</a> <a href="https://www.trailforks.com/region/bozeman/">Trailforks, Bozeman ↗</a> <a href="https://www.trailforks.com/region/copper-city-18054/">Trailforks, Copper City ↗</a></p></details></div></section></div>
+<details class="src"><summary>Sources</summary><p id="rds"></p><p><b>Mountain bike trails:</b> a guess, not a trail report. Leverich and Felix start with the real snow depth at the nearest SNOTEL station (Lick Creek and Sacajawea), which sit near or above the top of the riding. After that it takes 11 weeks of modeled snow, rain and temps, melts the snow, soaks the dirt and lets it dry. Copper City has no snow station, so it uses the model plus the rain and snow gauge at Logan, whichever caught more. Leverich is shady, so it dries slowest. Felix is Felix Canyon in the northern Bridgers. If your tires leave a rut, turn around.</p><p class="sl"><a href="https://open-meteo.com/en/docs">Open-Meteo ↗</a> <a href="https://www.bozemanmt.gov/departments/transportation-engineering/streets/snow-angels-program">City sidewalk rule ↗</a> <a href="https://www.511mt.net/">MDT road report ↗</a> <a href="https://www.trailforks.com/region/bozeman/">Trailforks, Bozeman ↗</a> <a href="https://www.trailforks.com/region/copper-city-18054/">Trailforks, Copper City ↗</a></p></details></div></section></div>
 <script>
 {
 /* ROAD. November to mid April it makes fun of you, and only gives in when Kelly Canyon looks dry, it's over 40 and it's sunny.
    April 16 to October 31 it flips to a real riding report and moves up the page. Preview: ?road=dry, ?road=no, ?road=summer */
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search).get("road"),md=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver",month:"2-digit",day:"2-digit"}).format(new Date()).replace(/\D/g,""),summer=q==="summer"||!["dry","no"].includes(q)&&+md>=416&&+md<=1031;
 if(summer){$("changes").after($("roadbox"));$("rdh").textContent="Is it good out there?";$("rdz").textContent="Kelly Canyon, Path to the M, town runs and mountain bike trails"}else{$("rdz").textContent="Lame until spring";$("rdh").textContent="Biking and running, for some reason"}
-$("rds").textContent=summer?"Today's forecast for Bozeman: rain chance, wind and high. Nobody rode it first. Running is best from 50 to 69 degrees and drops off as it gets hotter, windier or wetter.":"A guess from the Bozeman forecast model. It adds up the last week of snow in town, from the town gauge or the model, whichever is higher, and melts it with each day's high. Nice for biking means over 40 degrees, under 45% cloud and gusts under 30 mph. Running weather is a range by the high: under 20 is not nice, the 20s are meh, the 30s are nice-ish, the 40s are nice and 50 to 69 is really nice. Gusts of 30 mph, half an inch of new snow or rain each knock it down. The path to the M generally gets plowed every day, so only today's snow counts there. Nobody has checked the road, and shady corners hold ice long after the rest is dry.";
+$("rds").textContent=summer?"Today's forecast for Bozeman: rain chance, wind and high. Nobody rode it first. Running is best from 50 to 69 degrees and drops off as it gets hotter, windier or wetter.":"A guess from the Bozeman forecast model. It works hour by hour through the past week: snow lands (the town gauge sets how much), plows and shovels clear it within a day, which is the city's rule for sidewalks, and then sun, temperature, wind and dry air dry off the thin layer left behind. Sun warms pavement well past the air temperature, so it can dry on a day in the 20s. Kelly Canyon gets half the sun and a slower plow. When the Montana Department of Transportation has a recent report for the highways here, that counts too. Nice for biking means over 40 degrees, under 45% cloud and gusts under 30 mph. Running weather is a range by the high: under 20 is not nice, the 20s are meh, the 30s are nice-ish, the 40s are nice and 50 to 69 is really nice. Gusts of 30 mph, half an inch of new snow or rain each knock it down. Nobody has checked your exact block. Shady corners, north sides and unshoveled stretches hold ice long after the rest is dry.";
 /* each question gets the same checks, with the reason on the same line. ok is true, false or "maybe" */
 const EM=v=>v===true?"\u2705":v==="maybe"?"\u26A0\uFE0F":"\u274C",chk=(v,k,why)=>`<li><span aria-hidden="true">${EM(v)}</span><span><b>${k}</b> ${v===true?"Yes":v==="maybe"?"Sort of":"No"}. ${why}</span></li>`,ask=(t,L)=>`<div class="bq"><h4>${t}</h4><ul>${L.join("")}</ul></div>`;
 /* running weather is a range, 1 to 5, from the day's high. Wind, rain and fresh snow each knock it down */
@@ -2308,27 +2319,56 @@ window.runny=(H,gu,now,pop,wet)=>{const T=H<20?1:H<30?2:H<40?3:H<50?4:H<70?5:H<7
  const word=["","Not nice","Meh","Nice-ish","Nice","Really nice"][n],em=["",hot&&T<3?"\u{1F975}":T<3?"\u{1F976}":"\u{1F62C}",hot&&T<3?"\u{1F975}":"\u{1F62C}","\u{1F642}","\u{1F60E}","\u{1F929}"][n],
  line=K.length&&n<T?`It'd be ${["","not nice","meh","nice-ish","nice","really nice"][T]} without the ${K.length>1?K.slice(0,-1).join(", ")+" and "+K[K.length-1]:K[0]}.`:hot?["","Run at dawn or don't.","Hot. Go early and find some shade.","A little toasty. Go early.","Warm, but good."][T]:["","Your eyelashes will freeze, and for what?","Cold, but people do it. Those people are Steve.","Gloves and a hat, and you'll be fine.","Lose a layer.","No excuses. Even we'd go."][T];
  return{n,html:why=>`<li><span aria-hidden="true">${em}</span><span><b>Will it be nice out?</b> <b>${word}.</b> ${why} ${line}</span></li>`}};
+/* PAVEMENT, hour by hour. on = inches of snow sitting on it, wet = inches of water left on the surface.
+   H is hourly weather, G is the town gauge by day (each reading covers the 24 hours up to 7am), o sets how fast it gets cleared and how sunny it is.
+   Sun warms bare pavement about 4.5 degrees for every 100 W/m2, so it can be 45 on the sidewalk when the air is 30. Snow is counted as 12 to 1. */
+window.pave=(H,G,o,now)=>{const T=H.time,n=T.findIndex(t=>t>now),N=n<0?T.length:n,nx=d=>new Date(Date.parse(d+"T12:00:00Z")+864e5).toISOString().slice(0,10),S=T.slice(0,N).map((t,i)=>+H.snowfall[i]||0);
+ /* stretch or fill the model's hours so each day adds up to what the gauge caught */
+ const by={};for(let i=0;i<N;i++){const d=T[i].slice(0,10),k=T[i].slice(11)<="07:00"?d:nx(d);(by[k]=by[k]||[]).push(i)}
+ for(const k in by){const g=G[k],L=by[k];if(g==null)continue;const m=L.reduce((a,i)=>a+S[i],0);if(m>=.05)L.forEach(i=>S[i]*=g/m);else{L.forEach(i=>S[i]=0);if(g>=.1)S[L.find(i=>T[i].slice(11)==="05:00")??L[L.length-1]]=g}}
+ let on=0,wet=0,q=99,sun=0,cleared=true;
+ for(let i=0;i<N;i++){const f=S[i],t=+H.temperature_2m[i],sw=(+H.shortwave_radiation[i]||0)*o.sun,rh=(+H.relative_humidity_2m[i]||60)/100,wd=+H.wind_speed_10m[i]||0,hr=+T[i].slice(11,13),tp=t+.045*sw;
+  if(f>=.02){q=0;sun=0;on+=f;if(on>=.1)cleared=false}else q++;
+  wet+=+H.rain[i]||0;
+  if(!cleared&&q>=o.clear&&hr>=8&&hr<=20){wet+=Math.min(on,.12)/12;on=0;cleared=true}
+  if(on>0){const m=Math.min(on,12*(tp>32?.00012*sw+.0015*Math.max(0,t-32):0));on-=m;wet+=Math.min(m/12,.004);if(on<.02)on=0}
+  if(on<.1){if(tp>32&&sw>80)sun++;wet=Math.max(0,wet-(tp>32?1:.2)*(.00003*sw+.0006*(1-rh)*wd))}}
+ return{on,wet,q,sun,cleared,state:on>=.1?"snow":wet+on/12<.002?"dry":wet+on/12<.012?"damp":"wet"}};
+/* what MDT's crews last reported, saved by the Update roads job. Only used while it's fresh */
+let PV=null,MDT=null;const mdt=k=>MDT?MDT.filter(r=>r.at.includes(k)):[],clean=v=>String(v).replace(/[<>&]/g,"");
+Promise.all([fetch("https://api.open-meteo.com/v1/forecast?latitude=45.679&longitude=-111.038&hourly=temperature_2m,relative_humidity_2m,shortwave_radiation,wind_speed_10m,rain&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&past_days=8&forecast_days=1").then(r=>{if(!r.ok)throw 0;return r.json()}),
+ window.EARLY.model.catch(()=>null)]).then(([a,b])=>{const h=a.hourly,m=b&&b.hourly;h.snowfall=h.time.map(t=>{const i=m?m.time.indexOf(t):-1;return i<0?0:m.snowfall[i]||0});PV=h;roads()}).catch(()=>{});
+fetch("roads.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(Date.now()-Date.parse(j.checked)<8*36e5){MDT=j.roads;roads()}}).catch(()=>{});
 window.roads=()=>{if(!("wx"in CD))return;const x=(CD.wx||[]).find(v=>v.name==="Bozeman"),e=$("rdv");if(!x||!x.D){e.innerHTML="<p>Couldn't load the weather, so no verdict."+(summer?"":" Go ski.")+"</p>";return}
  const D=x.D,t=x.t,at=(k,j)=>+((D[k]||[])[j])||0,pv=q?"PREVIEW: ":"",HB=(CD.hist||{}).boz||{},n1=v=>+v.toFixed(1),dn=k=>new Date(k+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}),fell=j=>Math.max(at("snowfall_sum",j),+HB[(D.time||[])[j]]||0);
- /* pavement: add up the last week of snow in town and melt it with each day's high */
- let left=0,ls=-1;for(let j=Math.max(0,t-7);j<=t;j++){const f=fell(j);if(f>=.1)ls=j;left+=f;if(j<t)left=Math.max(0,left-Math.max(0,at("temperature_2m_max",j)-30)*.12)}
+let ls=-1;for(let j=Math.max(0,t-7);j<=t;j++)if(fell(j)>=.1)ls=j;
  let hi=x.hi,cl=x.cloud,gu=x.gust||0,pop=x.pop||0,rain=at("rain_sum",t),now=Math.max(fell(t),x.snow||0);
- if(q==="dry"){hi=44;cl=5;gu=8;left=now=rain=0;ls=-1}if(q==="no"){hi=21;cl=95;left=4;now=0;ls=-1}if(q==="summer"){left=now=0;ls=-1}
- const H=Math.round(hi),sun=cl!=null&&cl<45,wet=rain>=.02,dry=left<.1&&!wet,sky=cl==null?"no cloud reading":`${Math.round(cl)}% cloud`,G=`gusts to ${Math.round(gu)} mph`,
+ const stamp=new Date().toLocaleString("sv-SE",{timeZone:"America/Denver"}).replace(" ","T").slice(0,16),GA={...HB},td=(D.time||[])[t];
+ /* this morning's gauge reading isn't in the history yet, so take it from the 24-hour total */
+ if(PV&&td&&CD.town!=null&&stamp.slice(11)>="07:00"){const s7=PV.time.reduce((a,h,i)=>h>td+"T07:00"&&h<=stamp?a+PV.snowfall[i]:a,0);GA[td]=Math.max(0,CD.town-s7)}
+ /* no hourly weather: assume it was cleared after a day, and dried if a day since has topped 34 */
+ const old=()=>{const T=D.temperature_2m_max||[],d=ls<0?9:t-ls;return{on:d<1?fell(t):0,wet:0,q:d*24,sun:0,state:ls<0||d>0&&T.slice(ls+1,t+1).some(v=>v>=34)?"dry":d<1?"snow":"damp"}};
+ let WK=PV?pave(PV,GA,{clear:12,sun:.85},stamp):old(),KC=PV?pave(PV,GA,{clear:14,sun:.45},stamp):old();
+ if(q==="dry"){hi=44;cl=5;gu=8;now=rain=0;ls=-1;WK=KC={on:0,wet:0,q:99,sun:9,state:"dry"}}if(q==="no"){hi=21;cl=95;now=0;ls=-1;WK=KC={on:4,wet:0,q:2,sun:0,state:"snow"}}if(q==="summer"){now=0;ls=-1}
+ const H=Math.round(hi),sun=cl!=null&&cl<45,wet=rain>=.02,sky=cl==null?"no cloud reading":`${Math.round(cl)}% cloud`,G=`gusts to ${Math.round(gu)} mph`,
   hs=(D.temperature_2m_max||[]).slice(ls<0?Math.max(0,t-7):ls+1,t+1).filter(v=>v!=null),r2=hs.length?[Math.round(Math.min(...hs)),Math.round(Math.max(...hs))]:null,rg=!r2?"":r2[0]===r2[1]?`around ${r2[0]}\u00b0`:`${r2[0]}\u00b0 to ${r2[1]}\u00b0`,
   last=ls<0?"No snow worth measuring in town this past week":ls===t?`Town got ${n1(fell(t))}" today`:`Town got ${n1(fell(ls))}" on ${dn(D.time[ls])}${rg?`, and highs have been ${rg} since`:""}`,
-  melt=left>=.1?`${last}. By our math about ${n1(left)}" still hasn't melted`:wet?`${n1(rain)<.1?"A little":n1(rain)+'" of'} rain is in today's forecast`:`${last}${ls<0?"":", which should have melted it"}`;
+  bad=r=>/snow|ice|icy|slush|frost|closed|impass/.test(r.cond),MT=q?[]:mdt("town"),MC=q?[]:mdt("canyon"),mline=L=>{const b=L.find(bad),r=b||L[0];return r?` MDT reports ${b?`"${clean(b.cond)}"`:`"${clean(r.cond)}"`} on ${L===MC?"the highway up Bridger Canyon":"the highways in town"}.`:""},
+  /* a fresh MDT report settles a close call, and snow or ice on it knocks a dry guess down to sort of */
+  settle=(P,L)=>{const s=P.state;return s==="snow"?false:s==="dry"?L.some(bad)?"maybe":true:s==="damp"?L.length&&!L.some(bad)&&L.every(r=>/^dry/.test(r.cond))&&P.q>=24?true:"maybe":P.q>=24?"maybe":false},
+  wkS=wet?false:settle(WK,[]),kcS=wet?false:settle(KC,MC),dry=kcS===true,
+  since=P=>P.sun>=1?` The pavement has had about ${P.sun} hour${P.sun===1?"":"s"} of melting sun since`:"",
+  tale=(P,s)=>wet?`${n1(rain)<.1?"A little":n1(rain)+'" of'} rain is in today's forecast.`:ls<0?`${last}.`:`${last}.`+(P.state==="snow"?` It's too fresh for shovels and plows to have caught up.`:s===true?`${since(P)}${since(P)?", so it should be dry.":" It should have dried off by now."}`:`${since(P)}${since(P)?", which isn't quite enough to dry it.":" It's probably cleared, but it hasn't had the sun to dry."}`);
  if(summer){const dr=!wet&&pop<40,ni=hi>=48&&hi<90&&gu<30&&pop<40,ro=dr&&ni,W=`High of ${H}\u00b0, ${G} and a ${Math.round(pop)}% chance of rain.`;const rn=runny(H,gu,0,pop,wet);if(!q)CD.road={ok:ro,run:dr&&rn.n>=3,hi:H,summer:true};
   const rd=`${Math.round(pop)}% chance of rain today${wet?`, about ${rain.toFixed(2)}"`:""}.`,nice=chk(ni||(gu<40&&hi>=40&&pop<60?"maybe":false),"Will it be nice out?",W+(hi>=85?" Go early.":""));
   e.innerHTML=`<h3>${pv}${ro?"YES. GO RIDE.":dr||ni?"PRETTY GOOD, WITH A CATCH":"NOT TODAY"}</h3>`+ask("Is Kelly Canyon dry for road biking?",[chk(dr,"Is it dry?",rd),nice])+ask("Is the path to the M dry?",[chk(dr,"Is it dry?",rd),rn.html(W)])+ask("Is it dry for running around town?",[chk(dr,"Is it dry?",rd),rn.html(W)])+'<div class="bnor"><b>Enjoy it.</b> Nordic season will be back. We recommend buying roller skis and making everybody uncomfortable.</div>';return}
- const ni=hi>40&&sun&&gu<30,rn=runny(H,gu,now,wet?pop:0,wet),ok=dry&&ni;if(!q)CD.road={ok,run:dry&&rn.n>=3,hi:H,summer:false};
- /* the path to the M is generally plowed every day, so only today's snow counts against it */
- const mp=now>=.5?false:left>=.1||now>=.1?"maybe":true,gr=(CD.groom||[]).filter(v=>v&&v.n&&v.h!=null&&v.h>=0&&v.h<30).sort((a,b)=>a.h-b.h)[0];
+ const ni=hi>40&&sun&&gu<30,rn=runny(H,gu,now,wet?pop:0,wet),ok=dry&&ni;if(!q)CD.road={ok,run:wkS===true&&rn.n>=3,hi:H,summer:false};
+ const mp=WK.on>=.5||wet?false:WK.state==="dry"?true:"maybe",gr=(CD.groom||[]).filter(v=>v&&v.n&&v.h!=null&&v.h>=0&&v.h<30).sort((a,b)=>a.h-b.h)[0];
  const nb=chk(ni,"Will it be nice out?",`High of ${H}\u00b0, ${sky}, ${G}. ${ni?"We hate to admit it.":`Nice takes ${[hi>40?"":"over 40\u00b0",sun?"":"actual sun",gu<30?"":"less wind"].filter(Boolean).join(" and ")}.`}`),nr=rn.html(`High of ${H}\u00b0, ${sky}, ${G}.`);
  e.innerHTML=`<h3>${pv}${ok?"UGH. FINE. KELLY'S PROBABLY DRY.":"NO. IT'S WINTER. GO SKI."}</h3><p>${ok?"You're allowed. Put on the tights. Tell no one. There is snow in the mountains RIGHT NOW and you chose pavement.":"You live in Bozeman and you came here to ask about pavement. Road biking in winter is lame."}</p>`
- +ask("Is Kelly Canyon dry for road biking?",[chk(dry,"Is it dry?",`${melt}. That's town weather. ${dry?"Kelly's shady corners can still hold ice.":"Kelly is higher and shadier, so figure it's worse."}`),nb])
- +ask("Is the path to the M dry?",[chk(mp,"Is it dry?",now>=.5?`About ${n1(now)}" of new snow today. It generally gets plowed every day, so give it a few hours.`:`It generally gets plowed every day${mp==="maybe"?", but there's still snow around to melt and refreeze, so watch for ice":" and nothing new fell today"}.`),nr])
- +ask("Is it dry for running around town?",[chk(dry?true:left<1&&!wet?"maybe":false,"Is it dry?",`${melt}. ${dry?"Sidewalks should be clear.":"It depends which neighbors shovel."}`),nr])
+ +ask("Is Kelly Canyon dry for road biking?",[chk(kcS,"Is it dry?",`${tale(KC,kcS)}${mline(MC)} ${dry?"Kelly's shady corners can still hold ice.":"Kelly gets about half the sun town does."}`),nb])
+ +ask("Is the path to the M dry?",[chk(mp,"Is it dry?",wet?tale(WK,false):mp===false?`About ${n1(WK.on)}" of new snow is on it. It generally gets plowed every day, so give it a few hours.`:mp===true?"It generally gets plowed every day, and it's had time to dry.":"It generally gets plowed every day, but it may not have dried yet, so watch for ice."),nr])
+ +ask("Is it dry for running around town?",[chk(wkS,"Is it dry?",`${tale(WK,wkS)}${mline(MT)} ${wkS===true?"Sidewalks should be clear, except where nobody shoveled.":"It depends which neighbors shovel."}`),nr])
  +`<div class="bnor"><b>Our official recommendation: learn to Nordic ski.</b> It's running, but you get to glide. It's biking, but nobody honks at you. You already own the tights.${gr?` Freshest right now: <b>${String(gr.n).replace(/[<>&]/g,"")}</b>, groomed ${gr.h<1?"within the hour":`about ${Math.round(gr.h)} hour${Math.round(gr.h)===1?"":"s"} ago`}.`:""}<ul class="nxl"><li>Pick up a pair of used skis at <a href="https://www.secondwindsports.com/">Second\u00a0Wind\u00a0\u2197</a></li><li>Take a lesson with <a href="https://www.bridgerskifoundation.org/nordic/masters">BSF\u00a0\u2197</a> or at <a href="https://www.crosscutmt.org/winter-lessons">Crosscut\u00a0\u2197</a></li></ul><a href="#znordic">Check out the Nordic zones \u2191</a></div>`};
 roads();
 /* MOUNTAIN BIKE TRAILS. [name, lat, lon, meters partway up, how fast it melts and dries (1 is average sun), nearest SNOTEL, its name, its elevation, the trail's elevations]. Real snow on the ground at the SNOTEL beats the model */
