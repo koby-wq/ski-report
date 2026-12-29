@@ -9,6 +9,14 @@
 <meta name="apple-mobile-web-app-title" content="Ski report">
 <meta name="theme-color" content="#000080">
 <script>
+/* snow table first: these requests leave before the rest of this big page has even downloaded. The stakes script picks them up */
+window.EARLY=(()=>{const day=o=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+o*864e5)),yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0),
+ J=(u,o)=>{const q=fetch(u,o).then(r=>{if(!r.ok)throw 0;return r.json()});q.catch(()=>{});return q},A="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+[365,754,590,480,635].map(i=>i+":MT:SNTL").join(",")+"&elements=SNWD";
+ return{hr:J(A+`&duration=HOURLY&beginDate=${day(-16)}&endDate=${day(1)}`),dy:J(A+`&duration=DAILY&beginDate=${yr}-10-01&endDate=${day(0)}`),
+  gauge:J("https://data.rcc-acis.org/MultiStnData",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"params="+encodeURIComponent(JSON.stringify({sids:"US1MTGN0011,241044",sdate:yr+"-10-01",edate:day(0),elems:[{name:"snow"},{name:"snwd"}],meta:["sids"]}))}),
+  model:J("https://api.open-meteo.com/v1/forecast?latitude=45.679&longitude=-111.038&hourly=snowfall&precipitation_unit=inch&timezone=America%2FDenver&models=ncep_nbm_conus&past_days=9&forecast_days=3")}})();
+</script>
+<script>
 /* DEMO MODE, ?demo=1: shows every character and effect on demand. Storage is a throwaway copy, so nothing here touches anyone's real stickers, pastries or ratings */
 window.DEMOON=new URLSearchParams(location.search).get("demo")==="1";
 if(DEMOON){const m=new Map(),d=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver"}).format(new Date()),k={};
@@ -425,8 +433,9 @@ function step(){
 function frame(t){raf=0;if(!vis||document.hidden)return;if(game&&game.on){gameStep(Math.max(0,Math.min(2.2,(t-last)/33.3)));last=t;draw();raf=requestAnimationFrame(frame);return}if(t-last>28){last=t;step();draw();say()}raf=requestAnimationFrame(frame)}
 const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const peak=()=>Math.max(1,...D);
-let said="";
+let said="",OLDS="";const IN={boz:0,mtn:0};
 function say(){
+ if(OLDS&&!game&&!egg&&!sweep){if(OLDS!==said)$("stkm").textContent=said=OLDS;return}
  if(!loaded||egg||sweep||game)return;const left=h.reduce((a,b)=>a+b,0)/Math.max(1,want.reduce((a,b)=>a+b,0));
  if(left>.6)armed=true;
  /* clean means this week's snow is gone. The thin strip of old snow along the bottom doesn't count, and leftover crumbs are fine */
@@ -444,6 +453,10 @@ function show(){
  aim();h=want.slice();fill=0;/* always opens with the snow already stacked */
  draw();go();
 }
+/* new numbers landed. If they've started shoveling or playing, update the table and leave their snow alone */
+function refresh(){
+ const t=a=>a.reduce((n,v)=>n+v,0),busyNow=loaded&&(game||egg||sweep||swept||t(h)<t(want)*.97);if(!busyNow){show();return}
+ const k=t(want)?t(h)/t(want):1;ST.forEach((s,i)=>{const v=data[s[1]];dep[i]=v?v.n[2]:0;for(let j=0;j<3;j++)lay[j][i]=v?v.n[j]:0});table();aim();h=want.map(v=>v*k);if(!game&&!egg)draw();go()}
 /* THE BLUE LIGHT. Downtown Bozeman really has one, and it flashes for 24 hours when Bridger gets 2 inches. Goes by the resort's own report or the Bridger stake, whichever is higher. ?blue=5 previews it. */
 let blue=0;
 window.blueLight=()=>{
@@ -478,7 +491,7 @@ const flg=(s,i)=>`<b class="flg"><img src="${flagArt[i]}" alt=""><em>${s[0]}</em
 function table(){
  const v=(s,k)=>{const d=data[s[1]],n=d?d.n[k]:null;return n==null?"\u2013":n===0&&d.tr&&d.tr[k]?"trace":fmt(n)+'"'},k=ppi(),px=y=>Math.round((BASE+OLD+y*k)*PX);
  $("stkr").innerHTML=ST.map((s,i)=>`<i>${v(s,3)}<small>season</small>${snowing[i]?"<small class=\"sn\">\u2744 snowing</small>":""}</i>`).join("");
- $("stkl").innerHTML=ST.map((s,i)=>{const d=data[s[1]];if(!d)return`<div><span class="flgw" style="bottom:${px(0)+6}px;font-size:12px">${flg(s,i)}no reading</span></div>`;
+ $("stkl").innerHTML=ST.map((s,i)=>{const d=data[s[1]];if(!d)return`<div><span class="flgw" style="bottom:${px(0)+6}px;font-size:12px">${flg(s,i)}${IN[s[1]==="boz"?"boz":"mtn"]?"no reading":"loading\u2026"}</span></div>`;
   const[a,b,c]=d.n,T=dep[i],seg=(hi,lo,cl,tx)=>(hi-lo)*k*PX>=15?`<span class="sg ${cl}" style="bottom:${Math.round((px(hi)+px(lo))/2)}px">${tx}</span>`:"",f=n=>fmt(n)+'"';
   return`<div><span class="flgw" style="bottom:${px(T)+5}px;top:auto">${flg(s,i)}<span class="nw${a>0?" on":""}${blue&&s[0]==="Bridger"?" bl":""}" style="position:static">${a>0?f(a)+" new":d.tr&&d.tr[0]?"trace":"0 new"}</span><span class="wk" style="position:static">${f(c)}</span></span>${seg(T,T-a,"a","24h")}${seg(T-a,T-b,"b","48h")}${seg(T-b,0,"c","")}</div>`}).join("");
  tip=-1;$("stkh").hidden=true;$("stkt").innerHTML=`<tr><th></th><th>24 hr</th><th>48 hr</th><th>7 days</th><th>Season</th></tr>`+ST.map(s=>`<tr><th>${s[0]}</th>${[0,1,2,3].map(k=>`<td>${v(s,k)}</td>`).join("")}</tr>`).join("");
@@ -1110,8 +1123,7 @@ document.addEventListener("visibilitychange",go);addEventListener("pageshow",go)
 {let left=0;const fresh=()=>{if(!loaded)return;sweep=null;gameOff();if(egg)unhatch();h=want.slice();fill=0;swept=0;armed=false;draw();go()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)left=Date.now();else if(left&&Date.now()-left>6e5)fresh()});addEventListener("pageshow",e=>{if(e.persisted)fresh()})}
 /* data: hourly depth for the last 8 days, daily depth back to Oct 1 */
-const API="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets="+ST.slice(1).map(s=>s[1]+":MT:SNTL").join(",")+"&elements=SNWD",yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0);
-const pull=q=>fetch(API+q).then(r=>{if(!r.ok)throw 0;return r.json()}),vals=s=>((s.data[0]||{}).values||[]).filter(v=>v.value!=null&&v.value>=0&&v.value<300);
+const yr=+day(0).slice(0,4)-(+day(0).slice(5,7)<10?1:0),vals=s=>((s.data[0]||{}).values||[]).filter(v=>v.value!=null&&v.value>=0&&v.value<300);
 /* add up the climbs in depth, skipping wobbles under 2 inches */
 const climbs=window.climbs=v=>{let lo=v[0],hi=null,s=0;for(const x of v){if(hi==null){if(x<lo)lo=x;else if(x-lo>=2)hi=x}else if(x>hi)hi=x;else if(hi-x>=2){s+=hi-lo;lo=x;hi=null}}return hi==null?s:s+hi-lo};
 /* the same climbs, split up by the hour each inch showed up, then grouped by day. Always adds up to the bar */
@@ -1126,8 +1138,8 @@ const fell=(w,tot)=>{let lo=w[0].m,rm=lo,hi=null,buf=[],E=[];
 /* town: gauge readings cover the 24 hours up to about 7am, the model fills any gap and the hours since */
 const nowT=new Date().toLocaleString("sv-SE",{timeZone:"America/Denver"}).replace(" ","T").slice(0,16);
 const town=()=>Promise.all([
- fetch("https://data.rcc-acis.org/MultiStnData",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"params="+encodeURIComponent(JSON.stringify({sids:"US1MTGN0011,241044",sdate:yr+"-10-01",edate:day(0),elems:[{name:"snow"},{name:"snwd"}],meta:["sids"]}))}).then(r=>r.json()).then(j=>j.data).catch(()=>[]),
- fetch("https://api.open-meteo.com/v1/forecast?latitude=45.679&longitude=-111.038&hourly=snowfall&precipitation_unit=inch&timezone=America%2FDenver&models=ncep_nbm_conus&past_days=9&forecast_days=3").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.hourly).catch(()=>null)
+ EARLY.gauge.then(j=>j.data||[]).catch(()=>[]),
+ EARLY.model.then(j=>j.hourly).catch(()=>null)
 ]).then(([S,M])=>{
  if(!S.length&&!M)return;
  S.sort((a,b)=>/US1MTGN/.test(b.meta.sids.join())-/US1MTGN/.test(a.meta.sids.join()));
@@ -1207,7 +1219,18 @@ function drawDrop(){
  drop.t++;if(x>W+6){drop.t=0;if(--drop.n<1)drop=null}
 }
 const HIST={};
-Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-16)}&endDate=${day(1)}`),pull(`&duration=DAILY&beginDate=${yr}-10-01&endDate=${day(0)}`).catch(()=>[])]).then(([,hr,dy])=>{
+/* the last good readings on this device go up right away, with their time on them, then the live ones replace them. Nothing else on the page uses the saved copy */
+const KEEPS="stks1",keepS=()=>{try{localStorage.setItem(KEEPS,JSON.stringify({at:Date.now(),d:data}))}catch(e){}};
+try{const c=JSON.parse(localStorage.getItem(KEEPS));if(c&&c.d&&c.d[365]&&Date.now()-c.at<12*36e5&&!/[?&](town|demo)=/.test(location.search)){Object.assign(data,c.d);OLDS="Saved "+new Date(c.at).toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",hour:"numeric",minute:"2-digit"})+". Getting new readings\u2026";show()}}catch(e){}
+const saved=!!OLDS,gone=()=>{for(const k in data)delete data[k]};
+/* mountain stations and the town gauge each go up the moment they land. The gauge is sometimes several seconds behind */
+const oldTown=data.boz,townP=town().then(()=>{if(oldTown&&data.boz===oldTown)delete data.boz;IN.boz=1;if(IN.mtn&&!IN.bad)OLDS="";refresh();shovel()}),late=new Promise(r=>setTimeout(r,4e3));
+/* the rest of the page hears about it once town is in, or after 4 seconds without it. It never sees saved numbers */
+const spread=ok=>Promise.race([townP,late]).then(()=>{
+ const tell=()=>{const D={...data};if(!IN.boz)delete D.boz;if(!ok)for(const s of ST.slice(1))delete D[s[1]];snowChanged(ST,D);cast("hist",HIST);if(IN.boz){bigSnow();if(ok)keepS()}};
+ const wait=!IN.boz;tell();if(ok)powder();if(wait)townP.then(tell)});
+Promise.all([EARLY.hr,EARLY.dy.catch(()=>[])]).then(([hr,dy])=>{
+ {const b=data.boz;gone();if(b)data.boz=b}
  for(const s of hr){
   const V=vals(s).map(v=>({t:Date.parse(v.date.replace(" ","T")+":00-08:00"),v:v.value}));if(!V.length)continue;
   /* middle of 5 readings, so one bad sensor ping doesn't count as a storm */
@@ -1221,8 +1244,8 @@ Promise.all([town(),pull(`&duration=HOURLY&beginDate=${day(-16)}&endDate=${day(1
   const log=fell(V.filter(v=>v.t>=L.t-168*36e5),n[2]);
   data[parseInt(s.stationTriplet)]={log,now:Math.round(L.m),n,at:new Date(L.t).toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",hour:"numeric"})};
  }
- shovel();show();bigSnow();snowChanged(ST,data);powder();cast("hist",HIST);
-}).catch(()=>{shovel();show();bigSnow();snowChanged(ST,data);powder();$("stkm").textContent="Couldn't reach SNOTEL right now."});
+ IN.mtn=1;OLDS=IN.boz||!data.boz?"":"Bozeman is from earlier. Getting the town gauge\u2026";refresh();return spread(true);
+}).catch(()=>{IN.mtn=IN.bad=1;OLDS=saved?OLDS.replace(/ Getting.*/," Couldn't reach SNOTEL for newer readings."):"Couldn't reach SNOTEL right now.";refresh();$("stkm").textContent=said=OLDS;return spread(false)});
 }
 </script>
 
@@ -1265,8 +1288,10 @@ const ridge=()=>{
  /* it takes new snow to hold the Ridge. Avalanche danger and wind only add to the case once there is some; on their own they don't count, short of HIGH */
  const nw=Math.max(n?n[0]:0,...(b.week||[]).filter(q=>q.date===dd(0)).map(q=>q.snow||0)),fresh=nw>=4;if(fresh)w.push(`${+nw.toFixed(1)}" of new snow to control`);if(av&&(av.l>=4||fresh&&av.l>=3))w.push(`${wdr(av.l)} avalanche danger`);if(fresh&&st&&st.gust>=40)w.push(`${Math.round(st.gust)} mph gusts at the Ridge station`);if(/snow safety|avalanche|control work/i.test(b.message))w.push("ongoing snow safety work");
  const o=!hike.length?["NO HIKE ACCESS","p3"]:(av&&av.l>=4)||w.length>=3?["LONG ODDS","p3"]:w.length?["COULD BE HELD","p2"]:up(sc)?["GOOD ODDS","p0"]:["DECENT ODDS","p1"];
+ const wk=(b.week||[]).filter(q=>q.date===dd(-1)).map(q=>q.snow||0)[0]||0,kn=!!n||(b.week||[]).some(q=>q.date===dd(0));
+ const why=!hike.length?"neither lift that reaches the bootpack is running.":w.length?`${and(w)}.`:(!kn?"nothing points to a hold, but the snow readings haven't come in.":`${nw>=.1?`only ${+nw.toFixed(1)}" of new snow`:"no new snow"} in the last 24 hours, so there's not much to hold it for.${wk>=4?` Yesterday's ${+wk.toFixed(1)}" has had a day to get worked on.`:""}`)+(up(sc)?" Schlasman's is open too, a good sign.":" Schlasman's isn't open, so it stays a notch below good.")+(av&&av.l===3?` Avalanche danger is ${wdr(3)}, but that alone doesn't usually close it.`:"");
  const lift=l=>`${esc(l.name)} lift is ${B(esc(l.status))}`;
- return`<br><span style="display:block;margin-top:7px">${B("The Ridge")} <span class="pill ${o[1]}" style="margin:0 0 0 4px">${o[0]}</span></span>${now?`${B("Bridger says:")} ${esc(now)}<br>`:""}${B("Hike up:")} ${[br,pk].filter(Boolean).map(lift).join(", ")}. ${hike.length?"The bootpack gates at the top are patrol's call.":"You need one of those running to reach the gates."}<br>${sc?`${B("Ride up:")} Schlasman's is ${B(esc(sc.status))}.${up(sc)?"":last?` Last seen open ${nice(last)}.`:K.length?` Not seen open since tracking began ${nice(K[0])}.`:""}<br>`:""}${w.length?`${B("Why it could be closed:")} ${and(w)}.<br>`:""}${past?`${B("Last Ridge note")} (${nice(past)}): ${esc(S[past])}<br>`:""}<small>${b.checked?`Lifts as of ${new Date(b.checked).toLocaleTimeString("en-US",{timeZone:"America/Denver",hour:"numeric",minute:"2-digit"})}. `:""}Bridger doesn't post gate status online, so these are odds. Ask patrol or call the <a href="tel:+14065862389">snow phone</a>. Transceiver required.</small>`;
+ return`<br><span style="display:block;margin-top:7px">${B("The Ridge")} <span class="pill ${o[1]}" style="margin:0 0 0 4px">${o[0]}</span></span>${B("Why:")} ${why}<br>${now?`${B("Bridger says:")} ${esc(now)}<br>`:""}${B("Hike up:")} ${[br,pk].filter(Boolean).map(lift).join(", ")}. ${hike.length?"The bootpack gates at the top are patrol's call.":"You need one of those running to reach the gates."}<br>${sc?`${B("Ride up:")} Schlasman's is ${B(esc(sc.status))}.${up(sc)?"":last?` Last seen open ${nice(last)}.`:K.length?` Not seen open since tracking began ${nice(K[0])}.`:""}<br>`:""}${past?`${B("Last Ridge note")} (${nice(past)}): ${esc(S[past])}<br>`:""}<small>${b.checked?`Lifts as of ${new Date(b.checked).toLocaleTimeString("en-US",{timeZone:"America/Denver",hour:"numeric",minute:"2-digit"})}. `:""}Bridger doesn't post gate status online, so these are odds. Ask patrol or call the <a href="tel:+14065862389">snow phone</a>. Transceiver required.</small>`;
 };
 const wdr=l=>`<span class="pill ${["","p0","p1","p2","p3","p5"][l]}" style="margin:0">${["","LOW","MODERATE","CONSIDERABLE","HIGH","EXTREME"][l]}</span>`;
 /* RATE IT YOURSELF. Each rating is saved with that day's conditions. The page compares your stars to its own guess and learns
