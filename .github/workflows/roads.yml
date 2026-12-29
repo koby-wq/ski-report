@@ -1,0 +1,23 @@
+name: Update roads
+on:
+  schedule:
+    - cron: "41 0,2,13,15,17,19,21,23 * * *" # every 2 hours, about 6am to 7pm Mountain
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-events
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/update-roads.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add roads.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update roads"
+          git pull --rebase
+          git push
