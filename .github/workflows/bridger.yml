@@ -23,14 +23,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           save() {
-            git add bridger.json grooming.json
-            git diff --cached --quiet || git commit -qm "Update Bridger and grooming"
+            git add bridger.json grooming.json roads.json
+            git diff --cached --quiet || git commit -qm "Update Bridger, grooming and roads"
             for i in 1 2 3; do git pull -q --rebase && git push -q && return 0; git rebase --abort 2>/dev/null || true; sleep 10; done
             echo "::warning::could not push this time"
           }
           for n in $(seq 0 9); do
             node scripts/update-bridger.mjs || true
             if [ $((n % 4)) -eq 0 ]; then node scripts/update-grooming.mjs || true; fi
+            if [ $((n % 2)) -eq 0 ]; then node scripts/update-roads.mjs || true; fi # hourly
             save
             h=$(TZ=America/Denver date +%-H)
             if [ "$h" -lt 5 ] || [ "$h" -ge 21 ]; then echo "Done for the night"; break; fi
